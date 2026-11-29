@@ -2352,7 +2352,7 @@ var qrcode = function() {
 "use strict";
 /* ===================== CONFIG (edit here) ===================== */
 const CONFIG = {
-  appVersion: "proto-3.1",
+  appVersion: "proto-3.2",
   languages: [["en","English"],["hi","हिन्दी"],["mr","मराठी"]],   // UI strings currently English only; see STR
   load: "memory",              // UNDECIDED (design v6): working memory or inhibitory control, to be chosen from the lab-in-field results. Only "memory" is built; it is the default.
   digitsInLoad: 7,
@@ -3338,9 +3338,13 @@ window.__app={get S(){return S},quiz:()=>S.shopMode==="slider"?QUIZ_S:QUIZ,rende
   const L=parseLaunch();
   if(L)return parentFlow(L);
   let pm=false;try{pm=localStorage.getItem("endline_parent_mode")==="1"}catch(e){}
-  if(pm)return parentHome();
+  if(pm){sendInBackground();return parentHome()}
+  // end of day: anything saved earlier (no signal) is sent as soon as the app is opened with a connection; never holds up the start by more than 3 seconds
+  if(CONFIG.endpoint&&navigator.onLine){try{await Promise.race([uploadPending(),new Promise(r=>setTimeout(r,3000))])}catch(e){}}
   setup();
 })();
+function sendInBackground(){if(CONFIG.endpoint&&navigator.onLine)uploadPending().catch(()=>{})}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!(S&&!S.finished))sendInBackground()});
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
