@@ -2352,7 +2352,7 @@ var qrcode = function() {
 "use strict";
 /* ===================== CONFIG (edit here) ===================== */
 const CONFIG = {
-  appVersion: "proto-3.0",
+  appVersion: "proto-3.1",
   languages: [["en","English"],["hi","हिन्दी"],["mr","मराठी"]],   // UI strings currently English only; see STR
   load: "memory",              // UNDECIDED (design v6): working memory or inhibitory control, to be chosen from the lab-in-field results. Only "memory" is built; it is the default.
   digitsInLoad: 7,
@@ -2372,7 +2372,7 @@ const CONFIG = {
   effort: {enabled:true,          // DellaVigna and Pope A/B task: tap A, then B, alternately. Details still to be confirmed.
            position:"before_shop", // "before_shop" (between Toy Box and the shop; decided 24 Nov) or "after_shop". Same for every arm.
            seconds:120, practiceSeconds:15, paisePerPoint:10, showCount:false},   // placeholders: calibrate in the pilot
-  endpoint: "",                // web address of the receiver (Google Apps Script, see tools/endline_endpoint.gs). Empty = answers stay on the device only.
+  endpoint: "https://script.google.com/macros/s/AKfycbwhPhYKZBBe-EG25N-Z7d21-duKaLKN0fyPBdJPK74oL0LX7S6LTYe1YcBW4j7_REi3nA/exec",                // web address of the receiver (Google Apps Script, see tools/endline_endpoint.gs). Empty = answers stay on the device only.
   repo: "adeshpande2998/endline",   // GitHub repo whose media/ folder holds the voice notes and photos
   publicUrl: "https://adeshpande2998.github.io/endline/index.html",   // address put into the QR code when the app is not served over http(s)
   items: {                      // placeholder wording; replace after piloting
@@ -3106,6 +3106,7 @@ SCREENS.thanks=(step)=>{
       status.innerHTML="";status.append(h("p",{style:"font-size:22px"},"Sending your answers..."));
       const r=await finishSession(d);status.innerHTML="";window.__retry=null;
       if(r.skipped){status.append(h("p",{style:"font-size:22px"},"Your answers are saved on this phone. Please tell the enumerator."));return}
+      if(r.left===0&&r.unver){status.append(h("h2",{},"Probably sent"),h("p",{style:"font-size:22px"},"Please show this to the enumerator before you close the page."));return}
       if(r.left===0){status.append(h("h2",{style:"color:var(--ok)"},"Sent"),h("p",{style:"font-size:22px"},"Your answers have been sent. Thank you! You can close this page."));return}
       window.__retry=run;
       status.append(h("p",{style:"font-size:22px"},"Not sent yet. Your answers are saved on this phone. Please keep this page open and ask the enumerator to share their hotspot. Then press Try again."),btn("Try again",run))};
@@ -3295,14 +3296,15 @@ function uploadPending(){return uploading||(uploading=(async()=>{
     const unsent=async()=>Object.values(await dbAll("s")).filter(x=>!x.sent).length;
     if(!CONFIG.endpoint)return {skipped:true,ok:0,fail:0,left:await unsent()};
     await flushQR();
-    const all=await dbAll("s");let ok=0,fail=0,dups=0;
+    const all=await dbAll("s");let ok=0,fail=0,dups=0,unver=0;
     for(const k of Object.keys(all)){ if(all[k].sent)continue;
       const d=all[k].data,r=await post({type:"session",key:k,pid:d.pid,session:d,csv:csvOf([d])});
-      if(r.ok){ok++;if(r.duplicate)dups++;
-        if(d.mode==="parent_device")await dbDel("s",k);                       // the parent's phone keeps no copy once it is safely sent
+      if(r.ok&&r.unverified){ok++;unver++;all[k].sent=true;all[k].unverified=true;all[k].sentAt=new Date().toISOString();await dbPut("s",k,all[k])}   // reached the receiver but its answer could not be read: keep the copy, even on a parent's phone
+      else if(r.ok){ok++;if(r.duplicate)dups++;
+        if(d.mode==="parent_device")await dbDel("s",k);                       // the parent's phone keeps no copy once the receiver has confirmed
         else{all[k].sent=true;all[k].sentAt=new Date().toISOString();all[k].duplicate=!!r.duplicate;await dbPut("s",k,all[k])}}
       else fail++}
-    return {ok,fail,dups,left:await unsent()};
+    return {ok,fail,dups,unver,left:await unsent()};
   }finally{uploading=null}})())}
 window.addEventListener("online",()=>{if(window.__retry)window.__retry();else uploadPending()});
 async function showSendPanel(note){
