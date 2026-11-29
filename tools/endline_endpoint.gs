@@ -14,17 +14,29 @@ const HEAD = ["received_at","pid","enumerator","mode","app_version","started_at"
   "n_screens","session_key","flags","json_file","csv_file","device","qr_generated_at","toybox","effort","dal_grams","item"];
 const FLAG_COL = HEAD.indexOf("flags") + 1, KEY_COL = HEAD.indexOf("session_key") + 1, PID_COL = HEAD.indexOf("pid") + 1;
 
+// Optional: put the ID of an existing Google Sheet here (the long code in its address, between /d/ and /edit).
+// The script then uses that sheet and adds the tabs it needs (Sessions, QR, Roster). Leave "" to create a new sheet.
+const SHEET_ID = "1eoJ4cELQsh3ZoJ2y5WGwdjxR-dRhPMWu0prXjqMTndI";
+
+function ensureTab_(ss, name, header) {
+  let sh = ss.getSheetByName(name);
+  if (!sh) {
+    const first = ss.getSheets()[0];
+    if (first.getLastRow() === 0 && ss.getSheets().length === 1 && /^(Sheet1|Sheet 1|Blad1)$/.test(first.getName())) { sh = first; sh.setName(name); }
+    else sh = ss.insertSheet(name);
+  }
+  if (sh.getLastRow() === 0) { sh.appendRow(header); sh.setFrozenRows(1); }
+  return sh;
+}
 function store_() {
   const p = PropertiesService.getScriptProperties();
   let ss, folder;
-  if (p.getProperty("SHEET_ID")) ss = SpreadsheetApp.openById(p.getProperty("SHEET_ID"));
-  else {
-    ss = SpreadsheetApp.create(SHEET_TITLE);
-    p.setProperty("SHEET_ID", ss.getId());
-    const s = ss.getSheets()[0]; s.setName("Sessions"); s.appendRow(HEAD); s.setFrozenRows(1);
-    ss.insertSheet("QR").appendRow(["received_at","pid","enumerator","language","qr_generated_at","device","app_version"]);
-    ss.insertSheet("Roster").appendRow(["pid"]);
-  }
+  const id = SHEET_ID || p.getProperty("SHEET_ID");
+  if (id) ss = SpreadsheetApp.openById(id);
+  else { ss = SpreadsheetApp.create(SHEET_TITLE); p.setProperty("SHEET_ID", ss.getId()); }
+  ensureTab_(ss, "Sessions", HEAD);
+  ensureTab_(ss, "QR", ["received_at","pid","enumerator","language","qr_generated_at","device","app_version"]);
+  ensureTab_(ss, "Roster", ["pid"]);
   if (p.getProperty("FOLDER_ID")) folder = DriveApp.getFolderById(p.getProperty("FOLDER_ID"));
   else { folder = DriveApp.createFolder(FOLDER_TITLE); p.setProperty("FOLDER_ID", folder.getId()); }
   return { ss: ss, folder: folder };
