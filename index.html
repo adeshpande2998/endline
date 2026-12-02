@@ -52,6 +52,15 @@ svg{max-width:100%;height:auto}:root{--pic:min(calc(100vw - 44px),calc(100dvh - 
 .parent .admin #adm-export,.parent .admin #adm-reset{display:none}
 .admin{position:fixed;right:8px;bottom:8px;font-size:12px;color:var(--mut)}
 .admin a{color:var(--mut);margin-left:10px}
+.pl-fade{animation:plfade 1s both}@keyframes plfade{from{opacity:0}to{opacity:1}}
+.pl-pop,.pl-fade,.pl-pulse,.pl-pulse2{transform-box:fill-box;transform-origin:center}
+.pl-pop{animation:plpop .5s both}@keyframes plpop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+.pl-pulse{animation:plpulse 1.3s ease-in-out infinite}@keyframes plpulse{0%,100%{opacity:1}50%{opacity:.4}}
+.pl-pulse2{animation:plpulse2 1.3s ease-in-out infinite}@keyframes plpulse2{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.pl-sweep{animation:plsweep 7s ease-in-out infinite}@keyframes plsweep{0%,10%{transform:translateX(0)}30%,45%{transform:translateX(116px)}65%,100%{transform:translateX(232px)}}
+.pl-hand{animation:plhand 1.4s ease-in-out infinite}@keyframes plhand{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.swap1{animation:swap1 4s infinite}.swap2{animation:swap2 4s infinite}
+@keyframes swap1{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}@keyframes swap2{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -2352,7 +2361,7 @@ var qrcode = function() {
 "use strict";
 /* ===================== CONFIG (edit here) ===================== */
 const CONFIG = {
-  appVersion: "proto-3.2",
+  appVersion: "proto-3.3",
   languages: [["en","English"],["hi","हिन्दी"],["mr","मराठी"]],   // UI strings currently English only; see STR
   load: "memory",              // UNDECIDED (design v6): working memory or inhibitory control, to be chosen from the lab-in-field results. Only "memory" is built; it is the default.
   digitsInLoad: 7,
@@ -2451,18 +2460,64 @@ function prefetchMedia(lang){   // fetch this language's voice notes and the pho
   Object.entries(AUDIO).forEach(([k,u])=>{if(/^blob:/.test(u))return;if(k.startsWith("img_")||k.endsWith("_"+lang))fetch(u).catch(()=>{})});
 }
 /* One sentence per page. The enumerator keeps pressing Next / Back until the parent has understood. */
+/* ---- box-activity story illustrations (from the lab-in-field picture game) ---- */
+const PL = (() => {
+  const R = '#d9453f', B = '#2f6fd6';
+  const dots = (x, y, w, h, red, n, seed, r) => { let a = seed, o = ''; const rnd = () => (a = (a * 1664525 + 1013904223) >>> 0) / 4294967296;
+    for (let k = 0; k < n; k++) o += `<circle cx="${(x + 4 + rnd() * (w - 8)).toFixed(1)}" cy="${(y + 4 + rnd() * (h - 8)).toFixed(1)}" r="${r}" fill="${k < red ? R : B}"/>`; return o; };
+  const box = (x, y, w, h, red, seed, r = 2.4, n = 100) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#f5e2b8" stroke="#b58a3c" stroke-width="2"/>${dots(x, y, w, h, Math.round(red * n / 100), n, seed, r)}`;
+  const lab = (cx, redMaj, y) => `<text x="${cx}" y="${y}" text-anchor="middle" font-size="11" font-weight="800" fill="${R}">${redMaj ? 55 : 45} red</text><text x="${cx}" y="${y + 13}" text-anchor="middle" font-size="11" font-weight="800" fill="${B}">${redMaj ? 45 : 55} blue</text>`;
+  const wrap = (inner, h = 190, w = 360) => `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:420px" role="img">${inner}</svg>`;
+  return {
+    c1: () => wrap(`<g class="pl-fade">${dots(10, 30, 90, 90, 25, 50, 7, 5)}</g><path d="M112 75 H150" stroke="#111" stroke-width="3"/><path d="M150 75 l-9 -6 v12z" fill="#111"/>
+      ${[0, 1, 2].map(k => `<g class="pl-pop" style="animation-delay:${k * .5}s">${box(162 + k * 62, 40, 54, 70, 50, 11 + k, 2.2, 30)}</g>`).join('')}<text x="260" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#111">100 balls in each box</text>`),
+    c2: () => wrap(`${box(30, 20, 110, 110, 55, 21, 3)}${box(220, 20, 110, 110, 45, 22, 3)}<text x="180" y="82" text-anchor="middle" font-size="22" font-weight="800" fill="#111">or</text>
+      <text x="85" y="162" text-anchor="middle" font-size="26" font-weight="900" fill="${R}">55 red</text><text x="85" y="192" text-anchor="middle" font-size="26" font-weight="900" fill="${B}">45 blue</text>
+      <text x="275" y="162" text-anchor="middle" font-size="26" font-weight="900" fill="${B}">55 blue</text><text x="275" y="192" text-anchor="middle" font-size="26" font-weight="900" fill="${R}">45 red</text>`, 202),
+    c3: () => wrap(`<rect x="6" y="6" width="348" height="168" rx="12" fill="none" stroke="#e0a21b" stroke-width="3" stroke-dasharray="8 6"/>${Array.from({ length: 10 }, (_, k) => `<g class="pl-pop" style="animation-delay:${k * .18}s">${box(20 + (k % 5) * 66, 18 + Math.floor(k / 5) * 78, 56, 66, [55, 45][k % 2 === 0 ? 0 : 1], 30 + k, 1.7, 90)}</g>`).join('')}`, 180),
+    cMany: () => wrap(`${[0, 1, 2, 3, 4].map(k => `<g class="pl-pop" style="animation-delay:${k * .25}s">${box(14 + k * 68, 50, 56, 70, 50, 70 + k, 2, 30)}</g>`).join('')}<text x="180" y="30" text-anchor="middle" font-size="34" font-weight="800" fill="#111">? ? ?</text>`, 150),
+    cPick: () => wrap(`<rect x="6" y="6" width="214" height="168" rx="12" fill="none" stroke="#e0a21b" stroke-width="3" stroke-dasharray="8 6"/>${Array.from({ length: 10 }, (_, k) => `<g class="${k === 6 ? 'pl-pulse' : ''}">${box(18 + (k % 5) * 40, 20 + Math.floor(k / 5) * 74, 34, 60, 50, 90 + k, 1.4, 60)}</g>`).join('')}<path d="M226 90 H250" stroke="#111" stroke-width="3"/><path d="M250 90 l-9 -6 v12z" fill="#111"/>${box(258, 50, 90, 80, 50, 99, 2.2)}`, 180),
+    c1t: () => wrap(`<g transform="translate(0 96)"><g class="pl-fade">${dots(8, 50, 84, 80, 20, 44, 7, 5)}</g><path d="M98 90 H126" stroke="#111" stroke-width="3"/><path d="M126 90 l-9 -6 v12z" fill="#111"/>
+      ${[0, 1, 2, 3, 4].map(k => `<g class="pl-pop" style="animation-delay:${k * .4}s">${box(134 + k * 44, 50, 38, 80, [55, 45, 45, 55, 45][k], 11 + k, 1.9, 30)}</g>`).join('')}</g>
+      <g transform="translate(142 6) scale(.9)"><g class="pl-fade"><circle cx="60" cy="52" r="22" fill="#f1c9a0"/><path d="M36 52 a24 24 0 0 1 48 0 q-6 -14 -24 -14 q-18 0 -24 14z" fill="#111"/><path d="M36 50 q-4 24 6 36 M84 50 q4 24 -6 36" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <circle cx="52" cy="56" r="2.4" fill="#111"/><circle cx="68" cy="56" r="2.4" fill="#111"/><path d="M52 66 q8 7 16 0" stroke="#111" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M32 140 q0 -44 28 -44 q28 0 28 44z" fill="#7c5cc4"/></g></g>`, 262),
+    cHund: () => wrap(`${[0, 1, 2].map(k => `<g class="pl-pop" style="animation-delay:${k * .4}s">${box(20 + k * 114, 20, 106, 110, 50, 120 + k, 2.4)}<rect x="${52 + k * 114}" y="58" width="42" height="34" rx="8" fill="#fff" stroke="#111" stroke-width="2"/><text x="${73 + k * 114}" y="82" text-anchor="middle" font-size="22" font-weight="800" fill="#111">100</text></g>`).join('')}`, 150),
+    cLine: () => wrap(`<text x="180" y="30" text-anchor="middle" font-size="28">👏 👏 👏</text><g transform="translate(0 36)">${[0, 1, 2, 3, 4].map(k => `<g class="pl-pop" style="animation-delay:${k * .3}s">${box(14 + k * 68, 30, 56, 70, [55, 45, 45, 55, 45][k], 70 + k, 2, 30)}${lab(42 + k * 68, [55, 45, 45, 55, 45][k] === 55, 116)}</g>`).join('')}</g>`, 180),
+    cGroups3: () => wrap([[5, 5], [7, 3], [3, 7]].map(([r, b], j) => `<g class="pl-pop" style="animation-delay:${j * .5}s"><text x="10" y="${22 + j * 62}" font-size="14" font-weight="800" fill="#111">${r} boxes: more red · ${b} boxes: more blue</text>${Array.from({ length: 10 }, (_, k) => `<rect x="${10 + k * 34}" y="${28 + j * 62}" width="28" height="28" rx="4" fill="${k < r ? R : B}"/>`).join('')}</g>`).join(''), 200),
+    cPickGrp: () => wrap(`${[[5, 5], [7, 3], [3, 7]].map(([r], j) => `<g><rect x="${10 + j * 116}" y="30" width="108" height="100" rx="12" fill="none" stroke="#b9b9b9" stroke-width="3" stroke-dasharray="8 6"/>${Array.from({ length: 10 }, (_, k) => `<rect x="${17 + j * 116 + (k % 5) * 19}" y="${42 + Math.floor(k / 5) * 34}" width="15" height="26" rx="3" fill="${k < r ? R : B}"/>`).join('')}</g>`).join('')}
+      <rect class="pl-sweep" x="6" y="26" width="116" height="108" rx="14" fill="rgba(224,162,27,.08)" stroke="#e0a21b" stroke-width="6"/><text class="pl-sweep" x="52" y="170" font-size="34">👆</text>`, 180),
+    cTask: () => wrap(`<g transform="translate(80 0)"><rect x="20" y="8" width="320" height="176" rx="14" fill="#fff" stroke="#17325f" stroke-width="3"/>${Array.from({ length: 10 }, (_, k) => `<rect x="${34 + k * 30}" y="20" width="22" height="22" rx="3" fill="${k < 7 ? R : B}"/>`).join('')}
+      ${box(130, 52, 100, 88, 50, 41, 2.6)}<rect x="40" y="150" width="130" height="26" rx="6" fill="${R}"/><text x="105" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">More red</text><rect x="190" y="150" width="130" height="26" rx="6" fill="${B}"/><text x="255" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">More blue</text></g>
+      <g class="pl-pop" style="animation-delay:.4s"><text x="40" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#17325f">Which</text><text x="40" y="41" text-anchor="middle" font-size="13" font-weight="800" fill="#17325f">group?</text><path d="M70 32 H108" stroke="#17325f" stroke-width="3"/><path d="M108 32 l-8 -5 v10z" fill="#17325f"/></g>
+      <g class="pl-pop" style="animation-delay:2s"><text x="40" y="88" text-anchor="middle" font-size="13" font-weight="800" fill="#17325f">What is</text><text x="40" y="103" text-anchor="middle" font-size="13" font-weight="800" fill="#17325f">inside?</text><path d="M70 96 H200" stroke="#17325f" stroke-width="3"/><path d="M200 96 l-8 -5 v10z" fill="#17325f"/></g>`, 192, 440),
+    c5: () => wrap(`<g transform="translate(80 0)"><rect x="20" y="8" width="320" height="176" rx="14" fill="#fff" stroke="#17325f" stroke-width="3"/>${Array.from({ length: 10 }, (_, k) => `<rect x="${34 + k * 30}" y="20" width="22" height="22" rx="3" fill="${k < 7 ? R : B}"/>`).join('')}
+      <g class="pl-pulse2">${box(130, 52, 100, 88, 50, 41, 2.6)}</g><rect x="40" y="150" width="130" height="26" rx="6" fill="${R}"/><text x="105" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">More red</text><rect x="190" y="150" width="130" height="26" rx="6" fill="${B}"/><text x="255" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">More blue</text>
+      <text class="pl-hand" x="90" y="212" font-size="30">👆</text></g>`, 216, 440),
+    c4: () => wrap(`<rect x="20" y="8" width="320" height="176" rx="14" fill="#fff" stroke="#17325f" stroke-width="3"/><g class="pl-pulse">${Array.from({ length: 10 }, (_, k) => `<rect x="${34 + k * 30}" y="20" width="22" height="22" rx="3" fill="${k < 7 ? R : B}"/>`).join('')}</g>
+      <g class="pl-pulse2">${box(130, 52, 100, 88, 50, 41, 2.6)}</g><rect x="40" y="150" width="130" height="26" rx="6" fill="${R}"/><text x="105" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">More red</text>
+      <rect x="190" y="150" width="130" height="26" rx="6" fill="${B}"/><text x="255" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">More blue</text>`, 192),
+  };
+})();
+const MONEY_SVG = () => `<svg viewBox="0 0 360 110"><text class="swap1" x="180" y="78" text-anchor="middle" font-size="72" font-weight="800" fill="#065F46" font-family="sans-serif">Rs 1</text><text class="swap2" x="180" y="78" text-anchor="middle" font-size="72" font-weight="800" fill="#065F46" font-family="sans-serif">Rs 4</text></svg>`;
 const INFO_PAGES=[
  // --- Toy Box (group "tb"), shown before the practice; "tbload" pages are shown once, before the first round with a number to remember
  {key:"tb_welcome",  group:"tb", text:"Welcome. Today you will do three short activities.", visual:"welcome"},
  {key:"tb_money",    group:"tb", text:"In each activity you can earn money. You will be given your winnings at the end of the school year, in March.", visual:"march"},
- {key:"tb_box",      group:"tb", text:"In the first activity, you will see a box of balls.", visual:"tbbox"},
- {key:"tb_task",     group:"tb", text:"You decide whether the box has more red balls or more blue balls.", visual:"tbbuttons"},
- {key:"tb_bar",      group:"tb", text:"First, the tablet picks one group of 10 boxes.", visual:"blankgroups"},
- {key:"tb_bar2",     group:"tb", text:"This group was picked. We can see the mix below. In this group, 7 of the 10 boxes have more red balls, and 3 have more blue balls.", visual:"tbbar"},
- {key:"tb_bar2b",    group:"tb", text:"Then, the tablet picks ONE box from this group, at random.", visual:"boxpick"},
- {key:"tb_bar2c",    group:"tb", text:"That box is the one you see in the picture. Then it is put back in the group.", visual:"boxpick2"},
+ {key:"tb_s0",      group:"tb", lead:"New task starting!", text:"Are you ready? Press Next!"},
+ {key:"tb_s1",      group:"tb", text:"Imagine that your child's kindergarten teacher has given the children a task: putting red and blue balls into boxes.", visual:"pl_c1t"},
+ {key:"tb_s2",      group:"tb", text:"She says: each box can have only 100 balls!", visual:"pl_cHund"},
+ {key:"tb_s3",      group:"tb", text:"She also says: a box can be only one of two types:", visual:"pl_c2"},
+ {key:"tb_s4",      group:"tb", text:"The children follow the instructions carefully and prepare the boxes.", visual:"pl_cLine"},
+ {key:"tb_s5",      group:"tb", text:"Then the teacher arranges the boxes into three types of groups:", visual:"pl_cGroups3"},
+ {key:"tb_s6",      group:"tb", text:"Now our task begins!", visual:"rocket"},
+ {key:"tb_s7",      group:"tb", text:"The teacher picks one group.", visual:"pl_cPickGrp"},
+ {key:"tb_s8",      group:"tb", text:"And one box is picked from that group.", visual:"pl_cPick"},
+ {key:"tb_s9",      group:"tb", text:"And it is shown to you!", visual:"pl_c4"},
+ {key:"tb_s10",     group:"tb", text:"Your task: look at which group the box comes from, and look at what is inside the box.", visual:"pl_cTask"},
+ {key:"tb_s11",     group:"tb", text:"And decide: does this box have more red balls or more blue balls?", visual:"pl_c5"},
+ {key:"tb_s12",     group:"tb", text:"Each correct answer earns you money!", visual:"money"},
  {key:"tb_bar3",     group:"tb", text:"The group of boxes may change from one picture to the next, *without any notice*. So keep an eye out for the squares above each picture!", visual:"priorchange"},
- {key:"tb_pay1",     group:"tb", text:"You earn money for every correct answer."},
  {key:"tb_pay2",     group:"tb", text:"In some rounds each correct answer earns Rs 1, and in other rounds Rs 4."},
  {key:"tb_practice", group:"tb", text:"First, some practice pictures, where nothing is real and the tablet tells you if you were right."},
  {key:"tb_real",     group:"tbreal", text:"Now the real rounds begin."},
@@ -2580,7 +2635,9 @@ function buildSteps(){
   const st=[];
   const add=(id,module,meta)=>st.push({id,module,meta:meta||{}});
   const pg=(k,mod)=>add("info",mod,{key:k});
-  INFO_PAGES.filter(p=>p.group==="tb").forEach(p=>pg(p.key,"toybox"));
+  INFO_PAGES.filter(p=>p.group==="tb"&&p.key!=="tb_practice").forEach(p=>pg(p.key,"toybox"));
+  add("tb_check","toybox",{idx:0});add("tb_check","toybox",{idx:1});
+  pg("tb_practice","toybox");
   // --- Toy box practice: note the pay, two pictures (the box type and the prior change between them), twice; then the number
   let prevK=null;
   // The "group has changed" note is shown ONLY in practice (it teaches the idea). Real rounds change the group silently.
@@ -2702,6 +2759,22 @@ SCREENS.tb_trial=(step)=>{
     m.practice?nb:"");
 };
 
+const TB_CHECKS=[
+  {key:"box_row",q:"Out of every 10 boxes here, how many have more RED balls?",show:()=>[priorBar(7)],opts:["3","7","10"],ok:1,fix:"Count the red boxes. In this row 7 boxes are red, so 7 of every 10 boxes have more red balls."},
+  {key:"question",q:"You will be asked the same question on every picture. Which question is it?",show:()=>[],opts:["Does the box have more red balls or more blue balls?","How many balls are in the box in total?","How many boxes are in the picture?"],ok:0,fix:"The question is: does the box have more red balls or more blue balls?"}];
+SCREENS.tb_check=(step)=>{
+  const c=TB_CHECKS[step.meta.idx];let tries=0;const picked=[];
+  const fb=h("div",{}),box=h("div",{style:"display:flex;flex-direction:column;gap:10px"});
+  const order=shuffle(c.opts.map((_,k)=>k));
+  const bs=order.map(k=>h("button",{class:"btn sec opt","data-id":"opt"+k,"data-ok":k===c.ok?"1":"0",style:"min-height:60px;font-size:22px",onclick:()=>{
+    picked.push(c.opts[k]);const ok=k===c.ok;tries++;ev("check",{key:c.key,attempt:tries,picked:c.opts[k],ok});
+    bs.forEach(x=>x.disabled=true);fb.innerHTML="";
+    const last=!ok&&tries>=2;
+    fb.append(h("div",{class:"card",style:"border:3px solid "+(ok?"var(--ok)":"var(--red)")+";text-align:center"},h("p",{style:"font-size:22px;font-weight:700;margin:0"},ok?"Correct!":c.fix),last?h("p",{style:"font-size:20px;margin:6px 0 0"},"Please ask the enumerator if anything is unclear."):""),
+      btn(ok||last?"Next":"Try again",()=>{if(ok||last)next({check:c.key,attempts:tries,correct:ok,picked});else{fb.innerHTML="";bs.forEach(x=>x.disabled=false)}}));
+  }},c.opts[k]));
+  frame(step,h("div",{style:"display:flex;flex-direction:column;gap:12px"},h("span",{class:"pill"},"Quick check"),h("h2",{style:"margin:6px 0"},c.q),...c.show(),...bs,fb));
+};
 SCREENS.tb_prior=(step)=>{
   const m=step.meta,k=m.prior;
   frame(step,h("div",{class:"card",style:"display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:16px 12px"},
@@ -2789,7 +2862,7 @@ function optCard(kind,key,price,onTap,still){
 /* Back is for instructions, practice and setup (where someone flubs a page or the language).
    It is never offered on a real measurement screen, and never from the page after it back INTO one:
    real Toy Box pictures and number recall, the tapping task and its end page, and the final draw. */
-const measured=st=>!!st&&((st.id==="tb_trial"&&!st.meta.practice)||(st.id==="tb_digits_recall"&&!st.meta.practice)||(st.id==="pl_slider"&&!st.meta.practice)||st.id==="pl_comprehension"||["effort_task","effort_end","thanks"].includes(st.id));
+const measured=st=>!!st&&((st.id==="tb_trial"&&!st.meta.practice)||(st.id==="tb_digits_recall"&&!st.meta.practice)||(st.id==="pl_slider"&&!st.meta.practice)||st.id==="pl_comprehension"||st.id==="tb_check"||["effort_task","effort_end","thanks"].includes(st.id));
 let navBack=false;
 function canBack(step){if(S.mode==="parent_device"&&S.cursor===0)return false;return !measured(step)&&!measured(S.steps[S.cursor-1])}
 function goBack(){
@@ -2810,6 +2883,9 @@ function navRow(step,fn,label){
   return r;
 }
 function infoVisual(v){
+  if(v&&v.startsWith("pl_"))return h("div",{html:PL[v.slice(3)](),style:"width:100%;display:flex;justify-content:center"});
+  if(v==="rocket")return h("div",{style:"font-size:96px;text-align:center;line-height:1.1"},"🚀");
+  if(v==="money")return h("div",{html:MONEY_SVG(),style:"width:100%;max-width:360px"});
   if(v==="coins")return coinGrid(CONFIG.tokensTotal,0,true);
   if(v==="dal")return h("div",{style:"display:flex;flex-direction:column;gap:10px;align-items:center;width:100%"},coinGrid(CONFIG.tokensTotal,0,true,String(CONFIG.gramsPerToken)),h("div",{class:"big"},"= "+tokensToG(CONFIG.tokensTotal)+" g"));
   if(v==="item"||v==="biscuit")return h("div",{style:"display:flex;flex-direction:column;gap:6px;align-items:center"},itemPic("practice",true),h("b",{style:"font-size:24px"},CONFIG.items.practice.name));
