@@ -2505,7 +2505,8 @@ const INFO_PAGES=[
  // --- Toy Box (group "tb"), shown before the practice; "tbload" pages are shown once, before the first round with a number to remember
  {key:"tb_welcome",  group:"tb", text:"Welcome. Today you will do three short activities.", visual:"welcome"},
  {key:"tb_money",    group:"tb", text:"In each activity you can earn money. You will be given your winnings at the end of the school year, in March.", visual:"march"},
- {key:"tb_s0",      group:"tb", lead:"New task starting!", text:"Are you ready? Press Next!"},
+ {key:"tb_first",   group:"tb", text:"In the first activity, you will see a box of balls.", visual:"tbbox"},
+ {key:"tb_s0",      group:"tb", lead:"First task starting!", text:"Are you ready? Press Next!"},
  {key:"tb_s1",      group:"tb", text:"Imagine that your child's kindergarten teacher has given the children a task: putting red and blue balls into boxes.", visual:"pl_c1t"},
  {key:"tb_s2",      group:"tb", text:"She says: each box can have only 100 balls!", visual:"pl_cHund"},
  {key:"tb_s3",      group:"tb", text:"She also says: a box can be only one of two types:", visual:"pl_c2"},
@@ -3400,7 +3401,7 @@ document.getElementById("adm-lang").onclick=e=>{e.preventDefault();if(!S||!S.ste
   CONFIG.languages.forEach(([c,n])=>bx.append(btn(n+(S.lang===c?"  ✓":""),()=>{if(c!==S.lang){(S.langChanges=S.langChanges||[]).push({at:new Date().toISOString(),from:S.lang,to:c,step:S.cursor});S.lang=c;save()}ov.remove();render()},c===S.lang?"":"sec")));
   bx.append(btn("Close",()=>ov.remove(),"sec"));ov.append(bx);document.body.append(ov)};
 /* preview only (CONFIG.jumpMenu): jump to a section for review. Off in the field build. */
-const JUMPS=[["Toy Box: box story",s=>s.meta&&s.meta.key==="tb_s0"],["Toy Box: quick checks",s=>s.id==="tb_check"],["Toy Box: practice",s=>s.meta&&s.meta.key==="tb_practice"],["Toy Box: number task intro",s=>s.meta&&s.meta.key==="tb_load1"],["Toy Box: real rounds",s=>s.meta&&s.meta.key==="tb_real"],["Tapping task",s=>s.module==="effort"],["Dal: intro",s=>s.meta&&s.meta.key==="shop_intro"],["Dal: practice",s=>s.id==="pl_slider"&&s.meta&&s.meta.practice],["Dal: checks",s=>s.id==="pl_comprehension"],["Dal: real choices",s=>(s.id==="pl_slider"||s.id==="pl_choice")&&!(s.meta&&s.meta.practice)],["Thank you",s=>s.id==="thanks"]];
+const JUMPS=[["Toy Box: box story",s=>s.meta&&s.meta.key==="tb_first"],["Toy Box: quick checks",s=>s.id==="tb_check"],["Toy Box: practice",s=>s.meta&&s.meta.key==="tb_practice"],["Toy Box: number task intro",s=>s.meta&&s.meta.key==="tb_load1"],["Toy Box: real rounds",s=>s.meta&&s.meta.key==="tb_real"],["Tapping task",s=>s.module==="effort"],["Dal: intro",s=>s.meta&&s.meta.key==="shop_intro"],["Dal: practice",s=>s.id==="pl_slider"&&s.meta&&s.meta.practice],["Dal: checks",s=>s.id==="pl_comprehension"],["Dal: real choices",s=>(s.id==="pl_slider"||s.id==="pl_choice")&&!(s.meta&&s.meta.practice)],["Thank you",s=>s.id==="thanks"]];
 function setupJump(){
   const sel=document.getElementById("adm-jump");if(!CONFIG.jumpMenu||!sel)return;
   sel.style.display="";sel.innerHTML="";sel.append(h("option",{value:""},"Jump to…"));
