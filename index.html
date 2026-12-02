@@ -2511,6 +2511,7 @@ const PL = (() => {
 const MONEY_SVG = () => `<svg viewBox="0 0 360 110"><text class="swap1" x="180" y="78" text-anchor="middle" font-size="72" font-weight="800" fill="#065F46" font-family="sans-serif">Rs 1</text><text class="swap2" x="180" y="78" text-anchor="middle" font-size="72" font-weight="800" fill="#065F46" font-family="sans-serif">Rs 4</text></svg>`;
 const INFO_PAGES=[
  // --- Toy Box (group "tb"), shown before the practice; "tbload" pages are shown once, before the first round with a number to remember
+ {key:"next_task",  group:"x", lead:"Next task starting!", text:"Are you ready? Press Next!"},
  {key:"tb_welcome",  group:"tb", text:"Welcome. Today you will do three short activities.", visual:"welcome"},
  {key:"tb_money",    group:"tb", text:"In each activity you can earn money. You will be given your winnings at the end of the school year, in March.", visual:"march"},
  {key:"tb_first",   group:"tb", text:"In the first activity, you will see a box of balls.", visual:"tbbox"},
@@ -2683,7 +2684,9 @@ function buildSteps(){
     if(c.load)add("tb_digits_recall","toybox",{block:bi+1,digits});
   });
   add("tb_done","toybox");
-  const addEffort=()=>{
+  if(!CONFIG.toyboxOnly)pg("next_task",CONFIG.effort.enabled&&CONFIG.effort.position==="before_shop"?"effort":"ladder");   // "Next task starting!" after the Toy Box
+  const addEffort=(afterShop)=>{
+    if(afterShop)pg("next_task","effort");   // tapping follows the dal shop
     INFO_PAGES.filter(p=>p.group==="ef").forEach(p=>pg(p.key,"effort"));
     add("effort_task","effort",{practice:true});
     add("effort_end","effort",{practice:true});
@@ -2691,7 +2694,7 @@ function buildSteps(){
     add("effort_task","effort",{});
     add("effort_end","effort",{});
   };
-  if(CONFIG.effort.enabled&&CONFIG.effort.position==="before_shop")addEffort();
+  if(CONFIG.effort.enabled&&CONFIG.effort.position==="before_shop"){addEffort();pg("next_task","ladder")}   // "Next task starting!" before the dal
   // --- trading shop: info pages, practice, demo draw, quiz, then 5 real lists. One price per screen, random order.
   S.takeLeft=rng()<0.5;                       // side of the "take it" card (choices mode), fixed for the whole session
   S.shopMode=CONFIG.shopMode;
@@ -2718,7 +2721,7 @@ function buildSteps(){
       pr.forEach((x,i)=>add("pl_choice","ladder",{key:k,price:x,pos:i+1,n:pr.length}));
     });
   }
-  if(CONFIG.effort.enabled&&CONFIG.effort.position!=="before_shop")addEffort();
+  if(CONFIG.effort.enabled&&CONFIG.effort.position!=="before_shop")addEffort(true);
   add("thanks","payout");
   return st;
 }
