@@ -61,6 +61,14 @@ svg{max-width:100%;height:auto}:root{--pic:min(calc(100vw - 44px),calc(100dvh - 
 .pl-hand{animation:plhand 1.4s ease-in-out infinite}@keyframes plhand{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 .swap1{animation:swap1 4s infinite}.swap2{animation:swap2 4s infinite}
 @keyframes swap1{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}@keyframes swap2{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
+.tp-a,.tp-b{transform-box:fill-box;transform-origin:center}
+.tp-a{animation:tpa 3s infinite}.tp-b{animation:tpb 3s infinite}
+@keyframes tpa{0%,5%{transform:scale(1);opacity:.55}12%,28%{transform:scale(1.12);opacity:1}40%,100%{transform:scale(1);opacity:.55}}
+@keyframes tpb{0%,45%{transform:scale(1);opacity:.55}55%,70%{transform:scale(1.12);opacity:1}82%,100%{transform:scale(1);opacity:.55}}
+.tp-plus{animation:tpplus 3s infinite;opacity:0}@keyframes tpplus{0%,72%{opacity:0;transform:translateY(8px)}80%,95%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+.tr-l{animation:trl 4s ease-in-out infinite}.tr-r{animation:trr 4s ease-in-out infinite}
+@keyframes trl{0%,15%{transform:translateX(0)}45%,70%{transform:translateX(150px)}100%{transform:translateX(0)}}
+@keyframes trr{0%,15%{transform:translateX(0)}45%,70%{transform:translateX(-150px)}100%{transform:translateX(0)}}
 </style>
 </head>
 <body>
@@ -2506,6 +2514,12 @@ const INFO_PAGES=[
  {key:"tb_welcome",  group:"tb", text:"Welcome. Today you will do three short activities.", visual:"welcome"},
  {key:"tb_money",    group:"tb", text:"In each activity you can earn money. You will be given your winnings at the end of the school year, in March.", visual:"march"},
  {key:"tb_first",   group:"tb", text:"In the first activity, you will see a box of balls.", visual:"tbbox"},
+ {key:"tb_first2",  group:"tb", text:"You will need to decide: more red balls or more blue balls? Each right answer earns you points.", visual:"tbbuttons"},
+ {key:"tb_second",   group:"tb", text:"In the second activity, you will need to tap on the screen in a sequence.", visual:"tapseq"},
+ {key:"tb_second2",  group:"tb", text:"Each correct sequence earns you points.", visual:"tapseq2"},
+ {key:"tb_third",    group:"tb", text:"Finally, in the last activity, you will trade dal for some goods.", visual:"tradeanim"},
+ {key:"tb_third2",   group:"tb", text:"Give what you think is best!", visual:"tradeanim"},
+ {key:"tb_time",     group:"tb", text:"The whole activity will take no more than 15 minutes. 😊"},
  {key:"tb_s0",      group:"tb", lead:"First task starting!", text:"Are you ready? Press Next!"},
  {key:"tb_s1",      group:"tb", text:"Imagine that your child's kindergarten teacher has given the children a task: putting red and blue balls into boxes.", visual:"pl_c1t"},
  {key:"tb_s2",      group:"tb", text:"She says: each box can have only 100 balls!", visual:"pl_cHund"},
@@ -2886,6 +2900,8 @@ function navRow(step,fn,label){
 }
 function infoVisual(v){
   if(v&&v.startsWith("pl_"))return h("div",{html:PL[v.slice(3)](),style:"width:100%;display:flex;justify-content:center"});
+  if(v==="tapseq"||v==="tapseq2"){const two=v==="tapseq2";return h("div",{style:"width:100%;max-width:360px",html:`<svg viewBox="0 0 360 150"><g class="tp-a"><rect x="40" y="20" width="110" height="80" rx="16" fill="#2c6b8a"/><text x="95" y="75" text-anchor="middle" font-size="52" font-weight="800" fill="#fff" font-family="sans-serif">A</text></g><g class="tp-b"><rect x="210" y="20" width="110" height="80" rx="16" fill="#2c6b8a"/><text x="265" y="75" text-anchor="middle" font-size="52" font-weight="800" fill="#fff" font-family="sans-serif">B</text></g><text x="180" y="68" text-anchor="middle" font-size="30" fill="#6b6b6b" font-family="sans-serif">→</text>${two?'<text class="tp-plus" x="180" y="136" text-anchor="middle" font-size="30" font-weight="800" fill="#065F46" font-family="sans-serif">+1 point!</text>':''}</svg>`})}
+  if(v==="tradeanim")return h("div",{style:"width:100%;max-width:360px",html:`<svg viewBox="0 0 360 150"><g class="tr-l"><rect x="35" y="35" width="70" height="80" rx="8" fill="#e9b949" stroke="#9a6b12" stroke-width="3"/><text x="70" y="82" text-anchor="middle" font-size="22" font-weight="800" fill="#5b3b05" font-family="sans-serif">DAL</text></g><g class="tr-r"><text x="290" y="92" text-anchor="middle" font-size="64" font-family="sans-serif">🎁</text></g><text x="180" y="82" text-anchor="middle" font-size="34" fill="#6b6b6b" font-family="sans-serif">⇄</text></svg>`});
   if(v==="rocket")return h("div",{style:"font-size:96px;text-align:center;line-height:1.1"},"🚀");
   if(v==="money")return h("div",{html:MONEY_SVG(),style:"width:100%;max-width:360px"});
   if(v==="coins")return coinGrid(CONFIG.tokensTotal,0,true);
