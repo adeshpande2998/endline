@@ -65,7 +65,7 @@ svg{max-width:100%;height:auto}:root{--pic:min(calc(100vw - 44px),calc(100dvh - 
 </head>
 <body>
 <div id="app"></div>
-<div class="admin"><a href="#" id="adm-lang">language</a><a href="#" id="adm-export">export</a><a href="#" id="adm-reset">reset</a></div>
+<div class="admin"><select id="adm-jump" style="display:none;font-size:13px;max-width:150px"></select><a href="#" id="adm-lang">language</a><a href="#" id="adm-export">export</a><a href="#" id="adm-reset">reset</a></div>
 <script>/* qrcode-generator 2.0.4, MIT, Kazuhiko Arase */
 //---------------------------------------------------------------------
 //
@@ -2382,6 +2382,7 @@ const CONFIG = {
            position:"before_shop", // "before_shop" (between Toy Box and the shop; decided 24 Nov) or "after_shop". Same for every arm.
            seconds:120, practiceSeconds:15, paisePerPoint:10, showCount:false},   // placeholders: calibrate in the pilot
   endpoint: "https://script.google.com/macros/s/AKfycbwhPhYKZBBe-EG25N-Z7d21-duKaLKN0fyPBdJPK74oL0LX7S6LTYe1YcBW4j7_REi3nA/exec",                // web address of the receiver (Google Apps Script, see tools/endline_endpoint.gs). Empty = answers stay on the device only.
+  jumpMenu: false,                 // true only in the review preview: adds a "Jump to…" menu
   repo: "adeshpande2998/endline",   // GitHub repo whose media/ folder holds the voice notes and photos
   publicUrl: "https://adeshpande2998.github.io/endline/index.html",   // address put into the QR code when the app is not served over http(s)
   items: {                      // placeholder wording; replace after piloting
@@ -3135,6 +3136,7 @@ function drawTradingDecision(){
   if(S.shopMode==="slider"){
     const by={};S.screens.filter(r=>r.screen==="pl_slider"&&!r.meta.practice&&!r.superseded&&r.response&&r.response.push!=null).forEach(r=>{by[r.meta.key]=r.response.push});
     const pushes=(S.listOrder||[]).filter(k=>by[k]!==undefined).map(k=>({key:k,push:by[k]}));S.shopSummary=pushes;
+    if(!pushes.length&&CONFIG.jumpMenu)pushes.push({key:"easyDeck",push:5});   // review preview only: jumped here without answering
     const dr=mulberry32(S.seed^0x9e3779b1);const li=Math.floor(dr()*pushes.length);const L=pushes[li];
     const price=Math.floor(dr()*(CONFIG.tokensTotal+1));const o=bdmOutcome(L.push,price);
     S.draw={mode:"slider",listIndex:li,listKey:L.key,push:L.push,price,bought:o.buy,tokensPaid:o.paid,tokensKept:CONFIG.tokensTotal-o.paid,grams:tokensToG(CONFIG.tokensTotal-o.paid),itemReceived:o.buy?L.key:null};
@@ -3397,6 +3399,20 @@ document.getElementById("adm-lang").onclick=e=>{e.preventDefault();if(!S||!S.ste
   const bx=h("div",{class:"card",style:"display:flex;flex-direction:column;gap:12px;min-width:240px"},h("h2",{},"Language"));
   CONFIG.languages.forEach(([c,n])=>bx.append(btn(n+(S.lang===c?"  ✓":""),()=>{if(c!==S.lang){(S.langChanges=S.langChanges||[]).push({at:new Date().toISOString(),from:S.lang,to:c,step:S.cursor});S.lang=c;save()}ov.remove();render()},c===S.lang?"":"sec")));
   bx.append(btn("Close",()=>ov.remove(),"sec"));ov.append(bx);document.body.append(ov)};
+/* preview only (CONFIG.jumpMenu): jump to a section for review. Off in the field build. */
+const JUMPS=[["Toy Box: box story",s=>s.meta&&s.meta.key==="tb_s0"],["Toy Box: quick checks",s=>s.id==="tb_check"],["Toy Box: practice",s=>s.meta&&s.meta.key==="tb_practice"],["Toy Box: number task intro",s=>s.meta&&s.meta.key==="tb_load1"],["Toy Box: real rounds",s=>s.meta&&s.meta.key==="tb_real"],["Tapping task",s=>s.module==="effort"],["Dal: intro",s=>s.meta&&s.meta.key==="shop_intro"],["Dal: practice",s=>s.id==="pl_slider"&&s.meta&&s.meta.practice],["Dal: checks",s=>s.id==="pl_comprehension"],["Dal: real choices",s=>(s.id==="pl_slider"||s.id==="pl_choice")&&!(s.meta&&s.meta.practice)],["Thank you",s=>s.id==="thanks"]];
+function setupJump(){
+  const sel=document.getElementById("adm-jump");if(!CONFIG.jumpMenu||!sel)return;
+  sel.style.display="";sel.innerHTML="";sel.append(h("option",{value:""},"Jump to…"));
+  JUMPS.forEach(([n],i)=>sel.append(h("option",{value:i},n)));
+  sel.onchange=()=>{
+    const j=JUMPS[sel.value];sel.value="";if(!j||!S||!S.steps||S.cursor>=S.steps.length)return;
+    const idx=S.steps.findIndex(j[1]);if(idx<0){alert("This section is not in this session.");return}
+    (S.jumps=S.jumps||[]).push({at:new Date().toISOString(),from:S.cursor,to:idx});
+    leaveScreen({jump:true});S.cursor=idx;save();render();
+  };
+}
+setupJump();
 document.getElementById("adm-export").onclick=e=>{e.preventDefault();showSendPanel()};
 document.getElementById("adm-reset").onclick=e=>{e.preventDefault();if(confirm("Delete the UNFINISHED session on this tablet? Finished sessions are kept.")){localStorage.removeItem(KEY);S=null;setup()}};
 
