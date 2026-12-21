@@ -2903,6 +2903,7 @@ function goBack(){
     leaveScreen({back:true});S=null;try{localStorage.removeItem(KEY)}catch(e){}window.__prefill=pre;setup();return;
   }
   leaveScreen({back:true});S.cursor--;
+  while(S.cursor>0){const t=S.steps[S.cursor];if(t.id==="info"&&!INFO_PAGES.some(p=>p.key===t.meta.key))S.cursor--;else break}   // step over pages that no longer exist
   S.screens.forEach(r=>{if(r.step_index===S.cursor&&!(r.response&&r.response.back))r.superseded=true});
   save();render();
 }
