@@ -61,6 +61,9 @@ svg{max-width:100%;height:auto}:root{--pic:min(calc(100vw - 44px),calc(100dvh - 
 .pl-fing{animation:plfing 6s ease-in-out infinite}@keyframes plfing{0%,22%{transform:translateY(0)}33%,55%{transform:translateY(72px)}66%,90%{transform:translateY(144px)}100%{transform:translateY(0)}}
 .pl-hand{animation:plhand 1.4s ease-in-out infinite}@keyframes plhand{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 .itemcyc{animation:itemin .7s both}@keyframes itemin{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.nt-pkt{animation:ntgo 4s ease-in-out infinite}@keyframes ntgo{0%,10%{transform:translateX(0)}35%{transform:translateX(56px)}42%{transform:translateX(50px)}60%,100%{transform:translateX(0)}}
+.nt-x{animation:ntx 4s ease-in-out infinite;transform-origin:center}@keyframes ntx{0%,34%{opacity:0;transform:scale(.4)}42%,62%{opacity:1;transform:scale(1)}72%,100%{opacity:0}}
+.nt-item{animation:ntitem 4s infinite}@keyframes ntitem{0%,34%{transform:translateX(0)}38%{transform:translateX(5px)}42%{transform:translateX(-5px)}46%,100%{transform:translateX(0)}}
 .swap1{animation:swap1 4s infinite}.swap2{animation:swap2 4s infinite}
 @keyframes swap1{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}@keyframes swap2{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
 .tp-a,.tp-b{transform-box:fill-box;transform-origin:center}
@@ -2576,8 +2579,8 @@ const INFO_PAGES=[
  {key:"random1s", mode:"slider", text:"The tablet picks one item at random, and only that one is traded in real life.", visual:"pickphone"},
  {key:"price1",   mode:"slider", text:"Then the tablet picks **its own price** for that item.", visual:"price"},
  {key:"price2",   mode:"slider", text:"If the tablet's price is the same as or less than your price, the trade happens.", visual:"winA"},
- {key:"price2b",  mode:"slider", text:"You pay the tablet's price, keep the rest of your dal, and get the item.", visual:"winB"},
- {key:"price3",   mode:"slider", text:"If the tablet's price is more than your price, you get no item, and you keep all your dal: 500 g.", visual:"lose"},
+ {key:"price3",   mode:"slider", text:"If the tablet's price is more than your price, there is no trade.", visual:"pricemore"},
+ {key:"price3b",  mode:"slider", text:"You get no item, and you keep all your dal: 500 g.", visual:"notrade"},
  {key:"best",     mode:"slider", text:"So push exactly as much as you would truly give, because pushing less may lose the item, and pushing more may cost too much."},
  {key:"random3s", mode:"slider", text:"We do not know which item it will be. The tablet decides. So answer for every item as if it is the real one."},
  // --- both
@@ -2953,14 +2956,44 @@ function infoVisual(v){
     const show=n=>{num.textContent=packTxt(n);coins.innerHTML="";coins.append(coinGrid(CONFIG.tokensTotal,CONFIG.tokensTotal-n,false))};
     const run=()=>{ if(!dev.isConnected)return;
       tick.style.display="none";dev.style.borderColor="#17325f";
-      const fin=3+Math.floor(Math.random()*10),N=13;let step=0,prev=0;
+      const fin=4,N=13;let step=0,prev=0;
       const frame=()=>{ if(!dev.isConnected)return;
         const last=step===N-1;let n=last?fin:1+Math.floor(Math.random()*CONFIG.tokensTotal);if(!last&&n===prev)n=n%CONFIG.tokensTotal+1;prev=n;show(n);
         if(last){tick.style.display="flex";dev.style.borderColor="#065F46";num.className="big pl-pulse2";setTimeout(()=>{num.className="big";run()},3200);return}
         step++;setTimeout(frame,90+step*step*2.2)};
       frame()};
     setTimeout(run,80);return dev}
-  if(v==="winA")return vcard(...verdictTop("practice",6,4));
+  if(v==="winA"){   // top: price comparison; below: 4 of the 20 packets go right while the item comes left
+    const price=4,push=6,tot=CONFIG.tokensTotal;
+    const pk=[0,1,2,3].map(i=>`<rect x="${40+(i%2)*32}" y="${28+Math.floor(i/2)*38}" width="28" height="34" rx="4" fill="#e9b949" stroke="#9a6b12" stroke-width="2.5"/>`).join("");
+    const svg=`<svg viewBox="0 0 360 150"><g class="tr-l">${pk}<text x="68" y="118" text-anchor="middle" font-size="20" font-weight="800" fill="#5b3b05" font-family="sans-serif">${price} packets</text></g><g class="tr-r"><text x="290" y="82" text-anchor="middle" font-size="64" font-family="sans-serif">🎁</text></g></svg>`;
+    return vcard(h("div",{class:"row c",style:"gap:8px;flex-wrap:wrap;font-size:26px;font-weight:700"},h("span",{},"Tablet's price: "+packTxt(price)),h("span",{style:"font-size:34px"},"<"),h("span",{},"Your price: "+packTxt(push))),
+      h("div",{style:"width:100%;max-width:360px",html:svg}),
+      h("div",{style:"display:flex;flex-direction:column;gap:6px;align-items:flex-start;width:100%"},coinGrid(tot,price,true),h("div",{style:"font-size:24px;font-weight:700"},packTxt(tot-price))),
+      h("p",{style:"font-size:22px;font-weight:700;margin:4px 0"},packTxt(price)+" exchanged for the item, "+(tot-price)+" kept with you"))}
+  if(v==="pricemore"){   // the tablet picks 9 packets, which is more than your 6 (cosmetic only)
+    const push=6,fin=9;
+    const num=h("div",{class:"big",style:"font-size:34px"},""),coins=h("div",{style:"width:100%"});
+    const dev=h("div",{style:"position:relative;width:230px;border:10px solid #17325f;border-radius:26px;background:#f1eee4;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;box-shadow:0 4px 14px rgba(0,0,0,.15);margin:8px auto"},h("div",{class:"mut"},"Tablet's price"),num,coins);
+    const mine=h("div",{class:"big",style:"font-size:26px"},"Your price: "+packTxt(push)),more=h("div",{style:"font-size:26px;font-weight:800;color:var(--red);min-height:34px"},"");
+    const out=h("div",{style:"display:flex;flex-direction:column;align-items:center;gap:6px;width:100%"},dev,mine,more);
+    const show=n=>{num.textContent=packTxt(n);coins.innerHTML="";coins.append(coinGrid(CONFIG.tokensTotal,CONFIG.tokensTotal-n,false))};
+    const run=()=>{ if(!out.isConnected)return;more.textContent="";dev.style.borderColor="#17325f";
+      const N=13;let step=0,prev=0;
+      const frame=()=>{ if(!out.isConnected)return;
+        const last=step===N-1;let n=last?fin:1+Math.floor(Math.random()*CONFIG.tokensTotal);if(!last&&n===prev)n=n%CONFIG.tokensTotal+1;prev=n;show(n);
+        if(last){dev.style.borderColor="#b3261e";more.textContent=fin+" is more than "+push+"!";num.className="big pl-pulse2";setTimeout(()=>{num.className="big";run()},3600);return}
+        step++;setTimeout(frame,90+step*step*2.2)};
+      frame()};
+    setTimeout(run,80);return out}
+  if(v==="notrade"){   // no trade: the packets set off towards the item, a cross appears, the packets come back
+    const pkt='<svg width="30" height="34" viewBox="0 0 30 34"><rect x="1.5" y="1.5" width="27" height="31" rx="4" fill="#e9b949" stroke="#9a6b12" stroke-width="2.5"/></svg>';
+    const mid=h("div",{style:"position:relative;width:96px;height:70px;flex:none"},h("div",{class:"nt-pkt",style:"position:absolute;left:0;top:18px",html:pkt}),h("div",{class:"nt-x",style:"position:absolute;left:34px;top:0;font-size:56px;font-weight:800;color:var(--red);opacity:0"},"✗"));
+    return h("div",{style:"display:flex;flex-direction:column;align-items:center;gap:10px;width:100%"},
+      h("div",{style:"display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:4px;width:100%"},
+        h("div",{style:"display:flex;flex-direction:column;align-items:center;gap:4px;width:150px;flex:none"},coinGrid(CONFIG.tokensTotal,0,false),h("b",{style:"font-size:20px"},"Your dal")),
+        mid,h("div",{class:"nt-item",style:"flex:none"},itemPic("easyDeck"))),
+      h("div",{class:"big",style:"font-size:26px"},packTxt(CONFIG.tokensTotal)+" kept"))}
   if(v==="winB")return vcard(...verdictBottom("practice",4));
   if(v==="win")return ex(6,4,true);
   if(v==="lose")return ex(4,9,false);
@@ -3000,6 +3033,7 @@ function infoVisual(v){
 }
 SCREENS.info=(step)=>{
   const P=INFO_PAGES.find(p=>p.key===step.meta.key);
+  if(!P){setTimeout(()=>next({skipped_missing_page:step.meta.key}),0);return}   // a page that no longer exists (e.g. a session saved by an older version)
   frame(step,h("div",{class:"card",style:"display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center;padding:24px 18px"},
     P.lead?h("div",{style:"font-size:40px;font-weight:800;color:var(--red);text-align:center"},P.lead):"",h("p",{style:"font-size:26px;line-height:1.4"},rich(P.text)),infoVisual(P.visual)),navRow(step));
 };
