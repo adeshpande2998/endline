@@ -3283,7 +3283,7 @@ SCREENS.thanks=(step)=>{
       if(r.left===0&&r.unver){status.append(h("h2",{},"Probably sent"),h("p",{style:"font-size:22px"},"Please show this to the enumerator before you close the page."));return}
       if(r.left===0){status.append(h("h2",{style:"color:var(--ok)"},"Sent"),h("p",{style:"font-size:22px"},"Your answers have been sent. Thank you! You can close this page."));return}
       window.__retry=run;
-      status.append(h("p",{style:"font-size:22px"},"Not sent yet. Your answers are saved on this phone. Please keep this page open and ask the enumerator to share their hotspot. Then press Try again."),btn("Try again",run))};
+      status.append(h("p",{style:"font-size:22px"},"Not sent yet. Your answers are saved on this phone. Please keep this page open and ask the enumerator to share their hotspot. Then press the button."),btn("Check internet and send",async()=>{status.innerHTML="";status.append(h("p",{style:"font-size:22px"},"Checking the internet..."));if(!(await checkNet())){status.innerHTML="";window.__retry=null;status.append(h("p",{class:"err",style:"font-size:22px"},NO_NET),btn("Check internet and send",()=>{window.__retry=null;run()}));return}run()}))};
     frame(step,h("div",{style:"display:flex;flex-direction:column;gap:12px"},h("div",{class:"card",style:"text-align:center;display:flex;flex-direction:column;gap:10px"},h("h2",{},"Thank you"),...revealLines(d),h("p",{},"This part is finished.")),status));
     run();return;
   }
@@ -3351,10 +3351,10 @@ async function parentHome(){   // a parent's phone opened without a fresh link
   const old=load();const left=Object.values(await dbAll("s")).filter(x=>!x.sent).length;
   const card=h("div",{class:"card",style:"display:flex;flex-direction:column;gap:12px;text-align:center"});
   if(old&&!old.finished)card.append(h("h2",{},"Carry on?"),h("p",{},"An activity for ID "+old.pid+" is not finished."),btn("Carry on",()=>{S=old;rng=mulberry32(S.seed^0xabcdef);render()}));
-  else if(left){const msg=h("p",{style:"font-size:20px"},"Your answers are saved on this phone but have not been sent yet. Please connect to the internet (ask the enumerator for their hotspot) and press Send.");
-    card.append(h("h2",{},"Not sent yet"),msg,btn("Send",async()=>{msg.textContent="Sending...";const r=await uploadPending();msg.textContent=r.left===0?"Sent. Thank you!":"Still not sent. Please try again with a connection."}))}
+  else if(left){const msg=h("p",{style:"font-size:20px"},"Your answers are saved on this phone but have not been sent yet. Please connect to the internet (ask the enumerator for their hotspot) and press the button.");
+    card.append(h("h2",{},"Not sent yet"),msg,btn("Check internet and send",async()=>{msg.textContent="Checking the internet...";if(!(await checkNet())){msg.textContent=NO_NET;return}msg.textContent="Sending...";const r=await uploadPending();msg.textContent=r.left===0?"Sent. Thank you!":"Still not sent. Please try again with a connection."}))}
   else card.append(h("h2",{},"Thank you"),h("p",{style:"font-size:22px"},"This activity is finished. You can close this page."));
-  card.append(h("a",{href:"#",style:"font-size:12px;color:#aaa",onclick:ev=>{ev.preventDefault();try{localStorage.removeItem("endline_parent_mode")}catch(e){}document.body.classList.remove("parent");setup()}},"enumerator"));
+  if(location.hash==="#enumerator")card.append(h("a",{href:"#",style:"font-size:12px;color:#aaa",onclick:ev=>{ev.preventDefault();try{localStorage.removeItem("endline_parent_mode")}catch(e){}document.body.classList.remove("parent");setup()}},"enumerator"));
   el.append(card);
 }
 
@@ -3465,6 +3465,10 @@ async function flushQR(){
   qrQueueSet(rest);
 }
 let uploading=null;
+async function checkNet(){   // true only if the receiver can really be reached (not just wifi switched on)
+  if(!navigator.onLine)return false;if(!CONFIG.endpoint)return true;
+  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);const r=await fetch(CONFIG.endpoint+"?ping="+Date.now(),{signal:c.signal,cache:"no-store"});clearTimeout(t);return r.ok}catch(e){return false}}
+const NO_NET="No internet connection. Please connect to wifi or a hotspot and press the button again.";
 function uploadPending(){return uploading||(uploading=(async()=>{
   try{
     const unsent=async()=>Object.values(await dbAll("s")).filter(x=>!x.sent).length;
@@ -3486,7 +3490,7 @@ async function showSendPanel(note){
   const msg=h("p",{class:"mut"},pk.list.length+" finished session(s) not yet sent."+(CONFIG.endpoint?"":" Online upload is not set up yet (no receiver address), so answers stay on this device."));
   const box=h("div",{class:"card",style:"display:flex;flex-direction:column;gap:12px"},note?h("h2",{},note):h("h2",{},"Data"),msg,
     h("p",{class:"mut"},"QR codes not yet reported: "+qrQueue().length));
-  box.append(btn("Send now",async()=>{msg.textContent="Sending...";const r=await uploadPending();msg.textContent=r.skipped?"Online upload is not set up yet.":r.ok+" sent, "+r.fail+" failed (no connection?). Failed ones stay on this device. A hotspot works."+(r.dups?" "+r.dups+" had an ID received before (flagged).":"")}));
+  box.append(btn("Check internet and send",async()=>{msg.textContent="Checking the internet...";if(!(await checkNet())){msg.textContent=NO_NET;return}msg.textContent="Sending...";const r=await uploadPending();msg.textContent=r.skipped?"Online upload is not set up yet.":r.ok+" sent, "+r.fail+" failed (no connection?). Failed ones stay on this device. A hotspot works."+(r.dups?" "+r.dups+" had an ID received before (flagged).":"")}));
   box.append(btn("Back up a copy to this device (download)",async()=>{const all=await buildPackage(true);download("endline_all_"+all.stamp+".json",all.json,"application/json");setTimeout(()=>download("endline_all_screens_"+all.stamp+".csv",all.csv,"text/csv"),400)},"sec"),btn("Back to start",()=>setup(),"sec"));
   el.innerHTML="";el.append(box);
 }
