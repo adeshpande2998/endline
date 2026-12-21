@@ -2395,7 +2395,7 @@ const CONFIG = {
            position:"before_shop", // "before_shop" (between Toy Box and the shop; decided 24 Nov) or "after_shop". Same for every arm.
            seconds:120, practiceSeconds:15, paisePerPoint:10, showCount:false},   // placeholders: calibrate in the pilot
   endpoint: "https://script.google.com/macros/s/AKfycbwhPhYKZBBe-EG25N-Z7d21-duKaLKN0fyPBdJPK74oL0LX7S6LTYe1YcBW4j7_REi3nA/exec",                // web address of the receiver (Google Apps Script, see tools/endline_endpoint.gs). Empty = answers stay on the device only.
-  jumpMenu: false,                 // true only in the review preview: adds a "Jump to…" menu
+  jumpMenu: false,                // true only in the review preview: adds a "Jump to…" menu
   repo: "adeshpande2998/endline",   // GitHub repo whose media/ folder holds the voice notes and photos
   publicUrl: "https://adeshpande2998.github.io/endline/index.html",   // address put into the QR code when the app is not served over http(s)
   items: {                      // placeholder wording; replace after piloting
@@ -2405,7 +2405,7 @@ const CONFIG = {
     schoolGood:{icon:"✏️",name:"School supplies bundle", desc:"6 pencils, 2 notebooks and a sharpener. (Confirm contents with the field team. Never show a price here: it would anchor what parents push.)"},
     game:      {icon:"🎲",name:"Snakes and ladders game", desc:"A game to play with your child for 5 to 10 minutes a day"},
     practice:  {icon:"🥦",name:"Cauliflower", desc:""},
-    practice2: {icon:"🪥",name:"Tube of toothpaste", desc:""},
+    practice2: {icon:"🪥",name:"Toothbrush", desc:""},
     practice3: {icon:"🔦",name:"Torch", desc:""}
   }
 };
@@ -2579,15 +2579,14 @@ const INFO_PAGES=[
  {key:"random1s", mode:"slider", text:"The tablet picks one item at random, and only that one is traded in real life.", visual:"pickphone"},
  {key:"price1",   mode:"slider", text:"Then the tablet picks **its own price** for that item.", visual:"price"},
  {key:"price2",   mode:"slider", text:"If the tablet's price is the same as or less than your price, the trade happens.", visual:"winA"},
+ {key:"price2b",  mode:"slider", lead:"Important!", text:"If the trade happens, you give **the tablet's lower price**, not your price!", visual:"paywhich"},
  {key:"price3",   mode:"slider", text:"If the tablet's price is more than your price, there is no trade.", visual:"pricemore"},
  {key:"price3b",  mode:"slider", text:"You get no item, and you keep all your dal: 500 g.", visual:"notrade"},
  {key:"best",     mode:"slider", text:"So push exactly as much as you would truly give, because pushing less may lose the item, and pushing more may cost too much."},
- {key:"random3s", mode:"slider", text:"We do not know which item it will be. The tablet decides. So answer for every item as if it is the real one."},
+ {key:"random3s", mode:"slider", lead:"Remember!", text:"The tablet picks the item at random. We don't know which item it will pick. So answer for every item as truthfully as you can!"},
  // --- both
- {key:"when1",    text:"The tablet picks at the end, after you have finished all of them."},
- {key:"when2",    text:"Your dal, and the item if you get one, will be given to you in March, together with what you earned in the box activity and the tapping task.", visual:"march"},
- {key:"practice", text:"First, let us practise, where nothing is real.", visual:"item"},
- {key:"real",     text:"Now come the real ones, and one of them will really happen."}
+ {key:"practice", text:"First, let us practise with some example items.", visual:"pitem"},
+ {key:"real",     text:"Now we begin with the real items. One of them will be picked at random, and that trade will truly be made."}
 ];
 const hop=(els,seq,hold,paint)=>{let i=0;paint(seq[0]);const tm=setInterval(()=>{if(!els[0].isConnected){clearInterval(tm);return}
   i++;const k=i%(seq.length+hold);paint(k<seq.length?seq[k]:seq[seq.length-1])},650)};
@@ -2866,9 +2865,11 @@ function verdictTop(key,push,price){
 }
 function verdictBottom(key,price){
   const kept=CONFIG.tokensTotal-price;
-  return [itemPic(key),h("div",{class:"cmp",style:"width:100%;flex-direction:column"},
-    h("div",{class:"g"},"Paid price: "+packTxt(price)),
-    h("div",{class:"k"},"Kept: "+packTxt(kept),h("small",{},"("+tokensToG(kept)+" g of dal)")))];
+  const lab=t=>h("div",{style:"font-size:24px;font-weight:700"},t);
+  return [h("div",{style:"display:flex;gap:16px;align-items:flex-start;justify-content:center;width:100%"},
+    h("div",{style:"flex:2;display:flex;flex-direction:column;gap:8px;align-items:center"},coinGrid(CONFIG.tokensTotal,price,true),lab(packTxt(kept))),
+    h("div",{style:"flex:1;display:flex;flex-direction:column;gap:8px;align-items:center"},itemPic(key),coinGrid(price,0),lab(packTxt(price)))),
+    h("p",{style:"font-size:22px;font-weight:700;margin:4px 0"},packTxt(price)+" exchanged for the item, "+kept+" kept with you")];
 }
 const vcard=(...k)=>h("div",{class:"card",style:"display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;width:100%;padding:14px"},...k);
 function verdictCard(win,key,push,price){
@@ -2921,8 +2922,8 @@ function infoVisual(v){
   if(v==="money")return h("div",{html:MONEY_SVG(),style:"width:100%;max-width:360px"});
   if(v==="coins")return coinGrid(CONFIG.tokensTotal,0,true);
   if(v==="dal")return h("div",{style:"display:flex;flex-direction:column;gap:10px;align-items:center;width:100%"},coinGrid(CONFIG.tokensTotal,0,true,String(CONFIG.gramsPerToken)),h("div",{class:"big"},"= "+tokensToG(CONFIG.tokensTotal)+" g"));
-  if(v==="item"||v==="biscuit"){   // loops through the items that are really on offer
-    const keys=["easyDeck","openDeck","childSnack","schoolGood","game"];let i=0;
+  if(v==="item"||v==="biscuit"||v==="pitem"){   // loops through the items that are really on offer (pitem: the practice examples)
+    const keys=v==="pitem"?["practice","practice2","practice3"]:["easyDeck","openDeck","childSnack","schoolGood","game"];let i=0;
     const slot=h("div",{style:"min-height:190px;display:flex;align-items:center;justify-content:center"});
     const show=()=>{const k=keys[i%keys.length];slot.innerHTML="";
       slot.append(h("div",{class:"itemcyc",style:"display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center"},itemPic(k,true)))};
@@ -2946,7 +2947,25 @@ function infoVisual(v){
     setTimeout(run,80);return dev}
   if(v==="pickone"){const d=h("div",{class:"cards8"});for(let i=0;i<8;i++)d.append(h("i",{class:i===3?"pk":""},"?"));return d}
   const ex=(push,price,win)=>verdictCard(win,"practice",push,price);
-  if(v==="push"){ // animated: the number of packets pushed keeps changing, so 6 is clearly not a fixed answer
+  if(v==="push"){   // a finger shows what really happens: touch the bottom rows to push packets across, touch the top rows to pull them back
+    const N=CONFIG.tokensTotal;let g=4;
+    const cmp=h("div",{class:"cmp"}),giveT=h("div",{class:"coins big tray sq give"}),keepT=h("div",{class:"coins big tray sq keep"});
+    const cap=h("div",{style:"font-size:24px;font-weight:700;min-height:34px;text-align:center"},"");
+    const fing=h("div",{style:"position:absolute;left:50%;top:50%;font-size:44px;line-height:1;opacity:0;pointer-events:none;transition:left .55s ease,top .55s ease,opacity .3s,transform .15s;z-index:3"},"\ud83d\udc46");
+    const wrapR=h("div",{style:"position:relative;display:flex;flex-direction:column;gap:6px;width:100%"},giveT,keepT,fing);
+    const out=h("div",{style:"display:flex;flex-direction:column;gap:8px;align-items:center;width:100%"},h("div",{class:"row c",style:"flex-wrap:nowrap"},itemPic("practice")),cmp,h("div",{class:"card",style:"width:100%;padding:10px"},h("div",{class:"mut",style:"font-size:15px;text-align:center"},"Packets you give"),wrapR,h("div",{class:"mut",style:"font-size:15px;text-align:center;margin-top:4px"},"Packets you keep")),cap);
+    const paint=()=>{cmp.innerHTML="";cmp.append(h("div",{class:"g"},"You give "+packTxt(g)),h("div",{class:"k"},"You keep "+packTxt(N-g)));
+      giveT.innerHTML="";keepT.innerHTML="";for(let i=0;i<N;i++){giveT.append(h("i",{class:i<g?"":"gone"}));keepT.append(h("i",{class:i<N-g?"":"gone"}))}};
+    const goTo=cell=>{const a=wrapR.getBoundingClientRect(),b=cell.getBoundingClientRect();fing.style.left=(b.left-a.left+b.width/2-16)+"px";fing.style.top=(b.top-a.top+b.height/2-6)+"px";fing.style.opacity="1"};
+    const acts=["push","push","push","pull","pull"];let k=0;
+    const step=()=>{ if(!out.isConnected)return;
+      if(k>=acts.length){fing.style.opacity="0";cap.textContent="";setTimeout(()=>{g=4;k=0;paint();step()},1800);return}
+      const a=acts[k];cap.textContent=a==="push"?"Touch the bottom rows to push a packet across":"Touch the top rows to pull a packet back";cap.style.color=a==="push"?"var(--blue)":"var(--red)";
+      goTo(a==="push"?keepT.children[0]:giveT.children[g-1]);
+      setTimeout(()=>{ if(!out.isConnected)return;fing.style.transform="scale(.8)";
+        setTimeout(()=>{ if(!out.isConnected)return;fing.style.transform="scale(1)";g+=a==="push"?1:-1;paint();k++;setTimeout(step,500)},150)},750)};
+    paint();setTimeout(step,500);return out}
+  if(v==="pushold"){ // (old version, no longer used) animated: the number of packets pushed keeps changing
     const box=h("div",{style:"display:flex;flex-direction:column;gap:8px;align-items:center;width:100%"}),seq=[6,7,8,7,5,6,4,6];let i=0;
     const draw=()=>{const n=seq[i%seq.length];box.innerHTML="";box.append(h("div",{class:"row c",style:"flex-wrap:nowrap"},itemPic("practice"),h("div",{class:"big"},packTxt(n))),coinGrid(CONFIG.tokensTotal,CONFIG.tokensTotal-n,true))};
     draw();const tm=setInterval(()=>{if(!box.isConnected){clearInterval(tm);return}i++;draw()},1100);return box}
@@ -2972,6 +2991,12 @@ function infoVisual(v){
       h("div",{style:"width:100%;max-width:360px",html:svg}),
       h("div",{style:"display:flex;flex-direction:column;gap:6px;align-items:flex-start;width:100%"},coinGrid(tot,price,true),h("div",{style:"font-size:24px;font-weight:700"},packTxt(tot-price))),
       h("p",{style:"font-size:22px;font-weight:700;margin:4px 0"},packTxt(price)+" exchanged for the item, "+(tot-price)+" kept with you"))}
+  if(v==="paywhich"){   // 4 (tablet's price) gets a tick, 6 (your price) gets a cross
+    const col=(lab,n,good)=>h("div",{style:"flex:1;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center"},
+      h("div",{class:"mut",style:"font-size:20px;font-weight:700"},lab),h("div",{class:"big"},packTxt(n)),coinGrid(n,0,false),
+      h("div",{style:"font-size:64px;font-weight:800;line-height:1;color:"+(good?"var(--ok)":"var(--red)")},good?"\u2713":"\u2717"));
+    return vcard(h("div",{style:"display:flex;gap:12px;width:100%;align-items:flex-start"},col("Tablet's price",4,true),col("Your price",6,false)),
+      h("p",{style:"font-size:22px;font-weight:700;margin:4px 0"},"You give 4 packets, not 6."))}
   if(v==="pricemore"){   // the tablet picks 9 packets, which is more than your 6 (cosmetic only)
     const push=6,fin=9;
     const num=h("div",{class:"big",style:"font-size:34px"},""),coins=h("div",{style:"width:100%"});
@@ -2987,7 +3012,7 @@ function infoVisual(v){
         step++;setTimeout(frame,90+step*step*2.2)};
       frame()};
     setTimeout(run,80);return out}
-  if(v==="notrade"){   // mirrors the trade screen: nothing is exchanged, the item only shakes in place, all packets stay
+  if(v==="notrade"){   // no trade: the packets set off towards the item, a cross appears, the packets come back
     const push=6,price=9,tot=CONFIG.tokensTotal;
     const svg=`<svg viewBox="0 0 360 150"><g class="nt-x" style="transform-box:fill-box;transform-origin:center"><text x="180" y="98" text-anchor="middle" font-size="64" font-weight="800" fill="#b3261e" font-family="sans-serif">\u2717</text></g><g class="nt-item"><text x="290" y="82" text-anchor="middle" font-size="64" font-family="sans-serif">\ud83c\udf81</text></g></svg>`;
     return vcard(h("div",{class:"row c",style:"gap:8px;flex-wrap:wrap;font-size:26px;font-weight:700"},h("span",{},"Tablet's price: "+packTxt(price)),h("span",{style:"font-size:34px"},">"),h("span",{},"Your price: "+packTxt(push))),
