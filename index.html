@@ -2565,15 +2565,15 @@ const INFO_PAGES=[
  {key:"item",     text:"You can exchange some dal packets to get an item instead.", visual:"item"},
  // --- choices mode
  {key:"prices",   mode:"choices", text:"You will see one price at a time, and for each price you choose whether to take it or keep your dal.", visual:"example"},
- {key:"noright",  mode:"choices", text:"There is no right or wrong answer."},
+ {key:"noright",  mode:"choices", text:"There is no right or wrong answer!"},
  {key:"random1",  mode:"choices", text:"Later, the tablet will pick just ONE of your choices at random.", visual:"pickone"},
  {key:"random2",  mode:"choices", text:"Only that one choice is real, and what you chose there is what happens.", visual:"pickone"},
  {key:"random3",  mode:"choices", text:"You will not know which choice it will be, so answer every choice as if it is the real one."},
  // --- slider mode
  {key:"push",     mode:"slider", text:"For each item, push across the packets of dal you would be willing to exchange for it.", visual:"push"},
  {key:"pull",     mode:"slider", text:"You can push more, or pull some back, and when it feels right, press Done.", visual:"push"},
- {key:"noright_s", mode:"slider", text:"There is no right or wrong answer."},
- {key:"random1s", mode:"slider", text:"One item is picked at random. Only that trade happens in real life.", visual:"pickone"},
+ {key:"noright_s", mode:"slider", text:"There is no right or wrong answer!"},
+ {key:"random1s", mode:"slider", text:"The tablet picks one item at random, and only that one is traded in real life.", visual:"pickphone"},
  {key:"price1",   mode:"slider", text:"Then the tablet picks its own price for that item.", visual:"price"},
  {key:"price2",   mode:"slider", text:"If the tablet's price is the same as or less than your price, the trade happens.", visual:"winA"},
  {key:"price2b",  mode:"slider", text:"You pay the tablet's price, keep the rest of your dal, and get the item.", visual:"winB"},
@@ -2925,6 +2925,21 @@ function infoVisual(v){
     show();const out=h("div",{style:"display:flex;flex-direction:column;align-items:center;gap:8px"},slot);
     const tm=setInterval(()=>{if(!out.isConnected){clearInterval(tm);return}i++;show()},2200);return out}
   if(v==="example"){const t=optCard("take","practice",10,null,true),k=optCard("keep","practice",10,null,true);return h("div",{class:"two",style:"width:100%"},...(S.takeLeft?[t,k]:[k,t]))}
+  if(v==="pickphone"){   // a tablet screen flicks through the items and settles on one at random (cosmetic only)
+    const keys=["easyDeck","openDeck","childSnack","schoolGood","game"];
+    const screen=h("div",{style:"display:flex;align-items:center;justify-content:center;width:100%;height:100%"});
+    const tick=h("div",{style:"position:absolute;right:-18px;top:-18px;width:46px;height:46px;border-radius:50%;background:#065F46;color:#fff;font-size:28px;font-weight:800;display:none;align-items:center;justify-content:center"},"✓");
+    const dev=h("div",{style:"position:relative;width:210px;height:250px;border:10px solid #17325f;border-radius:26px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.15);margin:8px auto"},screen,tick);
+    const run=()=>{ if(!dev.isConnected)return;
+      tick.style.display="none";dev.style.borderColor="#17325f";
+      const fin=Math.floor(Math.random()*keys.length),N=15,start=((fin-(N-1))%keys.length+keys.length)%keys.length;let step=0;
+      const frame=()=>{ if(!dev.isConnected)return;
+        const last=step===N-1;screen.innerHTML="";
+        screen.append(h("div",{class:last?"pl-pulse2":""},itemPic(keys[(start+step)%keys.length],true)));
+        if(last){tick.style.display="flex";dev.style.borderColor="#065F46";setTimeout(run,3200);return}
+        step++;setTimeout(frame,80+step*step*1.8)};
+      frame()};
+    setTimeout(run,80);return dev}
   if(v==="pickone"){const d=h("div",{class:"cards8"});for(let i=0;i<8;i++)d.append(h("i",{class:i===3?"pk":""},"?"));return d}
   const ex=(push,price,win)=>verdictCard(win,"practice",push,price);
   if(v==="push"){ // animated: the number of packets pushed keeps changing, so 6 is clearly not a fixed answer
