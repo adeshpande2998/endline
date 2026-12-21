@@ -2570,7 +2570,7 @@ const INFO_PAGES=[
  {key:"random2",  mode:"choices", text:"Only that one choice is real, and what you chose there is what happens.", visual:"pickone"},
  {key:"random3",  mode:"choices", text:"You will not know which choice it will be, so answer every choice as if it is the real one."},
  // --- slider mode
- {key:"push",     mode:"slider", text:"For each item, push across the packets of dal you would be willing to give for it.", visual:"push"},
+ {key:"push",     mode:"slider", text:"For each item, push across the packets of dal you would be willing to exchange for it.", visual:"push"},
  {key:"pull",     mode:"slider", text:"You can push more, or pull some back, and when it feels right, press Done.", visual:"push"},
  {key:"noright_s", mode:"slider", text:"There is no right or wrong answer."},
  {key:"random1s", mode:"slider", text:"One item is picked at random. Only that trade happens in real life.", visual:"pickone"},
@@ -2919,12 +2919,10 @@ function infoVisual(v){
   if(v==="dal")return h("div",{style:"display:flex;flex-direction:column;gap:10px;align-items:center;width:100%"},coinGrid(CONFIG.tokensTotal,0,true,String(CONFIG.gramsPerToken)),h("div",{class:"big"},"= "+tokensToG(CONFIG.tokensTotal)+" g"));
   if(v==="item"||v==="biscuit"){   // loops through the items that are really on offer
     const keys=["easyDeck","openDeck","childSnack","schoolGood","game"];let i=0;
-    const slot=h("div",{style:"min-height:190px;display:flex;align-items:center;justify-content:center"}),dots=h("div",{style:"display:flex;gap:8px"});
-    keys.forEach(()=>dots.append(h("i",{style:"width:10px;height:10px;border-radius:50%;display:block;background:#c9c9c9"})));
+    const slot=h("div",{style:"min-height:190px;display:flex;align-items:center;justify-content:center"});
     const show=()=>{const k=keys[i%keys.length];slot.innerHTML="";
-      slot.append(h("div",{class:"itemcyc",style:"display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center"},itemPic(k,true),h("b",{style:"font-size:24px"},CONFIG.items[k].name)));
-      [...dots.children].forEach((d,j)=>d.style.background=j===i%keys.length?"#17325f":"#c9c9c9")};
-    show();const out=h("div",{style:"display:flex;flex-direction:column;align-items:center;gap:8px"},slot,dots);
+      slot.append(h("div",{class:"itemcyc",style:"display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center"},itemPic(k,true)))};
+    show();const out=h("div",{style:"display:flex;flex-direction:column;align-items:center;gap:8px"},slot);
     const tm=setInterval(()=>{if(!out.isConnected){clearInterval(tm);return}i++;show()},2200);return out}
   if(v==="example"){const t=optCard("take","practice",10,null,true),k=optCard("keep","practice",10,null,true);return h("div",{class:"two",style:"width:100%"},...(S.takeLeft?[t,k]:[k,t]))}
   if(v==="pickone"){const d=h("div",{class:"cards8"});for(let i=0;i<8;i++)d.append(h("i",{class:i===3?"pk":""},"?"));return d}
