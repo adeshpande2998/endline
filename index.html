@@ -2987,14 +2987,13 @@ function infoVisual(v){
         step++;setTimeout(frame,90+step*step*2.2)};
       frame()};
     setTimeout(run,80);return out}
-  if(v==="notrade"){   // no trade: the packets set off towards the item, a cross appears, the packets come back
-    const pkt='<svg width="30" height="34" viewBox="0 0 30 34"><rect x="1.5" y="1.5" width="27" height="31" rx="4" fill="#e9b949" stroke="#9a6b12" stroke-width="2.5"/></svg>';
-    const mid=h("div",{style:"position:relative;width:96px;height:70px;flex:none"},h("div",{class:"nt-pkt",style:"position:absolute;left:0;top:18px",html:pkt}),h("div",{class:"nt-x",style:"position:absolute;left:34px;top:0;font-size:56px;font-weight:800;color:var(--red);opacity:0"},"✗"));
-    return h("div",{style:"display:flex;flex-direction:column;align-items:center;gap:10px;width:100%"},
-      h("div",{style:"display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:4px;width:100%"},
-        h("div",{style:"display:flex;flex-direction:column;align-items:center;gap:4px;width:150px;flex:none"},coinGrid(CONFIG.tokensTotal,0,false),h("b",{style:"font-size:20px"},"Your dal")),
-        mid,h("div",{class:"nt-item",style:"flex:none"},itemPic("easyDeck"))),
-      h("div",{class:"big",style:"font-size:26px"},packTxt(CONFIG.tokensTotal)+" kept"))}
+  if(v==="notrade"){   // mirrors the trade screen: nothing is exchanged, the item only shakes in place, all packets stay
+    const push=6,price=9,tot=CONFIG.tokensTotal;
+    const svg=`<svg viewBox="0 0 360 150"><g class="nt-x" style="transform-box:fill-box;transform-origin:center"><text x="180" y="98" text-anchor="middle" font-size="64" font-weight="800" fill="#b3261e" font-family="sans-serif">\u2717</text></g><g class="nt-item"><text x="290" y="82" text-anchor="middle" font-size="64" font-family="sans-serif">\ud83c\udf81</text></g></svg>`;
+    return vcard(h("div",{class:"row c",style:"gap:8px;flex-wrap:wrap;font-size:26px;font-weight:700"},h("span",{},"Tablet's price: "+packTxt(price)),h("span",{style:"font-size:34px"},">"),h("span",{},"Your price: "+packTxt(push))),
+      h("div",{style:"width:100%;max-width:360px",html:svg}),
+      h("div",{style:"display:flex;flex-direction:column;gap:6px;align-items:flex-start;width:100%"},coinGrid(tot,0,false),h("div",{style:"font-size:24px;font-weight:700"},packTxt(tot))),
+      h("p",{style:"font-size:22px;font-weight:700;margin:4px 0"},"No exchange: all "+tot+" kept with you, no item"))}
   if(v==="winB")return vcard(...verdictBottom("practice",4));
   if(v==="win")return ex(6,4,true);
   if(v==="lose")return ex(4,9,false);
