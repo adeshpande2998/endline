@@ -1,0 +1,290 @@
+﻿id,english,hindi,marathi,where_it_appears,note
+S001,Welcome. Today you will do three short activities.,,,Opening pages,
+S002,← Back,,,Opening pages,
+S003,Next,आगे,पुढे,Opening pages,Draft Hindi and Marathi written by Claude. Please check.
+S004,Toy Box,,,Opening pages,
+S005,Tapping,,,Opening pages,
+S006,Dal,,,Opening pages,
+S007,ID {pid},,,Opening pages,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S008,"In each activity you can earn money. You will be given your winnings at the end of the school year, in March.",,,Opening pages,
+S009,MARCH,,,Opening pages,Short label inside a picture; keep it as short as you can.
+S010,end of the school year,,,Opening pages,Short label inside a picture; keep it as short as you can.
+S011,"In the first activity, you will see a box of balls.",,,Opening pages,
+S012,You will need to decide: more red balls or more blue balls? Each right answer earns you points.,,,Opening pages,
+S013,MORE RED,लाल ज़्यादा,लाल जास्त,Opening pages,Short label inside a picture; keep it as short as you can.  Draft Hindi and Marathi written by Claude. Please check.
+S014,MORE BLUE,नीला ज़्यादा,निळे जास्त,Opening pages,Short label inside a picture; keep it as short as you can.  Draft Hindi and Marathi written by Claude. Please check.
+S015,"In the second activity, you will need to tap on the screen in a sequence.",,,Opening pages,
+S016,Each correct sequence earns you points.,,,Opening pages,
+S017,+1 point!,,,Opening pages,Short label inside a picture; keep it as short as you can.
+S018,"Finally, in the last activity, you will trade dal for some goods.",,,Opening pages,
+S019,DAL,,,Opening pages,Short label inside a picture; keep it as short as you can.
+S020,Give what you think is best!,,,Opening pages,
+S021,The whole activity will take no more than 15 minutes. 😊,,,Opening pages,
+S022,First task starting!,,,Opening pages,
+S023,Are you ready? Press Next!,,,Opening pages,
+S024,A teacher asks a child to sort 1500 red balls and 1500 blue balls into 30 boxes.,,,"Toy Box: story, instructions, practice",
+S025,1500 red,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S026,1500 blue,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S027,30 boxes,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S028,She says: each box can have at most 100 balls.,,,"Toy Box: story, instructions, practice",
+S029,"And each box can be only one of two types: 55 red and 45 blue, or 45 red and 55 blue.",,,"Toy Box: story, instructions, practice",
+S030,or,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S031,55 red,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S032,45 blue,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S033,55 blue,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S034,45 red,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S035,The child does the task successfully!,,,"Toy Box: story, instructions, practice",
+S036,— 15 boxes,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S037,The teacher then makes 3 groups of 10 boxes each:,,,"Toy Box: story, instructions, practice",
+S038,Group 1:,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S039,7 more red,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S040,3 more blue,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S041,Group 2:,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S042,5 more red,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S043,5 more blue,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S044,Group 3:,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S045,3 more red,,,"Toy Box: story, instructions, practice",
+S046,7 more blue,,,"Toy Box: story, instructions, practice",
+S047,Note: the three groups are different!,,,"Toy Box: story, instructions, practice",
+S048,Now our task begins!,,,"Toy Box: story, instructions, practice",
+S049,The teacher picks one group.,,,"Toy Box: story, instructions, practice",
+S050,And one box is picked from that group.,,,"Toy Box: story, instructions, practice",
+S051,And it is shown to you!,,,"Toy Box: story, instructions, practice",
+S052,More red,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S053,More blue,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S054,"You need to look at which group the box comes from, and at what is inside the box.",,,"Toy Box: story, instructions, practice",
+S055,Which,,,"Toy Box: story, instructions, practice","Short label inside a picture; keep it as short as you can.  Two-line label inside a picture: this is one line of two (Which / group?, What is / inside?)."
+S056,group?,,,"Toy Box: story, instructions, practice","Short label inside a picture; keep it as short as you can.  Two-line label inside a picture: this is one line of two (Which / group?, What is / inside?)."
+S057,What is,,,"Toy Box: story, instructions, practice","Short label inside a picture; keep it as short as you can.  Two-line label inside a picture: this is one line of two (Which / group?, What is / inside?)."
+S058,inside?,,,"Toy Box: story, instructions, practice","Short label inside a picture; keep it as short as you can.  Two-line label inside a picture: this is one line of two (Which / group?, What is / inside?)."
+S059,Then decide: does this box have more red balls or more blue balls?,,,"Toy Box: story, instructions, practice",
+S060,Each correct answer earns you money!,,,"Toy Box: story, instructions, practice",
+S061,Rs 1,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S062,Rs 4,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S063,"The group of boxes may change from one picture to the next, *without any notice*. So keep an eye out for the squares above each picture!",,,"Toy Box: story, instructions, practice",Keep the ** (bold) or * (italic) marks around the same words.
+S064,{k} have more red,,,"Toy Box: story, instructions, practice","Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S065,{k} have more blue,,,"Toy Box: story, instructions, practice","Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S066,"In some rounds each correct answer earns Rs 1, and in other rounds Rs 4.",,,"Toy Box: story, instructions, practice",
+S067,Did you understand? Check your knowledge!,,,"Toy Box: story, instructions, practice",
+S068,Quick check,,,Toy Box: quick checks,
+S069,"Out of every 10 boxes here, how many have more RED balls?",,,Toy Box: quick checks,
+S070,Correct!,,,Toy Box: quick checks,
+S071,How many balls are in the box in total?,,,Toy Box: quick checks,
+S072,Does the box have more red balls or more blue balls?,,,Toy Box: quick checks,
+S073,How many boxes are in the picture?,,,Toy Box: quick checks,
+S074,You will be asked the same question on every picture. Which question is it?,,,Toy Box: quick checks,
+S075,The question is: does the box have more red balls or more blue balls?,,,Toy Box: quick checks,
+S076,Try again,,,Toy Box: quick checks,
+S077,"First, some practice pictures. The tablet will tell you if you were right.",,,"Toy Box: story, instructions, practice",
+S078,Practice,,,Toy Box: start of a round,Short label inside a picture; keep it as short as you can.
+S079,"For this practice round, let's assume:",,,Toy Box: start of a round,
+S080,Rs {n},,,Toy Box: start of a round,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S081,per correct answer,,,Toy Box: start of a round,
+S082,You will see two pictures. Choose your answer below!,,,Toy Box: start of a round,
+S083,Begin,शुरू करें,सुरू करा,Toy Box: start of a round,Draft Hindi and Marathi written by Claude. Please check.
+S084,Practice {n} of 4,,,Toy Box: pictures,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S085,Note: the group of boxes has changed!,,,Toy Box: practice note,
+S086,Before,,,Toy Box: practice note,Short label inside a picture; keep it as short as you can.
+S087,Now,,,Toy Box: practice note,Short label inside a picture; keep it as short as you can.
+S088,Remember: you will not see this note in the real rounds!,,,Toy Box: practice note,
+S089,New!,,,"Toy Box: story, instructions, practice",
+S090,"In some rounds, you will first see a number.",,,"Toy Box: story, instructions, practice",
+S091,Remember it!,,,"Toy Box: story, instructions, practice",
+S092,"At the end of the round, you can type the number you saw!",,,"Toy Box: story, instructions, practice",
+S093,"If you type it exactly right, you get Rs 5 more!",,,"Toy Box: story, instructions, practice",
+S094,+ Rs 5,,,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S095,Let's practice!,,,"Toy Box: story, instructions, practice",
+S096,Remember this number,,,Toy Box: number task,
+S097,Press next only when you feel confident!,,,Toy Box: number task,
+S098,"Practice, with a number",,,Toy Box: pictures,
+S099,Clear,,,Toy Box: number task,Short label inside a picture; keep it as short as you can.
+S100,Done,,,Toy Box: number task,Short label inside a picture; keep it as short as you can.
+S101,Type the number you saw,,,Toy Box: number task,
+S102,Now the real rounds begin.,,,"Toy Box: story, instructions, practice",
+S103,Round {n} of 8,,,Toy Box: start of a round,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S104,This round:,,,Toy Box: start of a round,
+S105,You will see {n} pictures.,,,Toy Box: start of a round,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S106,Picture {n} of {m},,,Toy Box: pictures,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S107,"First, remember a number!",,,Toy Box: pictures,
+S108,Thank you,,,Toy Box: end,
+S109,"This task is complete. Your winnings are recorded by the tablet, and we will pay them in March!",,,Toy Box: end,
+S110,Next task starting!,,,Between activities,
+S111,Now a tapping task. You can earn money for every tap in the correct order.,,,Tapping task: instructions,
+S112,"You will see two big buttons, A and B.",,,Tapping task: instructions,
+S113,"Tap A, then B, then A, then B, again and again, as fast as you can.",,,Tapping task: instructions,
+S114,"Only taps in the correct order count: A, then B, then A, then B. A tap in the wrong order earns nothing.",,,Tapping task: instructions,
+S115,"Each tap in the correct order earns you {p} paise, so the more you tap, the more you earn. You will be paid in March.",,,Tapping task: instructions,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S116,The real task lasts {m} minutes.,,,Tapping task: instructions,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S117,"First, a practice of {s} seconds, where nothing is real.",,,Tapping task: instructions,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S118,"Tap A, then B, then A, then B ...",,,Tapping task,
+S119,Time is up,,,Tapping task,
+S120,That was the practice. Nothing was paid.,,,Tapping task,
+S121,Now the real task begins.,,,Tapping task: instructions,
+S122,Real,,,Tapping task,Short label inside a picture; keep it as short as you can.
+S123,"Now the last activity, with dal.",,,Dal shop: instructions and examples,
+S124,You have been given 20 packets of dal from us.,,,Dal shop: instructions and examples,
+S125,"Each packet is 25 grams, so you have half a kilo of dal.",,,Dal shop: instructions and examples,
+S126,You can exchange some dal packets to get an item instead.,,,Dal shop: instructions and examples,
+S127,"For each item, push across the packets of dal you would be willing to exchange for it.",,,Dal shop: instructions and examples,
+S128,Packets you give,,,Dal shop: instructions and examples,Short label inside a picture; keep it as short as you can.
+S129,Packets you keep,,,Dal shop: instructions and examples,Short label inside a picture; keep it as short as you can.
+S130,{n} packets,,,Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence.  Singular / plural. {n} is the number."
+S131,You give {p},,,Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S132,You keep {p},,,Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S133,"You can push more, or pull some back, and when it feels right, press Done.",,,Dal shop: instructions and examples,
+S134,There is no right or wrong answer!,,,Dal shop: instructions and examples,
+S135,The tablet chooses one item at random. Only that item can really be traded.,,,Dal shop: instructions and examples,
+S136,Then the tablet picks **its own price** for that item.,,,Dal shop: instructions and examples,Keep the ** (bold) or * (italic) marks around the same words.
+S137,Tablet's price,,,Dal shop: instructions and examples,Short label inside a picture; keep it as short as you can.
+S138,"If the tablet's price is the same as or less than your price for that item, the trade happens.",,,Dal shop: instructions and examples,
+S139,Tablet's price: {p},,,Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence.  Short label inside a picture; keep it as short as you can."
+S140,Your price: {p},,,Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence.  Short label inside a picture; keep it as short as you can."
+S141,"{p} exchanged for the item, {k} kept with you",,,Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S142,Important!,,,Dal shop: instructions and examples,
+S143,"If the trade happens, you give **the tablet's lower price**, not your price!",,,Dal shop: instructions and examples,Keep the ** (bold) or * (italic) marks around the same words.
+S144,Your price,,,Dal shop: instructions and examples,Short label inside a picture; keep it as short as you can.
+S145,"You give 4 packets, not 6.",,,Dal shop: instructions and examples,
+S146,"If the tablet's price is more than your price, there is no trade.",,,Dal shop: instructions and examples,
+S147,"You get no item, and you keep all your dal: 500 g.",,,Dal shop: instructions and examples,
+S148,"No exchange: all {n} kept with you, no item",,,Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S149,"So push exactly as much as you would truly give, because pushing less may lose the item, and pushing more may cost too much.",,,Dal shop: instructions and examples,
+S150,Remember!,,,Dal shop: instructions and examples,
+S151,The tablet picks the item at random. We don't know which item it will pick. So answer for every item as truthfully as you can!,,,Dal shop: instructions and examples,
+S152,"First, let us practise with some example items.",,,Dal shop: instructions and examples,
+S153,Cauliflower,,,Dal shop: item pages,
+S154,Tap a packet in the top rows to take it back. Tap a packet in the bottom rows to give it.,,,Dal shop: item pages,
+S155,Toothbrush,,,Dal shop: item pages,
+S156,Torch,,,Dal shop: item pages,
+S157,The tablet picked this one:,,,Other,
+S158,Question {n} of {m},,,Dal shop: understanding questions,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S159,You pushed 6 packets. The tablet picks the price 4. What happens?,,,Dal shop: understanding questions,
+S160,"I get the item and I pay 4 packets, instead of 6",,,Dal shop: understanding questions,
+S161,I get the item and I pay 6 packets,,,Dal shop: understanding questions,
+S162,I get nothing,,,Dal shop: understanding questions,
+S163,Right,,,Dal shop: understanding questions,
+S164,"Now we begin with the real items. One of them will be picked at random, and only that item can really be traded.",,,Dal shop: instructions and examples,
+S165,Deck of easy cards,,,Dal shop: item pages,
+S166,"24 cards with simple things to do, such as 'Find something purple.'",,,Dal shop: item pages,
+S167,Snack bundle for your child,,,Dal shop: item pages,
+S168,3 packets of chips and 3 chocolates.,,,Dal shop: item pages,
+S169,Deck of open-ended cards,,,Dal shop: item pages,
+S170,"24 cards with questions to talk about, such as 'Why do different people have different jobs?'",,,Dal shop: item pages,
+S171,Snakes and ladders game,,,Dal shop: item pages,
+S172,A game to play with your child for 5 to 10 minutes a day,,,Dal shop: item pages,
+S173,School supplies bundle,,,Dal shop: item pages,
+S174,"6 pencils, 2 notebooks and a sharpener.",,,Dal shop: item pages,
+S175,"Count the red boxes. In this row 7 boxes are red, so 7 of every 10 boxes have more red balls.",,,Toy Box: quick checks,
+S176,"You will see one price at a time, and for each price you choose whether to take it or keep your dal.",,,Dal shop: instructions and examples,
+S177,Take it,लेना है,घ्यायचे आहे,Dal shop: instructions and examples,Draft Hindi and Marathi written by Claude. Please check.
+S178,You give **{n}** packets,,,Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence.  Keep the ** (bold) or * (italic) marks around the same words."
+S179,You keep **{n}** packets,,,Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence.  Keep the ** (bold) or * (italic) marks around the same words."
+S180,{g} g dal,,,Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S181,Keep my dal,दाल रखूँगा,डाळ ठेवतो,Dal shop: instructions and examples,Draft Hindi and Marathi written by Claude. Please check.
+S182,No item,,,Dal shop: instructions and examples,
+S183,"Later, the tablet will pick just ONE of your choices at random.",,,Dal shop: instructions and examples,
+S184,"Only that one choice is real, and what you chose there is what happens.",,,Dal shop: instructions and examples,
+S185,"You will not know which choice it will be, so answer every choice as if it is the real one.",,,Dal shop: instructions and examples,
+S186,"You will see {n} prices, one after the other.",,,Dal shop: item pages,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S187,The tablet will now pick ONE of your practice choices at random.,,,Dal shop: example draw,
+S188,Pick one,,,Dal shop: example draw,
+S189,How many of your choices are really paid?,,,Dal shop: understanding questions,
+S190,All of them,,,Dal shop: understanding questions,
+S191,"Only one, picked at random",,,Dal shop: understanding questions,
+S192,None of them,,,Dal shop: understanding questions,
+S193,Not quite. Please try again.,,,Dal shop: understanding questions,
+S194,Real choice,,,Dal shop: item pages,
+S195,Welcome,,,Parent's phone: start / sending,
+S196,Your ID,,,Parent's phone: start / sending,
+S197,This phone already has a finished session for this ID.,,,Parent's phone: start / sending,
+S198,Start,,,Parent's phone: start / sending,
+S199,This link does not work,,,Parent's phone: start / sending,
+S200,Please ask the enumerator for a new code.,,,Parent's phone: start / sending,
+S201,Carry on?,,,Parent's phone: start / sending,
+S202,An activity for ID {pid} is not finished.,,,Parent's phone: start / sending,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S203,Carry on,,,Parent's phone: start / sending,
+S204,Not sent yet,,,Parent's phone: start / sending,
+S205,Your answers are saved on this phone but have not been sent yet. Please connect to the internet (ask the enumerator for their hotspot) and press the button.,,,Parent's phone: start / sending,
+S206,Check internet and send,,,Parent's phone: start / sending,
+S207,Checking the internet...,,,Parent's phone: start / sending,
+S208,Sending...,,,Parent's phone: start / sending,
+S209,Sent. Thank you!,,,Parent's phone: start / sending,
+S210,Still not sent. Please try again with a connection.,,,Parent's phone: start / sending,
+S211,This activity is finished. You can close this page.,,,Parent's phone: start / sending,
+S212,No internet connection. Please connect to wifi or a hotspot and press the button again.,,,Parent's phone: start / sending,
+S213,Sending your answers...,,,Parent's phone: start / sending,
+S214,Your answers are saved on this phone. Please tell the enumerator.,,,Parent's phone: start / sending,
+S215,Probably sent,,,Parent's phone: start / sending,
+S216,Please show this to the enumerator before you close the page.,,,Parent's phone: start / sending,
+S217,Sent,,,Parent's phone: start / sending,
+S218,Your answers have been sent. Thank you! You can close this page.,,,Parent's phone: start / sending,
+S219,Not sent yet. Your answers are saved on this phone. Please keep this page open and ask the enumerator to share their hotspot. Then press the button.,,,Parent's phone: start / sending,
+S220,A new version is available.,,,Parent's phone: start / sending,
+S221,You can finish this participant first. Nothing is lost if you update now.,,,Parent's phone: start / sending,
+S222,Update now,,,Parent's phone: start / sending,
+S223,This part is finished.,,,Final thank-you screen,
+S224,This part is finished. Please give the tablet to the enumerator.,,,Final thank-you screen,
+S225,The tablet picked its own price: {p}.,,,Final thank-you screen,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S226,"You might get the item. If you do, you pay {p} and you keep {k} ({g} g) of dal.",,,Final thank-you screen,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S227,"If you do not, you keep all {k} ({g} g) of dal.",,,Final thank-you screen,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S228,The tablet has picked one of the items. We do not say which one.,,,Final thank-you screen,
+S229,This price is the same as or less than what you pushed for that item. So you get one item.,,,Final thank-you screen,
+S230,"You pay {p}, and you keep {k} ({g} g) of dal.",,,Final thank-you screen,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S231,"We will contact you in March to tell you which item, and to give your winnings.",,,Final thank-you screen,
+S232,This price is more than what you pushed for that item. So you get no item this time.,,,Final thank-you screen,
+S233,You keep all {k} ({g} g) of dal.,,,Final thank-you screen,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S234,We will contact you in March to give your winnings.,,,Final thank-you screen,
+S235,Not right,,,Toy Box: other screens,
+S236,Please ask the enumerator if anything is unclear.,,,Toy Box: other screens,
+S237,Note: the group of boxes changes!,,,Toy Box: other screens,
+S238,Three groups of 10 boxes. Each square is one box.,,,Toy Box: other screens,
+S239,The tablet picks one box.,,,Toy Box: other screens,
+S240,{n} packet,,,Dal shop: other screens,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence.  Singular / plural. {n} is the number."
+S241,Play,फिर से सुनें,पुन्हा ऐका,Dal shop: other screens,Draft Hindi and Marathi written by Claude. Please check.
+S242,"The tablet's price is the same as your price, so you pay the tablet's price and you get the item.",,,Dal shop: other screens,
+S243,"The tablet's price is less than your price, so you pay the tablet's price and you get the item.",,,Dal shop: other screens,
+S244,"The tablet's price is more than your price, so you keep all your dal.",,,Dal shop: other screens,
+S245,You get no item.,,,Dal shop: other screens,
+S246,({g} g of dal),,,Dal shop: other screens,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S247,Touch the bottom rows to push a packet across,,,Dal shop: other screens,
+S248,Touch the top rows to pull a packet back,,,Dal shop: other screens,
+S249,Next you push across the dal you would give for it.,,,Dal shop: other screens,
+S250,Did you understand?,,,Dal shop: other screens,
+S251,Tablet's price same or less than yours,,,Dal shop: other screens,
+S252,You get the item,,,Dal shop: other screens,
+S253,Tablet's price more than yours,,,Dal shop: other screens,
+S254,No item. You keep all your dal,,,Dal shop: other screens,
+S255,"In the real part, the tablet does this once, with your real prices.",,,Dal shop: other screens,
+S256,"Your dal, and the item if you get one, will be given to you in March, together with your other earnings.",,,Dal shop: other screens,
+S257,"If yes, next we will check your understanding with a few questions.",,,Dal shop: other screens,
+S258,"If not, we will show the explanation again.",,,Dal shop: other screens,
+S259,"Not yet, show me again",,,Dal shop: other screens,
+S260,"Yes, check my understanding",,,Dal shop: other screens,
+S261,You pushed {n} packets for it.,,,Dal shop: other screens,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S262,"It picked the price of {p} packets, and at this price you chose to TAKE it.",,,Dal shop: other screens,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S263,"It picked the price of {p} packets, and at this price you chose to KEEP your dal.",,,Dal shop: other screens,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S264,"So you get the {item}, and you keep {k} packets of dal.",,,Dal shop: other screens,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S265,"So you get no {item}, and you keep all {k} packets.",,,Dal shop: other screens,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S266,Only this one choice counts. Your other choices do not count.,,,Dal shop: other screens,
+S267,You pushed 6 packets. The tablet picks the price 9. What happens?,,,Dal shop: other screens,
+S268,I get the item and I pay 9 packets,,,Dal shop: other screens,
+S269,"I get no item, and I keep all my dal",,,Dal shop: other screens,
+S270,I get the item for free,,,Dal shop: other screens,
+S271,How many of the items are really paid?,,,Dal shop: other screens,
+S272,What is the best way to answer?,,,Dal shop: other screens,
+S273,Push exactly what I would truly give,,,Dal shop: other screens,
+S274,Push as little as possible,,,Dal shop: other screens,
+S275,Push all the packets,,,Dal shop: other screens,
+S276,When will you get the dal and the item?,,,Dal shop: other screens,
+S277,Today,,,Dal shop: other screens,
+S278,In March,,,Dal shop: other screens,
+S279,Never,,,Dal shop: other screens,
+S280,The tablet picks a choice where you chose KEEP. What happens?,,,Dal shop: other screens,
+S281,I get no item and I keep all my dal,,,Dal shop: other screens,
+S282,I get the item and I give some dal packets,,,Dal shop: other screens,
+S283,I get nothing at all,,,Dal shop: other screens,
+S284,When does the tablet pick the one choice?,,,Dal shop: other screens,
+S285,Before I choose,,,Dal shop: other screens,
+S286,"At the end, after all my choices",,,Dal shop: other screens,
+S287,After each choice,,,Dal shop: other screens,
+S288,Everything correct.,,,Dal shop: other screens,
+S289,Please ask the enumerator if anything is not clear.,,,Dal shop: other screens,

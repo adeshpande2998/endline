@@ -2377,7 +2377,7 @@ var qrcode = function() {
 "use strict";
 /* ===================== CONFIG (edit here) ===================== */
 const CONFIG = {
-  appVersion: "proto-3.10",
+  appVersion: "proto-3.11",
   languages: [["en","English"],["hi","हिन्दी"],["mr","मराठी"]],   // UI strings currently English only; see STR
   load: "memory",              // UNDECIDED (design v6): working memory or inhibitory control, to be chosen from the lab-in-field results. Only "memory" is built; it is the default.
   digitsInLoad: 7,
@@ -2419,7 +2419,7 @@ const STR = {
  hi:{begin:"शुरू करें", next:"आगे", play:"फिर से सुनें", red:"लाल ज़्यादा", blue:"नीला ज़्यादा", take:"लेना है", keep:"दाल रखूँगा"},
  mr:{begin:"सुरू करा", next:"पुढे", play:"पुन्हा ऐका", red:"लाल जास्त", blue:"निळे जास्त", take:"घ्यायचे आहे", keep:"डाळ ठेवतो"}
 };
-const T = k => (STR[S.lang]||STR.en)[k] || STR.en[k] || k;
+const T = k => { const en=STR.en[k], t=TR[S.lang]&&TR[S.lang][en]; return t || (STR[S.lang]||STR.en)[k] || en || k };   // the translation table wins; the draft labels above are the fallback
 
 /* ===================== seeded RNG ===================== */
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -2433,7 +2433,26 @@ let S = null;
 function save(){ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} }
 function load(){ try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){return null} }
 const el = document.getElementById("app");
-const h = (tag,attrs,...kids)=>{const e=document.createElement(tag);for(const k in (attrs||{})){if(k==="class")e.className=attrs[k];else if(k==="html")e.innerHTML=attrs[k];else if(k.startsWith("on"))e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k])}for(const c of kids.flat()){if(c==null)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e};
+/* ===================== translations =====================
+   Every piece of on-screen text is looked up here by its exact English wording. TR.hi / TR.mr are filled from tools/strings_translated.csv
+   (see tools/build_translations.py). A missing translation simply shows the English. {name} marks a blank filled in by the program. */
+const TR = /*TR_BEGIN*/{"hi":{},"mr":{}}/*TR_END*/;
+let PSEUDO = false;
+let UILANG = (()=>{try{return localStorage.getItem("endline_lang")||null}catch(e){return null}})();   // language of screens shown before a session exists (parent welcome page, "not sent yet")
+const setUILang=c=>{UILANG=c;try{localStorage.setItem("endline_lang",c)}catch(e){}};   // test only: wraps every translatable text in markers so untranslated text can be found
+const __produced=new Set();
+function _(t, v){
+  if(typeof t!=="string")return t;
+  if(window.__REC&&!__produced.has(t))window.__REC.add(t);   // test hook: records every text key shown
+  let o=t, L="en";
+  try{L=(S&&S.lang)||UILANG||"en"}catch(e){}
+  if(PSEUDO){ if(/[A-Za-z]{2}/.test(t)&&t.indexOf("\u27E6")<0) o="\u27E6"+t+"\u27E7" }
+  else if(L!=="en"){ const m=TR[L]; if(m&&m[t]) o=m[t] }
+  if(v){ o=o.replace(/\{(\w+)\}/g,(a,k)=>k in v?v[k]:a); if(window.__REC)__produced.add(o) }
+  return o;
+}
+const _html=(s)=>s.replace(/>(\s*)([^<>]*[A-Za-z]{2}[^<>]*?)(\s*)</g,(m,a,t,z)=>">"+a+_(t)+z+"<");   // text inside SVG pictures
+const h = (tag,attrs,...kids)=>{const e=document.createElement(tag);for(const k in (attrs||{})){if(k==="class")e.className=attrs[k];else if(k==="html")e.innerHTML=_html(attrs[k]);else if(k.startsWith("on"))e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k])}for(const c of kids.flat()){if(c==null)continue;e.append(c.nodeType?c:document.createTextNode(typeof c==="string"?_(c):c))}return e};
 
 /* ===================== IndexedDB: audio files + finished sessions ===================== */
 function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("endline_tablet",2);
@@ -2560,9 +2579,9 @@ const INFO_PAGES=[
  {key:"ef_how",      group:"ef", text:"You will see two big buttons, A and B.", visual:"efbuttons"},
  {key:"ef_how2",     group:"ef", text:"Tap A, then B, then A, then B, again and again, as fast as you can.", visual:"efseq"},
  {key:"ef_rule",     group:"ef", text:"Only taps in the correct order count: A, then B, then A, then B. A tap in the wrong order earns nothing.", visual:"efrule"},
- {key:"ef_pay",      group:"ef", text:"Each tap in the correct order earns you "+CONFIG.effort.paisePerPoint+" paise, so the more you tap, the more you earn. You will be paid in March."},
- {key:"ef_time",     group:"ef", text:"The real task lasts "+Math.round(CONFIG.effort.seconds/60)+" minutes.", visual:"clock"},
- {key:"ef_practice", group:"ef", text:"First, a practice of "+CONFIG.effort.practiceSeconds+" seconds, where nothing is real."},
+ {key:"ef_pay",      group:"ef", text:"Each tap in the correct order earns you {p} paise, so the more you tap, the more you earn. You will be paid in March.", vars:()=>({p:CONFIG.effort.paisePerPoint})},
+ {key:"ef_time",     group:"ef", text:"The real task lasts {m} minutes.", vars:()=>({m:Math.round(CONFIG.effort.seconds/60)}), visual:"clock"},
+ {key:"ef_practice", group:"ef", text:"First, a practice of {s} seconds, where nothing is real.", vars:()=>({s:CONFIG.effort.practiceSeconds})},
  {key:"ef_real",     group:"efreal", text:"Now the real task begins."},
  // --- trading shop (no group)
  {key:"shop_intro", text:"Now the last activity, with dal."},
@@ -2593,7 +2612,7 @@ const INFO_PAGES=[
 ];
 const hop=(els,seq,hold,paint)=>{let i=0;paint(seq[0]);const tm=setInterval(()=>{if(!els[0].isConnected){clearInterval(tm);return}
   i++;const k=i%(seq.length+hold);paint(k<seq.length?seq[k]:seq[seq.length-1])},650)};
-const rich=t=>t.split("**").flatMap((seg,i)=>i%2?[h("b",{},seg)]:seg.split("*").map((x,j)=>j%2?h("em",{},x):x));   // **bold**, *italic*
+const rich=(t,v)=>{const mk=(tag,x)=>{const e=document.createElement(tag);e.textContent=x;return e};return _(t,v).split("**").flatMap((seg,i)=>i%2?[mk("b",seg)]:seg.split("*").map((x,j)=>j%2?mk("em",x):document.createTextNode(x)))};   // **bold**, *italic*
 const AUDIO_KEYS=["intro","tb_practice_intro","tb_block_start_rs1","tb_block_start_rs4","tb_block_start_rs1_load","tb_block_start_rs4_load","tb_digits_show","tb_digits_recall","tb_done","pl_demo_draw","pl_comprehension","pl_list_practice","pl_list_practice2","pl_list_practice3","pl_list_easyDeck","pl_list_openDeck","pl_list_childSnack","pl_list_schoolGood","pl_list_game","effort_intro","effort_end","tb_prior","tb_block_start_rs1_practice","tb_block_start_rs4_practice","tb_digits_practice","thanks"].concat(INFO_PAGES.map(i=>"info_"+i.key));
 function audioKey(step){
   const m=step.meta||{};
@@ -2659,7 +2678,7 @@ function drawPicture(pic,small){
   for(const b of pic.balls){const c=document.createElementNS(NS,"circle");c.setAttribute("cx",b.x);c.setAttribute("cy",b.y);c.setAttribute("r",CONFIG.ballR);c.setAttribute("fill",b.c==="red"?"#d9543a":"#2f6fb0");s.append(c)}
   return s;
 }
-function priorCaption(k){return h("p",{style:"font-weight:700;font-size:20px;margin:2px 0;text-align:center"},h("span",{style:"color:#c03a22"},k+" have more red"),"  ·  ",h("span",{style:"color:#2a62a3"},(10-k)+" have more blue"))}
+function priorCaption(k){return h("p",{style:"font-weight:700;font-size:20px;margin:2px 0;text-align:center"},h("span",{style:"color:#c03a22"},_("{k} have more red",{k})),"  ·  ",h("span",{style:"color:#2a62a3"},_("{k} have more blue",{k:10-k})))}
 function priorBar(k){const d=h("div",{class:"prior"});for(let i=0;i<10;i++)d.append(h("i",{class:i<k?"on":""}));return d}
 
 /* ===================== build the step list (deterministic from seed) ===================== */
@@ -2761,7 +2780,7 @@ function frame(step,body,footer){
   let foot=footer||"";
   if(canBack(step)&&!navBack&&step.id!=="pl_demo_draw")   // Back bottom-left, Next bottom-right
     foot=h("div",{class:"row",style:"justify-content:space-between;flex-wrap:nowrap"},h("button",{class:"btn sec","data-id":"back",onclick:goBack},"← Back"),h("div",{style:"flex:1;display:flex;justify-content:flex-end"},foot));
-  el.append(h("div",{class:"top"},h("div",{style:"display:flex;gap:10px;align-items:center"},h("span",{},"ID "+S.pid)),segs),audioBar(step)||"",body,foot);
+  el.append(h("div",{class:"top"},h("div",{style:"display:flex;gap:10px;align-items:center"},h("span",{},_("ID {pid}",{pid:S.pid}))),segs),audioBar(step)||"",body,foot);
   window.scrollTo(0,0);
 }
 function next(resp){ leaveScreen(resp); S.cursor++; save(); render(); }
@@ -2794,7 +2813,7 @@ SCREENS.tb_trial=(step)=>{
     else next({choice:c,truth:pic.truth,correct:c===pic.truth,prior:pic.prior,layout:pic.layout,load:m.load,stake:m.stake,block:m.block,trial:m.trial,n_red:pic.nRed});
   }},h("span",{class:"dot "+(c==="red"?"r":"b")}),c==="red"?T("red"):T("blue"));
   const nb=btn(T("next"),()=>next({practice:true,choice:chosen,truth:pic.truth,correct:chosen===pic.truth,prior:pic.prior,layout:pic.layout,n_red:pic.nRed,stake:m.stake||null}),"off");
-  const pill=m.practice?h("span",{class:"pill"},m.withNumber?"Practice, with a number":"Practice "+m.trial+" of 4"):h("span",{class:"pill"},"Picture "+m.trial+" of "+CONFIG.picturesPerBlock);
+  const pill=m.practice?h("span",{class:"pill"},m.withNumber?"Practice, with a number":_("Practice {n} of 4",{n:m.trial})):h("span",{class:"pill"},_("Picture {n} of {m}",{n:m.trial,m:CONFIG.picturesPerBlock}));
   frame(step,h("div",{class:"card trial",style:"padding:10px 10px"},
     pill,h("div",{style:"width:100%;display:flex;flex-direction:column;align-items:center"},priorBar(pic.prior),priorCaption(pic.prior)),
     drawPicture(pic),
@@ -2832,12 +2851,12 @@ SCREENS.tb_prior=(step)=>{
 SCREENS.tb_block_start=(step)=>{
   const m=step.meta;
   frame(step,h("div",{class:"card",style:"display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:22px 14px"},
-    m.practice?h("span",{class:"pill"},"Practice"):h("span",{class:"pill"},"Round "+m.block+" of 8"),
+    m.practice?h("span",{class:"pill"},"Practice"):h("span",{class:"pill"},_("Round {n} of 8",{n:m.block})),
     h("div",{style:"font-size:26px;margin-top:6px"},m.practice?"For this practice round, let's assume:":"This round:"),
-    h("div",{style:"font-size:88px;font-weight:800;line-height:1.05"},"Rs "+m.stake),
+    h("div",{style:"font-size:88px;font-weight:800;line-height:1.05"},_("Rs {n}",{n:m.stake})),
     h("div",{style:"font-size:30px;font-weight:700"},"per correct answer"),
     m.load?h("div",{style:"font-size:28px;font-weight:700;color:var(--red);margin-top:10px"},"First, remember a number!"):"",
-    h("div",{style:"font-size:24px;margin-top:10px"},m.practice?"You will see two pictures. Choose your answer below!":"You will see "+CONFIG.picturesPerBlock+" pictures.")),
+    h("div",{style:"font-size:24px;margin-top:10px"},m.practice?"You will see two pictures. Choose your answer below!":_("You will see {n} pictures.",{n:CONFIG.picturesPerBlock}))),
     btn(T("begin"),()=>next()));
 };
 
@@ -2868,13 +2887,13 @@ SCREENS.tb_done=(step)=>{
 /* ---------- trading shop: one price per screen ---------- */
 const itemPic=(key,lg)=>{const it=CONFIG.items[key],u=AUDIO["img_"+key];return h("div",{class:"pic"+(lg?" lg":"")},u?h("img",{src:u}):(it.icon||"🎁"))};
 const coinGrid=(total,gone,big,label)=>{const g=h("div",{class:"coins"+(big?" big":"")});for(let i=0;i<total;i++)g.append(h("i",{class:(i<total-gone?"":"gone")+(label?" lab":"")},label&&i<total-gone?label:""));return g};
-const packTxt=n=>n+(n===1?" packet":" packets");
+const packTxt=n=>_(n===1?"{n} packet":"{n} packets",{n});
 /* verdict: one clean card. win = she gets the item. */
 function verdictTop(key,push,price){
   const eq=price===push;
-  return [h("div",{class:"big",style:"font-size:28px"},"Tablet's price: "+packTxt(price)),
-    h("div",{class:"big",style:"font-size:28px"},"Your price: "+packTxt(push)),
-    h("p",{style:"font-size:21px;font-weight:700;color:var(--ok);margin:4px 0"},"The tablet's price is "+(eq?"the same as":"less than")+" your price, so you pay the tablet's price and you get the item."),
+  return [h("div",{class:"big",style:"font-size:28px"},_("Tablet's price: {p}",{p:packTxt(price)})),
+    h("div",{class:"big",style:"font-size:28px"},_("Your price: {p}",{p:packTxt(push)})),
+    h("p",{style:"font-size:21px;font-weight:700;color:var(--ok);margin:4px 0"},(eq?_("The tablet's price is the same as your price, so you pay the tablet's price and you get the item."):_("The tablet's price is less than your price, so you pay the tablet's price and you get the item."))),
     itemPic(key)];
 }
 function verdictBottom(key,price){
@@ -2883,26 +2902,26 @@ function verdictBottom(key,price){
   return [h("div",{style:"display:flex;gap:16px;align-items:flex-start;justify-content:center;width:100%"},
     h("div",{style:"flex:2;display:flex;flex-direction:column;gap:8px;align-items:center"},coinGrid(CONFIG.tokensTotal,price,true),lab(packTxt(kept))),
     h("div",{style:"flex:1;display:flex;flex-direction:column;gap:8px;align-items:center"},itemPic(key),coinGrid(price,0),lab(packTxt(price)))),
-    h("p",{style:"font-size:22px;font-weight:700;margin:4px 0"},packTxt(price)+" exchanged for the item, "+kept+" kept with you")];
+    h("p",{style:"font-size:22px;font-weight:700;margin:4px 0"},_("{p} exchanged for the item, {k} kept with you",{p:packTxt(price),k:kept}))];
 }
 const vcard=(...k)=>h("div",{class:"card",style:"display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;width:100%;padding:14px"},...k);
 function verdictCard(win,key,push,price){
   if(win)return vcard(...verdictTop(key,push,price));
-  return vcard(h("div",{class:"big",style:"font-size:28px"},"Tablet's price: "+packTxt(price)),
-    h("div",{class:"big",style:"font-size:28px"},"Your price: "+packTxt(push)),
+  return vcard(h("div",{class:"big",style:"font-size:28px"},_("Tablet's price: {p}",{p:packTxt(price)})),
+    h("div",{class:"big",style:"font-size:28px"},_("Your price: {p}",{p:packTxt(push)})),
     h("p",{style:"font-size:21px;font-weight:700;margin:4px 0"},"The tablet's price is more than your price, so you keep all your dal."),
     h("p",{style:"font-size:26px;font-weight:700;color:var(--red);margin:0"},"You get no item."),
-    h("div",{class:"cmp",style:"width:100%;flex-direction:column"},h("div",{class:"k"},"Kept: all "+packTxt(CONFIG.tokensTotal),h("small",{},"("+tokensToG(CONFIG.tokensTotal)+" g of dal)"))));
+    h("div",{class:"cmp",style:"width:100%;flex-direction:column"},h("div",{class:"k"},_("Kept: all {p}",{p:packTxt(CONFIG.tokensTotal)}),h("small",{},_("({g} g of dal)",{g:tokensToG(CONFIG.tokensTotal)})))));
 }
 function optCard(kind,key,price,onTap,still){
   const it=CONFIG.items[key],give=kind==="take"?price:0,kept=CONFIG.tokensTotal-give;
   return h("div",{class:"oc"+(still?" still":""),"data-id":kind,onclick:onTap},
     h("div",{class:"hd"},T(kind)),
     kind==="take"?itemPic(key):h("div",{class:"pic",style:"font-size:18px;color:var(--mut)"},"No item"),
-    h("p",{},"You give ",h("b",{},give)," packets"),
+    h("p",{},rich("You give **{n}** packets",{n:give})),
     coinGrid(CONFIG.tokensTotal,give),
-    h("p",{},"You keep ",h("b",{},kept)," packets"),
-    h("div",{class:"num"},tokensToG(kept)+" g dal"));
+    h("p",{},rich("You keep **{n}** packets",{n:kept})),
+    h("div",{class:"num"},_("{g} g dal",{g:tokensToG(kept)})));
 }
 /* Back is for instructions, practice and setup (where someone flubs a page or the language).
    It is never offered on a real measurement screen, and never from the page after it back INTO one:
@@ -2968,7 +2987,7 @@ function infoVisual(v){
     const fing=h("div",{style:"position:absolute;left:50%;top:50%;font-size:44px;line-height:1;opacity:0;pointer-events:none;transition:left .55s ease,top .55s ease,opacity .3s,transform .15s;z-index:3"},"\ud83d\udc46");
     const wrapR=h("div",{style:"position:relative;display:flex;flex-direction:column;gap:6px;width:100%"},giveT,keepT,fing);
     const out=h("div",{style:"display:flex;flex-direction:column;gap:8px;align-items:center;width:100%"},h("div",{class:"row c",style:"flex-wrap:nowrap"},itemPic("practice")),cmp,h("div",{class:"card",style:"width:100%;padding:10px"},h("div",{class:"mut",style:"font-size:15px;text-align:center"},"Packets you give"),wrapR,h("div",{class:"mut",style:"font-size:15px;text-align:center;margin-top:4px"},"Packets you keep")),cap);
-    const paint=()=>{cmp.innerHTML="";cmp.append(h("div",{class:"g"},"You give "+packTxt(g)),h("div",{class:"k"},"You keep "+packTxt(N-g)));
+    const paint=()=>{cmp.innerHTML="";cmp.append(h("div",{class:"g"},_("You give {p}",{p:packTxt(g)})),h("div",{class:"k"},_("You keep {p}",{p:packTxt(N-g)})));
       giveT.innerHTML="";keepT.innerHTML="";for(let i=0;i<N;i++){giveT.append(h("i",{class:i<g?"":"gone"}));keepT.append(h("i",{class:i<N-g?"":"gone"}))}};
     const goTo=cell=>{const a=wrapR.getBoundingClientRect(),b=cell.getBoundingClientRect();fing.style.left=(b.left-a.left+b.width/2-16)+"px";fing.style.top=(b.top-a.top+b.height/2-6)+"px";fing.style.opacity="1"};
     const acts=["push","push","push","pull","pull"];let k=0;
@@ -3000,11 +3019,11 @@ function infoVisual(v){
   if(v==="winA"){   // top: price comparison; below: 4 of the 20 packets go right while the item comes left
     const price=4,push=6,tot=CONFIG.tokensTotal;
     const pk=[0,1,2,3].map(i=>`<rect x="${40+(i%2)*32}" y="${28+Math.floor(i/2)*38}" width="28" height="34" rx="4" fill="#e9b949" stroke="#9a6b12" stroke-width="2.5"/>`).join("");
-    const svg=`<svg viewBox="0 0 360 150"><g class="tr-l">${pk}<text x="68" y="118" text-anchor="middle" font-size="20" font-weight="800" fill="#5b3b05" font-family="sans-serif">${price} packets</text></g><g class="tr-r"><text x="290" y="82" text-anchor="middle" font-size="64" font-family="sans-serif">🎁</text></g></svg>`;
-    return vcard(h("div",{class:"row c",style:"gap:8px;flex-wrap:wrap;font-size:26px;font-weight:700"},h("span",{},"Tablet's price: "+packTxt(price)),h("span",{style:"font-size:34px"},"<"),h("span",{},"Your price: "+packTxt(push))),
+    const svg=`<svg viewBox="0 0 360 150"><g class="tr-l">${pk}<text x="68" y="118" text-anchor="middle" font-size="20" font-weight="800" fill="#5b3b05" font-family="sans-serif">${packTxt(price)}</text></g><g class="tr-r"><text x="290" y="82" text-anchor="middle" font-size="64" font-family="sans-serif">🎁</text></g></svg>`;
+    return vcard(h("div",{class:"row c",style:"gap:8px;flex-wrap:wrap;font-size:26px;font-weight:700"},h("span",{},_("Tablet's price: {p}",{p:packTxt(price)})),h("span",{style:"font-size:34px"},"<"),h("span",{},_("Your price: {p}",{p:packTxt(push)}))),
       h("div",{style:"width:100%;max-width:360px",html:svg}),
       h("div",{style:"display:flex;flex-direction:column;gap:6px;align-items:flex-start;width:100%"},coinGrid(tot,price,true),h("div",{style:"font-size:24px;font-weight:700"},packTxt(tot-price))),
-      h("p",{style:"font-size:22px;font-weight:700;margin:4px 0"},packTxt(price)+" exchanged for the item, "+(tot-price)+" kept with you"))}
+      h("p",{style:"font-size:22px;font-weight:700;margin:4px 0"},_("{p} exchanged for the item, {k} kept with you",{p:packTxt(price),k:tot-price})))}
   if(v==="paywhich"){   // 4 (tablet's price) gets a tick, 6 (your price) gets a cross
     const col=(lab,n,good)=>h("div",{style:"flex:1;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center"},
       h("div",{class:"mut",style:"font-size:20px;font-weight:700"},lab),h("div",{class:"big"},packTxt(n)),coinGrid(n,0,false),
@@ -3015,24 +3034,24 @@ function infoVisual(v){
     const push=6,fin=9;
     const num=h("div",{class:"big",style:"font-size:34px"},""),coins=h("div",{style:"width:100%"});
     const dev=h("div",{style:"position:relative;width:230px;border:10px solid #17325f;border-radius:26px;background:#f1eee4;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;box-shadow:0 4px 14px rgba(0,0,0,.15);margin:8px auto"},h("div",{class:"mut"},"Tablet's price"),num,coins);
-    const mine=h("div",{class:"big",style:"font-size:26px"},"Your price: "+packTxt(push)),more=h("div",{style:"font-size:26px;font-weight:800;color:var(--red);min-height:34px"},"");
+    const mine=h("div",{class:"big",style:"font-size:26px"},_("Your price: {p}",{p:packTxt(push)})),more=h("div",{style:"font-size:26px;font-weight:800;color:var(--red);min-height:34px"},"");
     const out=h("div",{style:"display:flex;flex-direction:column;align-items:center;gap:6px;width:100%"},dev,mine,more);
     const show=n=>{num.textContent=packTxt(n);coins.innerHTML="";coins.append(coinGrid(CONFIG.tokensTotal,CONFIG.tokensTotal-n,false))};
     const run=()=>{ if(!out.isConnected)return;more.textContent="";dev.style.borderColor="#17325f";
       const N=13;let step=0,prev=0;
       const frame=()=>{ if(!out.isConnected)return;
         const last=step===N-1;let n=last?fin:1+Math.floor(Math.random()*CONFIG.tokensTotal);if(!last&&n===prev)n=n%CONFIG.tokensTotal+1;prev=n;show(n);
-        if(last){dev.style.borderColor="#b3261e";more.textContent=fin+" is more than "+push+"!";num.className="big pl-pulse2";setTimeout(()=>{num.className="big";run()},3600);return}
+        if(last){dev.style.borderColor="#b3261e";more.textContent=_("{a} is more than {b}!",{a:fin,b:push});num.className="big pl-pulse2";setTimeout(()=>{num.className="big";run()},3600);return}
         step++;setTimeout(frame,90+step*step*2.2)};
       frame()};
     setTimeout(run,80);return out}
   if(v==="notrade"){   // no trade: the packets set off towards the item, a cross appears, the packets come back
     const push=6,price=9,tot=CONFIG.tokensTotal;
     const svg=`<svg viewBox="0 0 360 150"><g class="nt-x" style="transform-box:fill-box;transform-origin:center"><text x="180" y="98" text-anchor="middle" font-size="64" font-weight="800" fill="#b3261e" font-family="sans-serif">\u2717</text></g><g class="nt-item"><text x="290" y="82" text-anchor="middle" font-size="64" font-family="sans-serif">\ud83c\udf81</text></g></svg>`;
-    return vcard(h("div",{class:"row c",style:"gap:8px;flex-wrap:wrap;font-size:26px;font-weight:700"},h("span",{},"Tablet's price: "+packTxt(price)),h("span",{style:"font-size:34px"},">"),h("span",{},"Your price: "+packTxt(push))),
+    return vcard(h("div",{class:"row c",style:"gap:8px;flex-wrap:wrap;font-size:26px;font-weight:700"},h("span",{},_("Tablet's price: {p}",{p:packTxt(price)})),h("span",{style:"font-size:34px"},">"),h("span",{},_("Your price: {p}",{p:packTxt(push)}))),
       h("div",{style:"width:100%;max-width:360px",html:svg}),
       h("div",{style:"display:flex;flex-direction:column;gap:6px;align-items:flex-start;width:100%"},coinGrid(tot,0,false),h("div",{style:"font-size:24px;font-weight:700"},packTxt(tot))),
-      h("p",{style:"font-size:22px;font-weight:700;margin:4px 0"},"No exchange: all "+tot+" kept with you, no item"))}
+      h("p",{style:"font-size:22px;font-weight:700;margin:4px 0"},_("No exchange: all {n} kept with you, no item",{n:tot})))}
   if(v==="winB")return vcard(...verdictBottom("practice",4));
   if(v==="win")return ex(6,4,true);
   if(v==="lose")return ex(4,9,false);
@@ -3074,13 +3093,13 @@ SCREENS.info=(step)=>{
   const P=INFO_PAGES.find(p=>p.key===step.meta.key);
   if(!P){setTimeout(()=>next({skipped_missing_page:step.meta.key}),0);return}   // a page that no longer exists (e.g. a session saved by an older version)
   frame(step,h("div",{class:"card",style:"display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center;padding:24px 18px"},
-    P.lead?h("div",{style:"font-size:40px;font-weight:800;color:var(--red);text-align:center"},P.lead):"",h("p",{style:"font-size:26px;line-height:1.4"},rich(P.text)),infoVisual(P.visual)),navRow(step));
+    P.lead?h("div",{style:"font-size:40px;font-weight:800;color:var(--red);text-align:center"},P.lead):"",h("p",{style:"font-size:26px;line-height:1.4"},rich(P.text,P.vars&&P.vars())),infoVisual(P.visual)),navRow(step));
 };
 SCREENS.pl_item_intro=(step)=>{
   const m=step.meta,it=CONFIG.items[m.key];
   frame(step,h("div",{class:"card",style:"display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center"},
     h("span",{class:"pill"},m.practice?"Practice":"Real choice"),itemPic(m.key,true),h("h2",{},it.name),h("p",{},it.desc.replace(/^Practice only\. /,"").replace(/ \(Confirm.*$/,"")),
-    h("p",{class:"mut"},m.n?"You will see "+m.n+" prices, one after the other.":"Next you push across the dal you would give for it.")),navRow(step));
+    h("p",{class:"mut"},m.n?_("You will see {n} prices, one after the other.",{n:m.n}):"Next you push across the dal you would give for it.")),navRow(step));
 };
 SCREENS.pl_choice=(step)=>{
   const m=step.meta,it=CONFIG.items[m.key];let locked=false;
@@ -3102,7 +3121,7 @@ SCREENS.pl_slider=(step)=>{
   const cmp=h("div",{class:"cmp"});
   const giveT=h("div",{class:"coins big tray sq give"}),keepT=h("div",{class:"coins big tray sq keep"});
   const paint=()=>{
-    cmp.innerHTML="";cmp.append(h("div",{class:"g","data-id":"count"},"You give "+packTxt(g),h("small",{},"("+tokensToG(g)+" g)")),h("div",{class:"k","data-id":"keep"},"You keep "+packTxt(N-g),h("small",{},"("+tokensToG(N-g)+" g)")));
+    cmp.innerHTML="";cmp.append(h("div",{class:"g","data-id":"count"},_("You give {p}",{p:packTxt(g)}),h("small",{},_("({g} g)",{g:tokensToG(g)}))),h("div",{class:"k","data-id":"keep"},_("You keep {p}",{p:packTxt(N-g)}),h("small",{},_("({g} g)",{g:tokensToG(N-g)}))));
     giveT.innerHTML="";keepT.innerHTML="";
     for(let i=0;i<N;i++){
       giveT.append(i<g?h("i",{"data-id":"pull",onclick:()=>set(g-1)}):h("i",{class:"gone"}));
@@ -3140,7 +3159,7 @@ SCREENS.pl_demo_draw=(step)=>{
       const st=stages[stage];ev("demo_stage",{t:st.t,key:st.key,r:st.r,replays});
       const key=st.key,push=key?by[key]:0,price=key?prices[st.r]:0,nm=key?CONFIG.items[key].name.toLowerCase():"";
       const pill=key?h("span",{class:"pill"},"Practice"):"";
-      if(st.t==="item")body.append(h("div",{class:"card",style:cardS},pill,h("p",{style:"font-size:24px"},"The tablet picked this one:"),itemPic(key,true),h("h2",{},CONFIG.items[key].name),h("p",{style:"font-size:22px"},"You pushed "+push+" packets for it.")));
+      if(st.t==="item")body.append(h("div",{class:"card",style:cardS},pill,h("p",{style:"font-size:24px"},"The tablet picked this one:"),itemPic(key,true),h("h2",{},CONFIG.items[key].name),h("p",{style:"font-size:22px"},_("You pushed {n} packets for it.",{n:push}))));
       if(st.t==="out1"){const o=bdmOutcome(push,price);ev("demo_draw",{key,push,price,buy:o.buy,round:st.r});
         body.append(h("div",{style:"display:flex;flex-direction:column;gap:10px;align-items:center"},pill,
           o.buy?vcard(...verdictTop(key,push,price)):verdictCard(false,key,push,price)))}
@@ -3168,9 +3187,9 @@ SCREENS.pl_demo_draw=(step)=>{
     if(shown||!recs.length)return;shown=true;go.classList.add("off");
     const r=pick(recs),take=r.choice==="take";
     out.innerHTML="";
-    out.append(h("p",{style:"font-size:24px"},"It picked the price of "+r.price+" packets, and at this price you chose to "+(take?"TAKE it.":"KEEP your dal.")),
+    out.append(h("p",{style:"font-size:24px"},(take?_("It picked the price of {p} packets, and at this price you chose to TAKE it.",{p:r.price}):_("It picked the price of {p} packets, and at this price you chose to KEEP your dal.",{p:r.price}))),
       h("div",{style:"width:60%;min-width:220px"},optCard(r.choice,"practice",r.price,null,true)),
-      h("p",{style:"font-size:24px"},take?"So you get the "+CONFIG.items.practice.name.toLowerCase()+", and you keep "+(CONFIG.tokensTotal-r.price)+" packets of dal.":"So you get no "+CONFIG.items.practice.name.toLowerCase()+", and you keep all "+CONFIG.tokensTotal+" packets."),
+      h("p",{style:"font-size:24px"},take?_("So you get the {item}, and you keep {k} packets of dal.",{item:_(CONFIG.items.practice.name).toLowerCase(),k:CONFIG.tokensTotal-r.price}):_("So you get no {item}, and you keep all {k} packets.",{item:_(CONFIG.items.practice.name).toLowerCase(),k:CONFIG.tokensTotal})),
       h("p",{style:"font-size:24px"},"Only this one choice counts. Your other choices do not count."));
     ev("demo_draw",{price:r.price,choice:r.choice});nb.classList.remove("off");
   });
@@ -3199,7 +3218,7 @@ SCREENS.pl_comprehension=(step)=>{
       box.append(h("h2",{},"Thank you"),h("p",{},wrong===0?"Everything correct.":"Please ask the enumerator if anything is not clear."));
       el.append(btn(T("next"),()=>next({understood:wrong===0,wrong_total:wrong,log})));return;
     }
-    const Q=QZ[qi];box.append(h("span",{class:"pill"},"Question "+(qi+1)+" of "+QZ.length),h("h2",{},Q.q));
+    const Q=QZ[qi];box.append(h("span",{class:"pill"},_("Question {n} of {m}",{n:qi+1,m:QZ.length})),h("h2",{},Q.q));
     Q.o.forEach((t,i)=>box.append(h("div",{class:"opt","data-id":"q"+qi+"o"+i,onclick:()=>{
       const ok=i===Q.a;log.push({q:qi,attempt,choice:i,ok});ev("quiz",{q:qi,choice:i,ok});
       if(ok){box.querySelectorAll(".opt").forEach(o=>o.style.pointerEvents="none");box.append(h("p",{style:"text-align:center;font-size:30px;font-weight:700;color:var(--ok)","data-id":"right"},"Right"),btn(T("next"),()=>{qi++;attempt=1;frame(step,box);draw()}))}
@@ -3288,19 +3307,19 @@ function revealLines(d){
   if(!CONFIG.revealAtEnd||d.mode!=="slider")return [];
   const F="font-size:22px",N=CONFIG.tokensTotal,kept=N-d.price;
   if(CONFIG.endScreen==="price_only")
-    return [h("p",{style:F+";font-weight:700"},"The tablet picked its own price: "+packTxt(d.price)+"."),
-      h("p",{style:F},"You might get the item. If you do, you pay "+packTxt(d.price)+" and you keep "+packTxt(kept)+" ("+tokensToG(kept)+" g) of dal."),
-      h("p",{style:F},"If you do not, you keep all "+packTxt(N)+" ("+tokensToG(N)+" g) of dal.")];
+    return [h("p",{style:F+";font-weight:700"},_("The tablet picked its own price: {p}.",{p:packTxt(d.price)})),
+      h("p",{style:F},_("You might get the item. If you do, you pay {p} and you keep {k} ({g} g) of dal.",{p:packTxt(d.price),k:packTxt(kept),g:tokensToG(kept)})),
+      h("p",{style:F},_("If you do not, you keep all {k} ({g} g) of dal.",{k:packTxt(N),g:tokensToG(N)}))];
   // default: the tablet has picked ONE item (not named) and a price (named); then the outcome, without saying which item.
   return [h("p",{style:F},"The tablet has picked one of the items. We do not say which one."),
-    h("p",{style:F+";font-weight:700"},"The tablet picked its own price: "+packTxt(d.price)+"."),
+    h("p",{style:F+";font-weight:700"},_("The tablet picked its own price: {p}.",{p:packTxt(d.price)})),
     d.bought?h("div",{style:"display:flex;flex-direction:column;gap:8px"},
         h("p",{style:F+";color:var(--ok);font-weight:700"},"This price is the same as or less than what you pushed for that item. So you get one item."),
-        h("p",{style:F},"You pay "+packTxt(d.price)+", and you keep "+packTxt(kept)+" ("+tokensToG(kept)+" g) of dal."),
+        h("p",{style:F},_("You pay {p}, and you keep {k} ({g} g) of dal.",{p:packTxt(d.price),k:packTxt(kept),g:tokensToG(kept)})),
         h("p",{style:F},"We will contact you in March to tell you which item, and to give your winnings."))
       :h("div",{style:"display:flex;flex-direction:column;gap:8px"},
         h("p",{style:F+";font-weight:700"},"This price is more than what you pushed for that item. So you get no item this time."),
-        h("p",{style:F},"You keep all "+packTxt(N)+" ("+tokensToG(N)+" g) of dal."),
+        h("p",{style:F},_("You keep all {k} ({g} g) of dal.",{k:packTxt(N),g:tokensToG(N)})),
         h("p",{style:F},"We will contact you in March to give your winnings."))];
 }
 async function finishSession(d){   // saves the finished session on the device, then tries to send it. Safe to call again.
@@ -3322,7 +3341,7 @@ SCREENS.thanks=(step)=>{
       if(r.left===0&&r.unver){status.append(h("h2",{},"Probably sent"),h("p",{style:"font-size:22px"},"Please show this to the enumerator before you close the page."));return}
       if(r.left===0){status.append(h("h2",{style:"color:var(--ok)"},"Sent"),h("p",{style:"font-size:22px"},"Your answers have been sent. Thank you! You can close this page."));return}
       window.__retry=run;
-      status.append(h("p",{style:"font-size:22px"},"Not sent yet. Your answers are saved on this phone. Please keep this page open and ask the enumerator to share their hotspot. Then press the button."),btn("Check internet and send",async()=>{status.innerHTML="";status.append(h("p",{style:"font-size:22px"},"Checking the internet..."));if(!(await checkNet())){status.innerHTML="";window.__retry=null;status.append(h("p",{class:"err",style:"font-size:22px"},NO_NET),btn("Check internet and send",()=>{window.__retry=null;run()}));return}run()}))};
+      status.append(h("p",{style:"font-size:22px"},"Not sent yet. Your answers are saved on this phone. Please keep this page open and ask the enumerator to share their hotspot. Then press the button."),btn("Check internet and send",async()=>{status.innerHTML="";status.append(h("p",{style:"font-size:22px"},"Checking the internet..."));if(!(await checkNet())){status.innerHTML="";window.__retry=null;status.append(h("p",{class:"err",style:"font-size:22px"},_(NO_NET)),btn("Check internet and send",()=>{window.__retry=null;run()}));return}run()}))};
     frame(step,h("div",{style:"display:flex;flex-direction:column;gap:12px"},h("div",{class:"card",style:"text-align:center;display:flex;flex-direction:column;gap:10px"},h("h2",{},"Thank you"),...revealLines(d),h("p",{},"This part is finished.")),status));
     run();return;
   }
@@ -3378,20 +3397,22 @@ async function parentFlow(L){
   const old=load();
   if(old&&!old.finished&&old.pid===L.pid){S=old;rng=mulberry32(S.seed^0xabcdef);render();return}   // reload in the middle: carry on
   const sess=await dbAll("s");const done=Object.values(sess).some(x=>x.data&&x.data.pid===L.pid);
-  let lang=L.lang;const lw=h("div",{class:"row"});
-  const drawL=()=>{lw.innerHTML="";CONFIG.languages.forEach(([c,n])=>lw.append(h("div",{class:"opt"+(lang===c?" sel":""),"data-id":"lang_"+c,onclick:()=>{lang=c;drawL()}},n)))};drawL();
-  el.append(h("h1",{},"Welcome"),h("div",{class:"card",style:"display:flex;flex-direction:column;gap:14px;text-align:center"},
-    h("p",{style:"font-size:22px"},"Your ID"),h("div",{class:"big","data-id":"verify_pid"},L.pid),lw,
-    done?h("p",{class:"err"},"This phone already has a finished session for this ID."):"",
-    btn("Start",()=>newSession({mode:"parent_device",launch:{via:"qr",qrGeneratedAt:L.qt,openedAt:new Date().toISOString()},pid:L.pid,enu:L.enu,lang,autoplay:L.ap,idc:{viaLink:true,alreadyOnDevice:done}}))));
+  let lang=L.lang;setUILang(lang);
+  const drawW=()=>{el.innerHTML="";const lw=h("div",{class:"row"});
+    CONFIG.languages.forEach(([c,n])=>lw.append(h("div",{class:"opt"+(lang===c?" sel":""),"data-id":"lang_"+c,onclick:()=>{lang=c;setUILang(c);drawW()}},n)));
+    el.append(h("h1",{},"Welcome"),h("div",{class:"card",style:"display:flex;flex-direction:column;gap:14px;text-align:center"},
+      h("p",{style:"font-size:22px"},"Your ID"),h("div",{class:"big","data-id":"verify_pid"},L.pid),lw,
+      done?h("p",{class:"err"},"This phone already has a finished session for this ID."):"",
+      btn("Start",()=>newSession({mode:"parent_device",launch:{via:"qr",qrGeneratedAt:L.qt,openedAt:new Date().toISOString()},pid:L.pid,enu:L.enu,lang,autoplay:L.ap,idc:{viaLink:true,alreadyOnDevice:done}}))))};
+  drawW();
 }
 async function parentHome(){   // a parent's phone opened without a fresh link
   document.body.classList.add("parent");el.innerHTML="";
   const old=load();const left=Object.values(await dbAll("s")).filter(x=>!x.sent).length;
   const card=h("div",{class:"card",style:"display:flex;flex-direction:column;gap:12px;text-align:center"});
-  if(old&&!old.finished)card.append(h("h2",{},"Carry on?"),h("p",{},"An activity for ID "+old.pid+" is not finished."),btn("Carry on",()=>{S=old;rng=mulberry32(S.seed^0xabcdef);render()}));
+  if(old&&!old.finished)card.append(h("h2",{},"Carry on?"),h("p",{},_("An activity for ID {pid} is not finished.",{pid:old.pid})),btn("Carry on",()=>{S=old;rng=mulberry32(S.seed^0xabcdef);render()}));
   else if(left){const msg=h("p",{style:"font-size:20px"},"Your answers are saved on this phone but have not been sent yet. Please connect to the internet (ask the enumerator for their hotspot) and press the button.");
-    card.append(h("h2",{},"Not sent yet"),msg,btn("Check internet and send",async()=>{msg.textContent="Checking the internet...";if(!(await checkNet())){msg.textContent=NO_NET;return}msg.textContent="Sending...";const r=await uploadPending();msg.textContent=r.left===0?"Sent. Thank you!":"Still not sent. Please try again with a connection."}))}
+    card.append(h("h2",{},"Not sent yet"),msg,btn("Check internet and send",async()=>{msg.textContent=_("Checking the internet...");if(!(await checkNet())){msg.textContent=_(NO_NET);return}msg.textContent=_("Sending...");const r=await uploadPending();msg.textContent=r.left===0?_("Sent. Thank you!"):_("Still not sent. Please try again with a connection.")}))}
   else card.append(h("h2",{},"Thank you"),h("p",{style:"font-size:22px"},"This activity is finished. You can close this page."));
   if(location.hash==="#enumerator")card.append(h("a",{href:"#",style:"font-size:12px;color:#aaa",onclick:ev=>{ev.preventDefault();try{localStorage.removeItem("endline_parent_mode")}catch(e){}document.body.classList.remove("parent");setup()}},"enumerator"));
   el.append(card);
@@ -3580,7 +3601,7 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
   const hadCtl=!!navigator.serviceWorker.controller;let shown=false;
   const banner=()=>{ if(shown)return;shown=true;
     const bar=h("div",{style:"position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#17325f;color:#fff;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:18px;font-family:inherit"},
-      h("span",{},"A new version is available."+(S&&!S.finished?" You can finish this participant first. Nothing is lost if you update now.":"")),
+      h("span",{},_("A new version is available.")+(S&&!S.finished?" "+_("You can finish this participant first. Nothing is lost if you update now."):"")),
       h("button",{style:"font-size:18px;font-weight:700;padding:10px 16px;border-radius:10px;border:0;background:#fff;color:#17325f",onclick:()=>location.reload()},"Update now"));
     document.body.append(bar)};
   navigator.serviceWorker.register("sw.js").then(reg=>{
