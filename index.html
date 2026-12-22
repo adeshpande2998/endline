@@ -2377,7 +2377,7 @@ var qrcode = function() {
 "use strict";
 /* ===================== CONFIG (edit here) ===================== */
 const CONFIG = {
-  appVersion: "proto-3.9",
+  appVersion: "proto-3.10",
   languages: [["en","English"],["hi","हिन्दी"],["mr","मराठी"]],   // UI strings currently English only; see STR
   load: "memory",              // UNDECIDED (design v6): working memory or inhibitory control, to be chosen from the lab-in-field results. Only "memory" is built; it is the default.
   digitsInLoad: 7,
@@ -2632,10 +2632,10 @@ document.addEventListener("visibilitychange",()=>ev("visibility",{hidden:documen
 document.addEventListener("pointerdown",e=>{ if(cur) ev("tap",{x:Math.round(e.clientX),y:Math.round(e.clientY),target:(e.target.dataset&&e.target.dataset.id)||e.target.className||e.target.tagName}) },true);
 
 /* ===================== toy box pictures ===================== */
-function makePicture(prior, layout){
+function makePicture(prior, layout, forcedTruth){   // forcedTruth ("red"/"blue", optional): used so a parent gets a balanced mix; otherwise one of the 10 boxes is drawn at random
   const N=CONFIG.balls, maj=CONFIG.majority, min=N-maj;
   const boxes=[...Array(prior).fill("red"),...Array(10-prior).fill("blue")];   // the 10 boxes of this kind; one is drawn at random, with replacement
-  const truth = boxes[Math.floor(rng()*10)];
+  const truth = forcedTruth || boxes[Math.floor(rng()*10)];
   const nRed = truth==="red"?maj:min;
   const W=300,H=300,R=CONFIG.ballR, pts=[];
   // place exactly N balls: random placement can jam before N fit (about 1 picture in 10), so start again until all N are placed
@@ -2691,13 +2691,21 @@ function buildSteps(){
   for(const load of [0,1])for(const lay of ["clustered","scattered"])for(const stake of CONFIG.stakesRs)cells.push({load,layout:lay,stake});
   const order=shuffle(cells);
   S.blockOrder=order;
+  const realTb=[];   // every real picture, in the order shown: filled in after all blocks are laid out (see below)
   order.forEach((c,bi)=>{
     add("tb_block_start","toybox",{block:bi+1,load:c.load,stake:c.stake,layout:c.layout});
     let digits=null;
     if(c.load){digits=Array.from({length:CONFIG.digitsInLoad},()=>Math.floor(rng()*10)).join("");add("tb_digits_show","toybox",{block:bi+1,digits});}
     const pri=shuffle(CONFIG.priorsPerBlock);
-    pri.forEach((k,ti)=>{add("tb_trial","toybox",{block:bi+1,trial:ti+1,load:c.load,stake:c.stake,layout:c.layout,pic:makePicture(k,c.layout)})});
+    pri.forEach((k,ti)=>{const meta={block:bi+1,trial:ti+1,load:c.load,stake:c.stake,layout:c.layout,pic:null};realTb.push({meta,k,lay:c.layout});add("tb_trial","toybox",meta)});
     if(c.load)add("tb_digits_recall","toybox",{block:bi+1,digits});
+  });
+  // Balanced truth: for each prior level, this parent gets (almost) exactly the share the row on screen says, in random order.
+  // 24 pictures at "5 of 10" -> exactly 12 red-majority. 8 pictures at "3 of 10" -> 2 or 3 (2.4 on average, so 30% in expectation); "7 of 10" -> 5 or 6.
+  [...new Set(realTb.map(x=>x.k))].forEach(k=>{
+    const L=realTb.filter(x=>x.k===k),n=L.length,tg=n*k/10,r=Math.floor(tg)+(rng()<tg-Math.floor(tg)?1:0);
+    const states=shuffle([...Array(r).fill("red"),...Array(n-r).fill("blue")]);
+    L.forEach((x,i)=>{x.meta.pic=makePicture(k,x.lay,states[i])});
   });
   add("tb_done","toybox");
   if(!CONFIG.toyboxOnly)pg("next_task",CONFIG.effort.enabled&&CONFIG.effort.position==="before_shop"?"effort":"ladder");   // "Next task starting!" after the Toy Box
