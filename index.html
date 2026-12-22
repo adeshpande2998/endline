@@ -2374,7 +2374,7 @@ var qrcode = function() {
 "use strict";
 /* ===================== CONFIG (edit here) ===================== */
 const CONFIG = {
-  appVersion: "proto-3.5",
+  appVersion: "proto-3.6",
   languages: [["en","English"],["hi","हिन्दी"],["mr","मराठी"]],   // UI strings currently English only; see STR
   load: "memory",              // UNDECIDED (design v6): working memory or inhibitory control, to be chosen from the lab-in-field results. Only "memory" is built; it is the default.
   digitsInLoad: 7,
@@ -3562,7 +3562,20 @@ window.__app={get S(){return S},quiz:()=>S.shopMode==="slider"?QUIZ_S:QUIZ,rende
 })();
 function sendInBackground(){if(CONFIG.endpoint&&navigator.onLine)uploadPending().catch(()=>{})}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!(S&&!S.finished))sendInBackground()});
-if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
+  const hadCtl=!!navigator.serviceWorker.controller;let shown=false;
+  const banner=()=>{ if(shown)return;shown=true;
+    const bar=h("div",{style:"position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#17325f;color:#fff;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:18px;font-family:inherit"},
+      h("span",{},"A new version is available."+(S&&!S.finished?" You can finish this participant first. Nothing is lost if you update now.":"")),
+      h("button",{style:"font-size:18px;font-weight:700;padding:10px 16px;border-radius:10px;border:0;background:#fff;color:#17325f",onclick:()=>location.reload()},"Update now"));
+    document.body.append(bar)};
+  navigator.serviceWorker.register("sw.js").then(reg=>{
+    const chk=()=>{if(navigator.onLine)reg.update().catch(()=>{})};
+    chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});setInterval(chk,30*60e3);
+    if(reg.waiting&&hadCtl)banner();
+  }).catch(()=>{});
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadCtl)banner()});
+}
 </script>
 </body>
 </html>
