@@ -2377,7 +2377,7 @@ var qrcode = function() {
 "use strict";
 /* ===================== CONFIG (edit here) ===================== */
 const CONFIG = {
-  appVersion: "proto-3.12",
+  appVersion: "proto-3.13",
   languages: [["en","English"],["hi","हिन्दी"],["mr","मराठी"]],   // UI strings currently English only; see STR
   load: "memory",              // UNDECIDED (design v6): working memory or inhibitory control, to be chosen from the lab-in-field results. Only "memory" is built; it is the default.
   digitsInLoad: 7,
@@ -3025,8 +3025,8 @@ function infoVisual(v){
       h("div",{style:"display:flex;flex-direction:column;gap:6px;align-items:flex-start;width:100%"},coinGrid(tot,price,true),h("div",{style:"font-size:24px;font-weight:700"},packTxt(tot-price))),
       h("p",{style:"font-size:22px;font-weight:700;margin:4px 0"},_("{p} exchanged for the item, {k} kept with you",{p:packTxt(price),k:tot-price})))}
   if(v==="paywhich"){   // 4 (tablet's price) gets a tick, 6 (your price) gets a cross
-    const col=(lab,n,good)=>h("div",{style:"flex:1;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center"},
-      h("div",{class:"mut",style:"font-size:20px;font-weight:700"},lab),h("div",{class:"big"},packTxt(n)),coinGrid(n,0,false),
+    const col=(lab,n,good)=>h("div",{style:"flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center"},
+      h("div",{class:"mut",style:"font-size:20px;font-weight:700"},lab),h("div",{class:"big",style:"font-size:clamp(22px,7vw,32px)"},packTxt(n)),coinGrid(n,0,false),
       h("div",{style:"font-size:64px;font-weight:800;line-height:1;color:"+(good?"var(--ok)":"var(--red)")},good?"\u2713":"\u2717"));
     return vcard(h("div",{style:"display:flex;gap:12px;width:100%;align-items:flex-start"},col("Tablet's price",4,true),col("Your price",6,false)),
       h("p",{style:"font-size:22px;font-weight:700;margin:4px 0"},"You give 4 packets, not 6."))}
@@ -3057,7 +3057,7 @@ function infoVisual(v){
   if(v==="lose")return ex(4,9,false);
   if(v==="welcome")return h("div",{class:"pic lg"},"👋");
   if(v==="priornote")return h("div",{class:"card",style:"width:100%;border:3px solid var(--red);display:flex;flex-direction:column;gap:6px;align-items:center;padding:12px"},h("b",{style:"font-size:24px;color:var(--red)"},"Note: the group of boxes changes!"),priorBar(3),priorCaption(3));
-  if(v==="efseq"){const sq=(L,on)=>h("div",{class:"btn"+(on?"":" sec"),style:"pointer-events:none;min-width:64px;min-height:64px;padding:0;font-size:32px"},L);return h("div",{class:"row c",style:"flex-wrap:nowrap;gap:6px"},sq("A",1),h("b",{},"→"),sq("B"),h("b",{},"→"),sq("A",1),h("b",{},"→"),sq("B"),h("b",{},"…"))}
+  if(v==="efseq"){const sq=(L,on)=>h("div",{class:"btn"+(on?"":" sec"),style:"pointer-events:none;min-width:54px;min-height:54px;padding:0;font-size:28px"},L);return h("div",{class:"row c",style:"flex-wrap:nowrap;gap:6px"},sq("A",1),h("b",{},"→"),sq("B"),h("b",{},"→"),sq("A",1),h("b",{},"→"),sq("B"),h("b",{},"…"))}
   if(v==="efrule"){const sq=(L,on)=>h("div",{class:"btn"+(on?"":" sec"),style:"pointer-events:none;min-width:52px;min-height:52px;padding:0;font-size:26px"},L);
     const rw=(a,ok)=>h("div",{class:"row c",style:"flex-wrap:nowrap;gap:6px"},...a.map(L=>sq(L,L==="A")),h("b",{style:"font-size:34px;color:"+(ok?"var(--ok)":"var(--red)")},ok?"✓":"✗"));
     return h("div",{style:"display:flex;flex-direction:column;gap:10px;align-items:center"},rw(["A","B","A","B"],true),rw(["A","A","A"],false))}
