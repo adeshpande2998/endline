@@ -1,5 +1,6 @@
-const V="endline-v3.17";const FILES=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+const V="endline-v3.18";const FILES=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
+/* install: "reload" so the new cache never takes the browser's 10-minute HTTP-cached (stale) copy of the page */
+self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(FILES.map(f=>fetch(f,{cache:"reload"}).then(r=>{if(!r.ok)throw new Error(f);return c.put(f,r)})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==V+"-media").map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 /* voice notes and photos (media/): stale-while-revalidate, and byte ranges are answered from the cache (Safari asks for them when playing audio) */
 async function media(e){
