@@ -2377,7 +2377,7 @@ var qrcode = function() {
 "use strict";
 /* ===================== CONFIG (edit here) ===================== */
 const CONFIG = {
-  appVersion: "proto-3.7",
+  appVersion: "proto-3.8",
   languages: [["en","English"],["hi","हिन्दी"],["mr","मराठी"]],   // UI strings currently English only; see STR
   load: "memory",              // UNDECIDED (design v6): working memory or inhibitory control, to be chosen from the lab-in-field results. Only "memory" is built; it is the default.
   digitsInLoad: 7,
@@ -2579,9 +2579,9 @@ const INFO_PAGES=[
  {key:"push",     mode:"slider", text:"For each item, push across the packets of dal you would be willing to exchange for it.", visual:"push"},
  {key:"pull",     mode:"slider", text:"You can push more, or pull some back, and when it feels right, press Done.", visual:"push"},
  {key:"noright_s", mode:"slider", text:"There is no right or wrong answer!"},
- {key:"random1s", mode:"slider", text:"The tablet picks one item at random, and only that one is traded in real life.", visual:"pickphone"},
+ {key:"random1s", mode:"slider", text:"The tablet chooses one item at random. Only that item can really be traded.", visual:"pickphone"},
  {key:"price1",   mode:"slider", text:"Then the tablet picks **its own price** for that item.", visual:"price"},
- {key:"price2",   mode:"slider", text:"If the tablet's price is the same as or less than your price, the trade happens.", visual:"winA"},
+ {key:"price2",   mode:"slider", text:"If the tablet's price is the same as or less than your price for that item, the trade happens.", visual:"winA"},
  {key:"price2b",  mode:"slider", lead:"Important!", text:"If the trade happens, you give **the tablet's lower price**, not your price!", visual:"paywhich"},
  {key:"price3",   mode:"slider", text:"If the tablet's price is more than your price, there is no trade.", visual:"pricemore"},
  {key:"price3b",  mode:"slider", text:"You get no item, and you keep all your dal: 500 g.", visual:"notrade"},
@@ -2589,7 +2589,7 @@ const INFO_PAGES=[
  {key:"random3s", mode:"slider", lead:"Remember!", text:"The tablet picks the item at random. We don't know which item it will pick. So answer for every item as truthfully as you can!"},
  // --- both
  {key:"practice", text:"First, let us practise with some example items.", visual:"pitem"},
- {key:"real",     text:"Now we begin with the real items. One of them will be picked at random, and that trade will truly be made."}
+ {key:"real",     text:"Now we begin with the real items. One of them will be picked at random, and only that item can really be traded."}
 ];
 const hop=(els,seq,hold,paint)=>{let i=0;paint(seq[0]);const tm=setInterval(()=>{if(!els[0].isConnected){clearInterval(tm);return}
   i++;const k=i%(seq.length+hold);paint(k<seq.length?seq[k]:seq[seq.length-1])},650)};
@@ -3140,10 +3140,10 @@ SCREENS.pl_demo_draw=(step)=>{
         h("div",{class:"card",style:"border:3px solid var(--red);text-align:center;padding:16px"},h("div",{style:"font-size:24px;font-weight:700"},"Tablet's price more than yours"),h("div",{style:"font-size:28px;color:var(--red);font-weight:700;margin-top:6px"},"No item. You keep all your dal"))));
       if(st.t==="real")body.append(h("div",{class:"card",style:cardS},h("p",{style:"font-size:26px;font-weight:700"},"In the real part, the tablet does this once, with your real prices."),h("p",{style:"font-size:22px"},"Your dal, and the item if you get one, will be given to you in March, together with your other earnings.")));
       if(st.t==="ask"){
-        body.append(h("div",{class:"card",style:cardS},h("h2",{},"Did you understand?")));
+        body.append(h("div",{class:"card",style:cardS},h("h2",{},"Did you understand?"),h("p",{style:"font-size:22px"},"If yes, next we will check your understanding with a few questions."),h("p",{class:"mut",style:"font-size:20px"},"If not, we will show the explanation again.")));
         foot.append(h("div",{class:"row",style:"justify-content:space-between"},
           btn("Not yet, show me again",()=>{replays++;ev("demo_replay",{replays});stage=0;show()},"sec"),
-          btn("Yes",()=>next({pushes:by,order,prices,understood:true,replays}))));
+          btn("Yes, check my understanding",()=>next({pushes:by,order,prices,understood:true,replays}))));
       }else foot.append(btn(T("next"),()=>{stage++;show()}));
     };
     show();
@@ -3286,11 +3286,11 @@ function revealLines(d){
     d.bought?h("div",{style:"display:flex;flex-direction:column;gap:8px"},
         h("p",{style:F+";color:var(--ok);font-weight:700"},"This price is the same as or less than what you pushed for that item. So you get one item."),
         h("p",{style:F},"You pay "+packTxt(d.price)+", and you keep "+packTxt(kept)+" ("+tokensToG(kept)+" g) of dal."),
-        h("p",{style:F},"We will tell you which item in March."))
+        h("p",{style:F},"We will contact you in March to tell you which item, and to give your winnings."))
       :h("div",{style:"display:flex;flex-direction:column;gap:8px"},
         h("p",{style:F+";font-weight:700"},"This price is more than what you pushed for that item. So you get no item this time."),
         h("p",{style:F},"You keep all "+packTxt(N)+" ("+tokensToG(N)+" g) of dal."),
-        h("p",{style:F},"We will tell you in March."))];
+        h("p",{style:F},"We will contact you in March to give your winnings."))];
 }
 async function finishSession(d){   // saves the finished session on the device, then tries to send it. Safe to call again.
   if(!S.finished){leaveScreen({draw:d,payments:S.payments});S.finished=new Date().toISOString();save();await archiveSession(S)}
