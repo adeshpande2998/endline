@@ -1,4 +1,4 @@
-const V="endline-v3.20";const FILES=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
+const V="endline-v3.21";const FILES=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 /* install: "reload" so the new cache never takes the browser's 10-minute HTTP-cached (stale) copy of the page */
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(FILES.map(f=>fetch(f,{cache:"reload"}).then(r=>{if(!r.ok)throw new Error(f);return c.put(f,r)})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==V+"-media").map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

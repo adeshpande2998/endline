@@ -2634,7 +2634,7 @@ document.addEventListener("pointerdown",e=>{ if(cur) ev("tap",{x:Math.round(e.cl
 /* ===================== toy box pictures ===================== */
 function makePicture(prior, layout, forcedTruth){   // forcedTruth ("red"/"blue", optional): used so a parent gets a balanced mix; otherwise one of the 10 boxes is drawn at random
   const N=CONFIG.balls, maj=CONFIG.majority, min=N-maj;
-  const boxes=[...Array(prior).fill("red"),...Array(10-prior).fill("blue")];   // the 10 boxes of this kind; one is drawn at random, with replacement
+  const boxes=[...Array(prior).fill("red"),...Array(10-prior).fill("blue")];   // the 10 boxes of this kind. Real rounds: buildSteps() passes forcedTruth so each parent gets a balanced mix; practice: one box is drawn at random (with replacement)
   const truth = forcedTruth || boxes[Math.floor(rng()*10)];
   const nRed = truth==="red"?maj:min;
   const W=300,H=300,R=CONFIG.ballR, pts=[];
