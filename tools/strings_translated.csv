@@ -1,0 +1,290 @@
+﻿id,english,hindi,marathi,where_it_appears,note
+S001,Welcome. Today you will do three short activities.,स्वागत है। आज आप तीन छोटी एक्टिविटी करेंगे।,स्वागत आहे. आज तुम्ही तीन छोट्या ॲक्टिव्हिटी करणार आहात.,Opening pages,
+S002,← Back,← पीछे,← मागे,Opening pages,
+S003,Next,आगे,पुढे,Opening pages,Draft Hindi and Marathi written by Claude. Please check.
+S004,Toy Box,खिलौने का बॉक्स,खेळण्यांचा बॉक्स,Opening pages,
+S005,Tapping,टैप करना,टॅप करणे,Opening pages,
+S006,Dal,दाल,डाळ,Opening pages,
+S007,ID {pid},ID {pid},ID {pid},Opening pages,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S008,"In each activity you can earn money. You will be given your winnings at the end of the school year, in March.","हर एक्टिविटी में आप पैसे कमा सकते हैं। आपकी जीती हुई रकम स्कूल का साल खत्म होने पर, मार्च में दी जाएगी।","प्रत्येक ॲक्टिव्हिटीमध्ये तुम्ही पैसे कमवू शकता. तुम्ही जिंकलेली रक्कम शाळेचं वर्ष संपताना, मार्चमध्ये दिली जाईल.",Opening pages,
+S009,MARCH,मार्च,मार्च,Opening pages,Short label inside a picture; keep it as short as you can.
+S010,end of the school year,स्कूल साल के अंत में,शालेय वर्षाच्या शेवटी,Opening pages,Short label inside a picture; keep it as short as you can.
+S011,"In the first activity, you will see a box of balls.",पहली एक्टिविटी में आपको बॉल का एक बॉक्स दिखेगा।,पहिल्या ॲक्टिव्हिटीमध्ये तुम्हाला बॉलचा एक बॉक्स दिसेल.,Opening pages,
+S012,You will need to decide: more red balls or more blue balls? Each right answer earns you points.,आपको तय करना होगा: लाल बॉल ज़्यादा हैं या नीली? हर सही जवाब पर आपको पॉइंट मिलते हैं।,तुम्हाला ठरवायचं आहे: लाल बॉल जास्त आहेत की निळे? प्रत्येक बरोबर उत्तरासाठी तुम्हाला पॉइंट मिळतात.,Opening pages,
+S013,MORE RED,लाल ज़्यादा,लाल जास्त,Opening pages,Short label inside a picture; keep it as short as you can.  Draft Hindi and Marathi written by Claude. Please check.
+S014,MORE BLUE,नीली ज़्यादा,निळे जास्त,Opening pages,Short label inside a picture; keep it as short as you can.  Draft Hindi and Marathi written by Claude. Please check.
+S015,"In the second activity, you will need to tap on the screen in a sequence.",दूसरी एक्टिविटी में आपको स्क्रीन पर एक क्रम में टैप करना होगा।,दुसऱ्या ॲक्टिव्हिटीमध्ये तुम्हाला स्क्रीनवर एका क्रमाने टॅप करायचं आहे.,Opening pages,
+S016,Each correct sequence earns you points.,हर सही क्रम पर आपको पॉइंट मिलते हैं।,प्रत्येक बरोबर क्रमासाठी तुम्हाला पॉइंट मिळतात.,Opening pages,
+S017,+1 point!,+1 पॉइंट!,+1 पॉइंट!,Opening pages,Short label inside a picture; keep it as short as you can.
+S018,"Finally, in the last activity, you will trade dal for some goods.","आखिर में, आखिरी एक्टिविटी में आप दाल देकर कुछ सामान ले सकेंगे।","शेवटी, शेवटच्या ॲक्टिव्हिटीमध्ये तुम्ही डाळ देऊन काही वस्तू घेऊ शकाल.",Opening pages,
+S019,DAL,दाल,डाळ,Opening pages,Short label inside a picture; keep it as short as you can.
+S020,Give what you think is best!,"जो आपको सबसे ठीक लगे, वही दें!",तुम्हाला जे सर्वात योग्य वाटेल ते द्या!,Opening pages,
+S021,The whole activity will take no more than 15 minutes. 😊,पूरी एक्टिविटी में 15 मिनट से ज़्यादा नहीं लगेंगे। 😊,संपूर्ण ॲक्टिव्हिटीला 15 मिनिटांपेक्षा जास्त वेळ लागणार नाही. 😊,Opening pages,
+S022,First task starting!,पहली एक्टिविटी शुरू हो रही है!,पहिली ॲक्टिव्हिटी सुरू होत आहे!,Opening pages,
+S023,Are you ready? Press Next!,क्या आप तैयार हैं? 'आगे' दबाएँ!,तुम्ही तयार आहात का? 'पुढे' दाबा!,Opening pages,
+S024,A teacher asks a child to sort 1500 red balls and 1500 blue balls into 30 boxes.,एक टीचर एक बच्चे से कहती हैं कि 1500 लाल और 1500 नीली बॉल को 30 बॉक्स में बाँटो।,एक टीचर एका मुलाला 1500 लाल आणि 1500 निळे बॉल 30 बॉक्समध्ये भरायला सांगतात.,"Toy Box: story, instructions, practice",
+S025,1500 red,1500 लाल,1500 लाल,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S026,1500 blue,1500 नीली,1500 निळे,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S027,30 boxes,30 बॉक्स,30 बॉक्स,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S028,She says: each box can have at most 100 balls.,वे कहती हैं: हर बॉक्स में ज़्यादा से ज़्यादा 100 बॉल हो सकती हैं।,त्या सांगतात: प्रत्येक बॉक्समध्ये जास्तीत जास्त 100 बॉल असू शकतात.,"Toy Box: story, instructions, practice",
+S029,"And each box can be only one of two types: 55 red and 45 blue, or 45 red and 55 blue.","और हर बॉक्स सिर्फ़ दो में से एक तरह का हो सकता है: 55 लाल और 45 नीली, या 45 लाल और 55 नीली।","आणि प्रत्येक बॉक्स फक्त दोनपैकी एका प्रकारचा असू शकतो: 55 लाल आणि 45 निळे, किंवा 45 लाल आणि 55 निळे.","Toy Box: story, instructions, practice",
+S030,or,या,किंवा,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S031,55 red,55 लाल,55 लाल,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S032,45 blue,45 नीली,45 निळे,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S033,55 blue,55 नीली,55 निळे,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S034,45 red,45 लाल,45 लाल,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S035,The child does the task successfully!,बच्चा यह एक्टिविटी सही-सही कर लेता है!,मूल ही ॲक्टिव्हिटी यशस्वीपणे करतं!,"Toy Box: story, instructions, practice",
+S036,— 15 boxes,— 15 बॉक्स,— 15 बॉक्स,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S037,The teacher then makes 3 groups of 10 boxes each:,फिर टीचर 10-10 बॉक्स के 3 ग्रुप बनाती हैं:,मग टीचर प्रत्येकी 10 बॉक्सचे 3 ग्रुप करतात:,"Toy Box: story, instructions, practice",
+S038,Group 1:,ग्रुप 1:,ग्रुप 1:,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S039,7 more red,7 में लाल ज़्यादा,7 मध्ये लाल जास्त,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S040,3 more blue,3 में नीली ज़्यादा,3 मध्ये निळे जास्त,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S041,Group 2:,ग्रुप 2:,ग्रुप 2:,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S042,5 more red,5 में लाल ज़्यादा,5 मध्ये लाल जास्त,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S043,5 more blue,5 में नीली ज़्यादा,5 मध्ये निळे जास्त,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S044,Group 3:,ग्रुप 3:,ग्रुप 3:,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S045,3 more red,3 में लाल ज़्यादा,3 मध्ये लाल जास्त,"Toy Box: story, instructions, practice",
+S046,7 more blue,7 में नीली ज़्यादा,7 मध्ये निळे जास्त,"Toy Box: story, instructions, practice",
+S047,Note: the three groups are different!,ध्यान दें: तीनों ग्रुप अलग-अलग हैं!,लक्षात घ्या: तिन्ही ग्रुप वेगवेगळे आहेत!,"Toy Box: story, instructions, practice",
+S048,Now our task begins!,अब हमारी एक्टिविटी शुरू होती है!,आता आपली ॲक्टिव्हिटी सुरू होते!,"Toy Box: story, instructions, practice",
+S049,The teacher picks one group.,टीचर एक ग्रुप चुनती हैं।,टीचर एक ग्रुप निवडतात.,"Toy Box: story, instructions, practice",
+S050,And one box is picked from that group.,और उस ग्रुप से एक बॉक्स चुना जाता है।,आणि त्या ग्रुपमधून एक बॉक्स निवडला जातो.,"Toy Box: story, instructions, practice",
+S051,And it is shown to you!,और वह आपको दिखाया जाता है!,आणि तो तुम्हाला दाखवला जातो!,"Toy Box: story, instructions, practice",
+S052,More red,लाल ज़्यादा,लाल जास्त,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S053,More blue,नीली ज़्यादा,निळे जास्त,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S054,"You need to look at which group the box comes from, and at what is inside the box.","आपको देखना है कि बॉक्स किस ग्रुप से आया है, और बॉक्स के अंदर क्या है।","बॉक्स कोणत्या ग्रुपमधून आला आहे आणि बॉक्सच्या आत काय आहे, हे तुम्हाला पाहायचं आहे.","Toy Box: story, instructions, practice",
+S055,Which,कौन सा,कोणता,"Toy Box: story, instructions, practice","Short label inside a picture; keep it as short as you can.  Two-line label inside a picture: this is one line of two (Which / group?, What is / inside?)."
+S056,group?,ग्रुप?,ग्रुप?,"Toy Box: story, instructions, practice","Short label inside a picture; keep it as short as you can.  Two-line label inside a picture: this is one line of two (Which / group?, What is / inside?)."
+S057,What is,अंदर,आत,"Toy Box: story, instructions, practice","Short label inside a picture; keep it as short as you can.  Two-line label inside a picture: this is one line of two (Which / group?, What is / inside?)."
+S058,inside?,क्या है?,काय आहे?,"Toy Box: story, instructions, practice","Short label inside a picture; keep it as short as you can.  Two-line label inside a picture: this is one line of two (Which / group?, What is / inside?)."
+S059,Then decide: does this box have more red balls or more blue balls?,फिर तय करें: इस बॉक्स में लाल बॉल ज़्यादा हैं या नीली?,मग ठरवा: या बॉक्समध्ये लाल बॉल जास्त आहेत की निळे?,"Toy Box: story, instructions, practice",
+S060,Each correct answer earns you money!,हर सही जवाब पर आप पैसे कमाते हैं!,प्रत्येक बरोबर उत्तरासाठी तुम्हाला पैसे मिळतात!,"Toy Box: story, instructions, practice",
+S061,Rs 1,₹1,₹1,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S062,Rs 4,₹4,₹4,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S063,"The group of boxes may change from one picture to the next, *without any notice*. So keep an eye out for the squares above each picture!",बॉक्स का ग्रुप एक तस्वीर से अगली तस्वीर में *बिना बताए* बदल सकता है। इसलिए हर तस्वीर के ऊपर के चौकोर खानों पर नज़र रखें!,बॉक्सचा ग्रुप एका चित्रापासून पुढच्या चित्रात *कोणतीही सूचना न देता* बदलू शकतो. म्हणून प्रत्येक चित्राच्या वरच्या चौकोनांकडे लक्ष ठेवा!,"Toy Box: story, instructions, practice",Keep the ** (bold) or * (italic) marks around the same words.
+S064,{k} have more red,{k} में लाल ज़्यादा,{k} मध्ये लाल जास्त,"Toy Box: story, instructions, practice","Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S065,{k} have more blue,{k} में नीली ज़्यादा,{k} मध्ये निळे जास्त,"Toy Box: story, instructions, practice","Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S066,"In some rounds each correct answer earns Rs 1, and in other rounds Rs 4.","कुछ राउंड में हर सही जवाब पर ₹1 मिलता है, और कुछ राउंड में ₹4।","काही राउंडमध्ये प्रत्येक बरोबर उत्तरासाठी ₹1 मिळतो, तर काही राउंडमध्ये ₹4.","Toy Box: story, instructions, practice",
+S067,Did you understand? Check your knowledge!,क्या आप समझ गए? अपनी समझ जाँचें!,तुम्हाला समजलं का? तुमची समज तपासा!,"Toy Box: story, instructions, practice",
+S068,Quick check,छोटी सी जाँच,छोटीशी तपासणी,Toy Box: quick checks,
+S069,"Out of every 10 boxes here, how many have more RED balls?",यहाँ हर 10 बॉक्स में से कितनों में लाल बॉल ज़्यादा हैं?,इथे प्रत्येक 10 बॉक्सपैकी किती बॉक्समध्ये लाल बॉल जास्त आहेत?,Toy Box: quick checks,
+S070,Correct!,सही!,बरोबर!,Toy Box: quick checks,
+S071,How many balls are in the box in total?,बॉक्स में कुल कितनी बॉल हैं?,बॉक्समध्ये एकूण किती बॉल आहेत?,Toy Box: quick checks,
+S072,Does the box have more red balls or more blue balls?,बॉक्स में लाल बॉल ज़्यादा हैं या नीली?,बॉक्समध्ये लाल बॉल जास्त आहेत की निळे?,Toy Box: quick checks,
+S073,How many boxes are in the picture?,तस्वीर में कितने बॉक्स हैं?,चित्रात किती बॉक्स आहेत?,Toy Box: quick checks,
+S074,You will be asked the same question on every picture. Which question is it?,हर तस्वीर पर आपसे एक ही सवाल पूछा जाएगा। वह सवाल कौन सा है?,प्रत्येक चित्रावर तुम्हाला एकच प्रश्न विचारला जाईल. तो प्रश्न कोणता?,Toy Box: quick checks,
+S075,The question is: does the box have more red balls or more blue balls?,सवाल है: बॉक्स में लाल बॉल ज़्यादा हैं या नीली?,प्रश्न आहे: बॉक्समध्ये लाल बॉल जास्त आहेत की निळे?,Toy Box: quick checks,
+S076,Try again,फिर से कोशिश करें,पुन्हा प्रयत्न करा,Toy Box: quick checks,
+S077,"First, some practice pictures. The tablet will tell you if you were right.","पहले, प्रैक्टिस की कुछ तस्वीरें। टैबलेट आपको बताएगा कि आपका जवाब सही था या नहीं।","आधी प्रॅक्टिसची काही चित्रं. तुमचं उत्तर बरोबर होतं का, हे टॅबलेट तुम्हाला सांगेल.","Toy Box: story, instructions, practice",
+S078,Practice,प्रैक्टिस,प्रॅक्टिस,Toy Box: start of a round,Short label inside a picture; keep it as short as you can.
+S079,"For this practice round, let's assume:",इस प्रैक्टिस राउंड के लिए मान लेते हैं:,या प्रॅक्टिस राउंडसाठी असं समजूया:,Toy Box: start of a round,
+S080,Rs {n},₹{n},₹{n},Toy Box: start of a round,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S081,per correct answer,हर सही जवाब पर,प्रत्येक बरोबर उत्तरासाठी,Toy Box: start of a round,
+S082,You will see two pictures. Choose your answer below!,आपको दो तस्वीरें दिखेंगी। अपना जवाब नीचे चुनें!,तुम्हाला दोन चित्रं दिसतील. तुमचं उत्तर खाली निवडा!,Toy Box: start of a round,
+S083,Begin,शुरू करें,सुरू करा,Toy Box: start of a round,Draft Hindi and Marathi written by Claude. Please check.
+S084,Practice {n} of 4,प्रैक्टिस {n} / 4,प्रॅक्टिस {n} / 4,Toy Box: pictures,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S085,Note: the group of boxes has changed!,ध्यान दें: बॉक्स का ग्रुप बदल गया है!,लक्षात घ्या: बॉक्सचा ग्रुप बदलला आहे!,Toy Box: practice note,
+S086,Before,पहले,आधी,Toy Box: practice note,Short label inside a picture; keep it as short as you can.
+S087,Now,अब,आता,Toy Box: practice note,Short label inside a picture; keep it as short as you can.
+S088,Remember: you will not see this note in the real rounds!,याद रखें: असली राउंड में यह सूचना नहीं दिखेगी!,लक्षात ठेवा: खऱ्या राउंडमध्ये ही सूचना दिसणार नाही!,Toy Box: practice note,
+S089,New!,नया!,नवीन!,"Toy Box: story, instructions, practice",
+S090,"In some rounds, you will first see a number.",कुछ राउंड में आपको पहले एक नंबर दिखेगा।,काही राउंडमध्ये तुम्हाला आधी एक नंबर दिसेल.,"Toy Box: story, instructions, practice",
+S091,Remember it!,इसे याद रखें!,तो लक्षात ठेवा!,"Toy Box: story, instructions, practice",
+S092,"At the end of the round, you can type the number you saw!",राउंड के अंत में आप देखा हुआ नंबर टाइप कर सकते हैं!,राउंडच्या शेवटी तुम्ही पाहिलेला नंबर टाइप करू शकता!,"Toy Box: story, instructions, practice",
+S093,"If you type it exactly right, you get Rs 5 more!","अगर आप इसे बिल्कुल सही टाइप करते हैं, तो आपको ₹5 और मिलते हैं!","तुम्ही तो अगदी बरोबर टाइप केला, तर तुम्हाला आणखी ₹5 मिळतात!","Toy Box: story, instructions, practice",
+S094,+ Rs 5,+ ₹5,+ ₹5,"Toy Box: story, instructions, practice",Short label inside a picture; keep it as short as you can.
+S095,Let's practice!,"चलिए, प्रैक्टिस करें!","चला, प्रॅक्टिस करूया!","Toy Box: story, instructions, practice",
+S096,Remember this number,इस नंबर को याद रखें,हा नंबर लक्षात ठेवा,Toy Box: number task,
+S097,Press next only when you feel confident!,पूरा भरोसा होने पर ही 'आगे' दबाएँ!,खात्री वाटली की मगच 'पुढे' दाबा!,Toy Box: number task,
+S098,"Practice, with a number","प्रैक्टिस, नंबर के साथ","प्रॅक्टिस, नंबरसह",Toy Box: pictures,
+S099,Clear,मिटाएँ,पुसा,Toy Box: number task,Short label inside a picture; keep it as short as you can.
+S100,Done,हो गया,झालं,Toy Box: number task,Short label inside a picture; keep it as short as you can.
+S101,Type the number you saw,"आपने जो नंबर देखा, उसे टाइप करें",तुम्ही पाहिलेला नंबर टाइप करा,Toy Box: number task,
+S102,Now the real rounds begin.,अब असली राउंड शुरू होते हैं।,आता खरे राउंड सुरू होतात.,"Toy Box: story, instructions, practice",
+S103,Round {n} of 8,राउंड {n} / 8,राउंड {n} / 8,Toy Box: start of a round,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S104,This round:,इस राउंड में:,या राउंडमध्ये:,Toy Box: start of a round,
+S105,You will see {n} pictures.,आपको {n} तस्वीरें दिखेंगी।,तुम्हाला {n} चित्रं दिसतील.,Toy Box: start of a round,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S106,Picture {n} of {m},तस्वीर {n} / {m},चित्र {n} / {m},Toy Box: pictures,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S107,"First, remember a number!","पहले, एक नंबर याद रखें!",आधी एक नंबर लक्षात ठेवा!,Toy Box: pictures,
+S108,Thank you,धन्यवाद,धन्यवाद,Toy Box: end,
+S109,"This task is complete. Your winnings are recorded by the tablet, and we will pay them in March!","यह एक्टिविटी पूरी हो गई है। आपकी जीती हुई रकम टैबलेट में दर्ज हो गई है, और हम इसे मार्च में देंगे!","ही ॲक्टिव्हिटी पूर्ण झाली आहे. तुम्ही जिंकलेली रक्कम टॅबलेटमध्ये नोंदवली आहे, आणि आम्ही ती मार्चमध्ये देऊ!",Toy Box: end,
+S110,Next task starting!,अगली एक्टिविटी शुरू हो रही है!,पुढची ॲक्टिव्हिटी सुरू होत आहे!,Between activities,
+S111,Now a tapping task. You can earn money for every tap in the correct order.,अब टैप करने वाली एक्टिविटी। सही क्रम में हर टैप पर आप पैसे कमा सकते हैं।,आता टॅप करण्याची ॲक्टिव्हिटी. योग्य क्रमातील प्रत्येक टॅपसाठी तुम्ही पैसे कमवू शकता.,Tapping task: instructions,
+S112,"You will see two big buttons, A and B.","आपको दो बड़े बटन दिखेंगे, A और B।","तुम्हाला दोन मोठी बटणं दिसतील, A आणि B.",Tapping task: instructions,
+S113,"Tap A, then B, then A, then B, again and again, as fast as you can.","जितनी तेज़ी से हो सके, बार-बार A, फिर B, फिर A, फिर B टैप करें।","शक्य तितक्या वेगाने पुन्हा पुन्हा A, मग B, मग A, मग B टॅप करा.",Tapping task: instructions,
+S114,"Only taps in the correct order count: A, then B, then A, then B. A tap in the wrong order earns nothing.","सिर्फ़ सही क्रम वाले टैप गिने जाते हैं: A, फिर B, फिर A, फिर B। गलत क्रम वाले टैप पर कुछ नहीं मिलता।","फक्त योग्य क्रमातील टॅप मोजले जातात: A, मग B, मग A, मग B. चुकीच्या क्रमातील टॅपसाठी काहीही मिळत नाही.",Tapping task: instructions,
+S115,"Each tap in the correct order earns you {p} paise, so the more you tap, the more you earn. You will be paid in March.","सही क्रम में हर टैप पर आपको {p} पैसे मिलते हैं, इसलिए जितना ज़्यादा टैप करेंगे, उतना ज़्यादा कमाएँगे। पैसे आपको मार्च में मिलेंगे।","योग्य क्रमातील प्रत्येक टॅपसाठी तुम्हाला {p} पैसे मिळतात, म्हणून जितके जास्त टॅप कराल, तितके जास्त कमवाल. पैसे तुम्हाला मार्चमध्ये मिळतील.",Tapping task: instructions,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S116,The real task lasts {m} minutes.,असली एक्टिविटी {m} मिनट तक चलती है।,खरी ॲक्टिव्हिटी {m} मिनिटं चालते.,Tapping task: instructions,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S117,"First, a practice of {s} seconds, where nothing is real.","पहले, {s} सेकंड की प्रैक्टिस, जिसमें कुछ भी असली नहीं है।","आधी {s} सेकंदांची प्रॅक्टिस, ज्यात काहीही खरं नाही.",Tapping task: instructions,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S118,"Tap A, then B, then A, then B ...","A, फिर B, फिर A, फिर B ... टैप करें","A, मग B, मग A, मग B ... टॅप करा",Tapping task,
+S119,Time is up,समय पूरा हुआ,वेळ संपली,Tapping task,
+S120,That was the practice. Nothing was paid.,यह प्रैक्टिस थी। इसके कोई पैसे नहीं मिले।,ती प्रॅक्टिस होती. त्याचे पैसे मिळाले नाहीत.,Tapping task,
+S121,Now the real task begins.,अब असली एक्टिविटी शुरू होती है।,आता खरी ॲक्टिव्हिटी सुरू होते.,Tapping task: instructions,
+S122,Real,असली,खरं,Tapping task,Short label inside a picture; keep it as short as you can.
+S123,"Now the last activity, with dal.","अब आखिरी एक्टिविटी, दाल वाली।","आता शेवटची ॲक्टिव्हिटी, डाळीची.",Dal shop: instructions and examples,
+S124,You have been given 20 packets of dal from us.,हमने आपको दाल के 20 पैकेट दिए हैं।,आम्ही तुम्हाला डाळीची 20 पाकिटं दिली आहेत.,Dal shop: instructions and examples,
+S125,"Each packet is 25 grams, so you have half a kilo of dal.","हर पैकेट 25 ग्राम का है, यानी आपके पास आधा किलो दाल है।","प्रत्येक पाकीट 25 ग्रॅमचं आहे, म्हणजे तुमच्याकडे अर्धा किलो डाळ आहे.",Dal shop: instructions and examples,
+S126,You can exchange some dal packets to get an item instead.,आप दाल के कुछ पैकेट देकर बदले में कोई चीज़ ले सकते हैं।,तुम्ही डाळीची काही पाकिटं देऊन त्याऐवजी एखादी वस्तू घेऊ शकता.,Dal shop: instructions and examples,
+S127,"For each item, push across the packets of dal you would be willing to exchange for it.","हर चीज़ के लिए, दाल के उतने पैकेट आगे सरकाएँ जितने आप उसके बदले देने को तैयार हैं।","प्रत्येक वस्तूसाठी, तिच्या बदल्यात तुम्ही डाळीची जितकी पाकिटं द्यायला तयार आहात, तितकी पुढे सरकवा.",Dal shop: instructions and examples,
+S128,Packets you give,आप जो पैकेट देंगे,तुम्ही देणार ती पाकिटं,Dal shop: instructions and examples,Short label inside a picture; keep it as short as you can.
+S129,Packets you keep,आप जो पैकेट रखेंगे,तुम्ही ठेवणार ती पाकिटं,Dal shop: instructions and examples,Short label inside a picture; keep it as short as you can.
+S130,{n} packets,{n} पैकेट,{n} पाकिटं,Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence.  Singular / plural. {n} is the number."
+S131,You give {p},आप देते हैं {p},तुम्ही देता {p},Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S132,You keep {p},आप रखते हैं {p},तुम्ही ठेवता {p},Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S133,"You can push more, or pull some back, and when it feels right, press Done.","आप और पैकेट आगे सरका सकते हैं या कुछ वापस खींच सकते हैं, और जब ठीक लगे तो 'हो गया' दबाएँ।","तुम्ही आणखी पाकिटं पुढे सरकवू शकता किंवा काही मागे घेऊ शकता, आणि योग्य वाटलं की 'झालं' दाबा.",Dal shop: instructions and examples,
+S134,There is no right or wrong answer!,कोई जवाब सही या गलत नहीं है!,कोणतंही उत्तर बरोबर किंवा चूक नाही!,Dal shop: instructions and examples,
+S135,The tablet chooses one item at random. Only that item can really be traded.,टैबलेट बिना किसी तय क्रम के एक चीज़ चुनता है। सिर्फ़ उसी चीज़ का लेन-देन सच में हो सकता है।,टॅबलेट कोणतीही एक वस्तू यादृच्छिकपणे निवडतो. फक्त त्याच वस्तूची खरोखर देवाणघेवाण होऊ शकते.,Dal shop: instructions and examples,
+S136,Then the tablet picks **its own price** for that item.,फिर टैबलेट उस चीज़ के लिए **अपना दाम** चुनता है।,मग टॅबलेट त्या वस्तूसाठी **स्वतःची किंमत** निवडतो.,Dal shop: instructions and examples,Keep the ** (bold) or * (italic) marks around the same words.
+S137,Tablet's price,टैबलेट का दाम,टॅबलेटची किंमत,Dal shop: instructions and examples,Short label inside a picture; keep it as short as you can.
+S138,"If the tablet's price is the same as or less than your price for that item, the trade happens.","अगर टैबलेट का दाम उस चीज़ के लिए आपके दाम के बराबर या उससे कम है, तो लेन-देन होता है।","टॅबलेटची किंमत त्या वस्तूसाठीच्या तुमच्या किंमतीइतकी किंवा तिच्यापेक्षा कमी असेल, तर देवाणघेवाण होते.",Dal shop: instructions and examples,
+S139,Tablet's price: {p},टैबलेट का दाम: {p},टॅबलेटची किंमत: {p},Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence.  Short label inside a picture; keep it as short as you can."
+S140,Your price: {p},आपका दाम: {p},तुमची किंमत: {p},Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence.  Short label inside a picture; keep it as short as you can."
+S141,"{p} exchanged for the item, {k} kept with you","चीज़ के बदले {p} दिए, {k} आपके पास रहे","वस्तूच्या बदल्यात {p} दिली, {k} तुमच्याकडे राहिली",Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S142,Important!,ज़रूरी बात!,महत्त्वाचं!,Dal shop: instructions and examples,
+S143,"If the trade happens, you give **the tablet's lower price**, not your price!","अगर लेन-देन होता है, तो आप **टैबलेट का कम दाम** देते हैं, अपना दाम नहीं!","देवाणघेवाण झाली, तर तुम्ही **टॅबलेटची कमी किंमत** देता, तुमची किंमत नाही!",Dal shop: instructions and examples,Keep the ** (bold) or * (italic) marks around the same words.
+S144,Your price,आपका दाम,तुमची किंमत,Dal shop: instructions and examples,Short label inside a picture; keep it as short as you can.
+S145,"You give 4 packets, not 6.","आप 4 पैकेट देते हैं, 6 नहीं।","तुम्ही 4 पाकिटं देता, 6 नाही.",Dal shop: instructions and examples,
+S146,"If the tablet's price is more than your price, there is no trade.","अगर टैबलेट का दाम आपके दाम से ज़्यादा है, तो कोई लेन-देन नहीं होता।","टॅबलेटची किंमत तुमच्या किंमतीपेक्षा जास्त असेल, तर देवाणघेवाण होत नाही.",Dal shop: instructions and examples,
+S147,"You get no item, and you keep all your dal: 500 g.","आपको कोई चीज़ नहीं मिलती, और आपकी पूरी दाल आपके पास रहती है: 500 g।","तुम्हाला वस्तू मिळत नाही, आणि तुमची सगळी डाळ तुमच्याकडेच राहते: 500 g.",Dal shop: instructions and examples,
+S148,"No exchange: all {n} kept with you, no item","कोई अदला-बदली नहीं: सभी {n} आपके पास रहे, कोई चीज़ नहीं","अदलाबदल नाही: सर्व {n} तुमच्याकडेच राहिली, वस्तू नाही",Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S149,"So push exactly as much as you would truly give, because pushing less may lose the item, and pushing more may cost too much.","इसलिए उतने ही पैकेट सरकाएँ जितने आप सच में देना चाहें, क्योंकि कम सरकाने पर चीज़ हाथ से जा सकती है, और ज़्यादा सरकाने पर वह महँगी पड़ सकती है।","म्हणून तुम्हाला खरंच जितकी द्यायची आहेत तितकीच पाकिटं सरकवा, कारण कमी सरकवली तर वस्तू हातची जाऊ शकते, आणि जास्त सरकवली तर ती महाग पडू शकते.",Dal shop: instructions and examples,
+S150,Remember!,याद रखें!,लक्षात ठेवा!,Dal shop: instructions and examples,
+S151,The tablet picks the item at random. We don't know which item it will pick. So answer for every item as truthfully as you can!,टैबलेट कोई भी एक चीज़ अपने आप चुनता है। हमें नहीं पता कि वह कौन सी चीज़ चुनेगा। इसलिए हर चीज़ के लिए जितना हो सके उतना सच्चा जवाब दें!,"टॅबलेट कोणतीही एक वस्तू आपोआप निवडतो. तो कोणती वस्तू निवडेल, हे आम्हाला माहीत नाही. म्हणून प्रत्येक वस्तूसाठी शक्य तितकं खरं उत्तर द्या!",Dal shop: instructions and examples,
+S152,"First, let us practise with some example items.","पहले, कुछ उदाहरण वाली चीज़ों के साथ प्रैक्टिस करते हैं।",आधी काही उदाहरणादाखल वस्तूंसह प्रॅक्टिस करूया.,Dal shop: instructions and examples,
+S153,Cauliflower,फूलगोभी,फ्लॉवर,Dal shop: item pages,
+S154,Tap a packet in the top rows to take it back. Tap a packet in the bottom rows to give it.,पैकेट वापस लेने के लिए ऊपर की कतारों में किसी पैकेट पर टैप करें। देने के लिए नीचे की कतारों में किसी पैकेट पर टैप करें।,पाकीट परत घेण्यासाठी वरच्या ओळींमधील पाकिटावर टॅप करा. देण्यासाठी खालच्या ओळींमधील पाकिटावर टॅप करा.,Dal shop: item pages,
+S155,Toothbrush,टूथब्रश,टूथब्रश,Dal shop: item pages,
+S156,Torch,टॉर्च,टॉर्च,Dal shop: item pages,
+S157,The tablet picked this one:,टैबलेट ने यह वाली चुनी:,टॅबलेटने ही निवडली:,Other,
+S158,Question {n} of {m},सवाल {n} / {m},प्रश्न {n} / {m},Dal shop: understanding questions,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S159,You pushed 6 packets. The tablet picks the price 4. What happens?,आपने 6 पैकेट सरकाए। टैबलेट 4 का दाम चुनता है। क्या होगा?,तुम्ही 6 पाकिटं सरकवली. टॅबलेट 4 ही किंमत निवडतो. काय होईल?,Dal shop: understanding questions,
+S160,"I get the item and I pay 4 packets, instead of 6",मुझे चीज़ मिलेगी और मुझे 6 की जगह 4 पैकेट देने होंगे,मला वस्तू मिळेल आणि मला 6 ऐवजी 4 पाकिटं द्यावी लागतील,Dal shop: understanding questions,
+S161,I get the item and I pay 6 packets,मुझे चीज़ मिलेगी और मुझे 6 पैकेट देने होंगे,मला वस्तू मिळेल आणि मला 6 पाकिटं द्यावी लागतील,Dal shop: understanding questions,
+S162,I get nothing,मुझे कुछ नहीं मिलेगा,मला काहीही मिळणार नाही,Dal shop: understanding questions,
+S163,Right,सही,बरोबर,Dal shop: understanding questions,
+S164,"Now we begin with the real items. One of them will be picked at random, and only that item can really be traded.","अब हम असली चीज़ों के साथ शुरू करते हैं। इनमें से कोई एक अपने आप चुनी जाएगी, और सिर्फ़ उसी चीज़ का लेन-देन सच में हो सकता है।","आता आपण खऱ्या वस्तूंसह सुरू करूया. यांपैकी एक वस्तू आपोआप निवडली जाईल, आणि फक्त त्याच वस्तूची खरोखर देवाणघेवाण होऊ शकते.",Dal shop: instructions and examples,
+S165,Deck of easy cards,आसान कार्डों का सेट,सोप्या कार्डांचा संच,Dal shop: item pages,
+S166,"24 cards with simple things to do, such as 'Find something purple.'","24 कार्ड, जिन पर आसान काम लिखे हैं, जैसे 'कोई बैंगनी चीज़ ढूँढो।'","सोप्या गोष्टी करायला सांगणारी 24 कार्डं, जसं की 'एखादी जांभळी वस्तू शोधा.'",Dal shop: item pages,
+S167,Snack bundle for your child,आपके बच्चे के लिए नाश्ते का पैक,तुमच्या मुलासाठी खाऊचा संच,Dal shop: item pages,
+S168,3 packets of chips and 3 chocolates.,चिप्स के 3 पैकेट और 3 चॉकलेट।,चिप्सची 3 पाकिटं आणि 3 चॉकलेट.,Dal shop: item pages,
+S169,Deck of open-ended cards,खुले सवालों वाले कार्डों का सेट,खुल्या प्रश्नांच्या कार्डांचा संच,Dal shop: item pages,
+S170,"24 cards with questions to talk about, such as 'Why do different people have different jobs?'","24 कार्ड, जिन पर बातचीत के लिए सवाल हैं, जैसे 'अलग-अलग लोग अलग-अलग काम क्यों करते हैं?'","गप्पा मारण्यासाठी प्रश्न असलेली 24 कार्डं, जसं की 'वेगवेगळी माणसं वेगवेगळी कामं का करतात?'",Dal shop: item pages,
+S171,Snakes and ladders game,साँप-सीढ़ी का खेल,सापशिडीचा खेळ,Dal shop: item pages,
+S172,A game to play with your child for 5 to 10 minutes a day,अपने बच्चे के साथ रोज़ 5 से 10 मिनट खेलने वाला खेल,तुमच्या मुलासोबत दिवसातून 5 ते 10 मिनिटं खेळण्याचा खेळ,Dal shop: item pages,
+S173,School supplies bundle,स्कूल के सामान का पैक,शालेय साहित्याचा संच,Dal shop: item pages,
+S174,"6 pencils, 2 notebooks and a sharpener.","6 पेंसिल, 2 कॉपियाँ और एक शार्पनर।","6 पेन्सिली, 2 वह्या आणि एक शार्पनर.",Dal shop: item pages,
+S175,"Count the red boxes. In this row 7 boxes are red, so 7 of every 10 boxes have more red balls.","लाल बॉक्स गिनें। इस कतार में 7 बॉक्स लाल हैं, इसलिए हर 10 में से 7 बॉक्स में लाल बॉल ज़्यादा हैं।","लाल बॉक्स मोजा. या ओळीत 7 बॉक्स लाल आहेत, म्हणून प्रत्येक 10 पैकी 7 बॉक्समध्ये लाल बॉल जास्त आहेत.",Toy Box: quick checks,
+S176,"You will see one price at a time, and for each price you choose whether to take it or keep your dal.","आपको एक बार में एक दाम दिखेगा, और हर दाम पर आप चुनेंगे कि चीज़ लेनी है या अपनी दाल रखनी है।","तुम्हाला एका वेळी एक किंमत दिसेल, आणि प्रत्येक किंमतीसाठी वस्तू घ्यायची की तुमची डाळ ठेवायची, हे तुम्ही निवडाल.",Dal shop: instructions and examples,
+S177,Take it,लेना है,घ्यायचे आहे,Dal shop: instructions and examples,Draft Hindi and Marathi written by Claude. Please check.
+S178,You give **{n}** packets,आप **{n}** पैकेट देते हैं,तुम्ही **{n}** पाकिटं देता,Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence.  Keep the ** (bold) or * (italic) marks around the same words."
+S179,You keep **{n}** packets,आप **{n}** पैकेट रखते हैं,तुम्ही **{n}** पाकिटं ठेवता,Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence.  Keep the ** (bold) or * (italic) marks around the same words."
+S180,{g} g dal,{g} g दाल,{g} g डाळ,Dal shop: instructions and examples,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S181,Keep my dal,दाल रखनी है,डाळ ठेवायची आहे,Dal shop: instructions and examples,Draft Hindi and Marathi written by Claude. Please check.
+S182,No item,कोई चीज़ नहीं,वस्तू नाही,Dal shop: instructions and examples,
+S183,"Later, the tablet will pick just ONE of your choices at random.",बाद में टैबलेट आपके चुने हुए जवाबों में से सिर्फ़ एक को अपने आप चुनेगा।,नंतर टॅबलेट तुमच्या निवडींपैकी फक्त एक निवड आपोआप निवडेल.,Dal shop: instructions and examples,
+S184,"Only that one choice is real, and what you chose there is what happens.","सिर्फ़ वही एक चुनाव असली है, और उसमें आपने जो चुना था, वही होगा।","फक्त तीच एक निवड खरी असते, आणि त्यात तुम्ही जे निवडलं होतं तेच होतं.",Dal shop: instructions and examples,
+S185,"You will not know which choice it will be, so answer every choice as if it is the real one.","आपको पता नहीं होगा कि कौन सा चुनाव चुना जाएगा, इसलिए हर चुनाव का जवाब ऐसे दें जैसे वही असली हो।","कोणती निवड घेतली जाईल हे तुम्हाला कळणार नाही, म्हणून प्रत्येक निवड तीच खरी आहे असं समजून करा.",Dal shop: instructions and examples,
+S186,"You will see {n} prices, one after the other.",आपको एक के बाद एक {n} दाम दिखेंगे।,तुम्हाला एकामागून एक {n} किंमती दिसतील.,Dal shop: item pages,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S187,The tablet will now pick ONE of your practice choices at random.,अब टैबलेट आपके प्रैक्टिस वाले चुनावों में से एक को अपने आप चुनेगा।,आता टॅबलेट तुमच्या प्रॅक्टिसमधील निवडींपैकी एक आपोआप निवडेल.,Dal shop: example draw,
+S188,Pick one,एक चुनें,एक निवडा,Dal shop: example draw,
+S189,How many of your choices are really paid?,आपके कितने चुनावों पर सच में लेन-देन होता है?,तुमच्या किती निवडींवर खरोखर देवाणघेवाण होते?,Dal shop: understanding questions,
+S190,All of them,सभी पर,सर्व निवडींवर,Dal shop: understanding questions,
+S191,"Only one, picked at random","सिर्फ़ एक पर, जो अपने आप चुना जाता है","फक्त एकीवर, जी आपोआप निवडली जाते",Dal shop: understanding questions,
+S192,None of them,किसी पर नहीं,एकाही निवडीवर नाही,Dal shop: understanding questions,
+S193,Not quite. Please try again.,पूरी तरह सही नहीं। कृपया फिर से कोशिश करें।,अगदी बरोबर नाही. कृपया पुन्हा प्रयत्न करा.,Dal shop: understanding questions,
+S194,Real choice,असली चुनाव,खरी निवड,Dal shop: item pages,
+S195,Welcome,स्वागत है,स्वागत आहे,Parent's phone: start / sending,
+S196,Your ID,आपकी ID,तुमचा ID,Parent's phone: start / sending,
+S197,This phone already has a finished session for this ID.,इस फ़ोन पर इस ID का सेशन पहले ही पूरा हो चुका है।,या फोनवर या ID चं सत्र आधीच पूर्ण झालं आहे.,Parent's phone: start / sending,
+S198,Start,शुरू करें,सुरू करा,Parent's phone: start / sending,
+S199,This link does not work,यह लिंक काम नहीं कर रहा,ही लिंक चालत नाही,Parent's phone: start / sending,
+S200,Please ask the enumerator for a new code.,कृपया सर्वे करने वाले से नया कोड माँगें।,कृपया सर्वे करणाऱ्या व्यक्तीकडून नवीन कोड मागा.,Parent's phone: start / sending,
+S201,Carry on?,जारी रखें?,पुढे चालू ठेवायचं?,Parent's phone: start / sending,
+S202,An activity for ID {pid} is not finished.,ID {pid} की एक एक्टिविटी पूरी नहीं हुई है।,ID {pid} ची एक ॲक्टिव्हिटी पूर्ण झालेली नाही.,Parent's phone: start / sending,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S203,Carry on,जारी रखें,चालू ठेवा,Parent's phone: start / sending,
+S204,Not sent yet,अभी नहीं भेजा गया,अजून पाठवलं नाही,Parent's phone: start / sending,
+S205,Your answers are saved on this phone but have not been sent yet. Please connect to the internet (ask the enumerator for their hotspot) and press the button.,"आपके जवाब इस फ़ोन में सेव हैं, पर अभी भेजे नहीं गए हैं। कृपया इंटरनेट से जुड़ें (सर्वे करने वाले से हॉटस्पॉट माँगें) और बटन दबाएँ।","तुमची उत्तरं या फोनमध्ये सेव्ह आहेत, पण अजून पाठवलेली नाहीत. कृपया इंटरनेटशी कनेक्ट करा (सर्वे करणाऱ्या व्यक्तीकडे हॉटस्पॉट मागा) आणि बटण दाबा.",Parent's phone: start / sending,
+S206,Check internet and send,इंटरनेट जाँचें और भेजें,इंटरनेट तपासा आणि पाठवा,Parent's phone: start / sending,
+S207,Checking the internet...,इंटरनेट जाँचा जा रहा है...,इंटरनेट तपासत आहे...,Parent's phone: start / sending,
+S208,Sending...,भेजा जा रहा है...,पाठवत आहे...,Parent's phone: start / sending,
+S209,Sent. Thank you!,भेज दिया गया। धन्यवाद!,पाठवलं. धन्यवाद!,Parent's phone: start / sending,
+S210,Still not sent. Please try again with a connection.,अभी भी नहीं भेजा गया। कृपया इंटरनेट से जुड़कर फिर कोशिश करें।,अजूनही पाठवलं गेलं नाही. कृपया इंटरनेट जोडून पुन्हा प्रयत्न करा.,Parent's phone: start / sending,
+S211,This activity is finished. You can close this page.,यह एक्टिविटी पूरी हो गई है। आप यह पेज बंद कर सकते हैं।,ही ॲक्टिव्हिटी पूर्ण झाली आहे. तुम्ही हे पान बंद करू शकता.,Parent's phone: start / sending,
+S212,No internet connection. Please connect to wifi or a hotspot and press the button again.,इंटरनेट कनेक्शन नहीं है। कृपया वाईफ़ाई या हॉटस्पॉट से जुड़ें और बटन फिर से दबाएँ।,इंटरनेट कनेक्शन नाही. कृपया वायफाय किंवा हॉटस्पॉटशी कनेक्ट करा आणि बटण पुन्हा दाबा.,Parent's phone: start / sending,
+S213,Sending your answers...,आपके जवाब भेजे जा रहे हैं...,तुमची उत्तरं पाठवत आहे...,Parent's phone: start / sending,
+S214,Your answers are saved on this phone. Please tell the enumerator.,आपके जवाब इस फ़ोन में सेव हैं। कृपया सर्वे करने वाले को बताएँ।,तुमची उत्तरं या फोनमध्ये सेव्ह आहेत. कृपया सर्वे करणाऱ्या व्यक्तीला सांगा.,Parent's phone: start / sending,
+S215,Probably sent,शायद भेज दिया गया,बहुतेक पाठवलं गेलं,Parent's phone: start / sending,
+S216,Please show this to the enumerator before you close the page.,कृपया पेज बंद करने से पहले इसे सर्वे करने वाले को दिखाएँ।,कृपया पान बंद करण्याआधी हे सर्वे करणाऱ्या व्यक्तीला दाखवा.,Parent's phone: start / sending,
+S217,Sent,भेज दिया गया,पाठवलं,Parent's phone: start / sending,
+S218,Your answers have been sent. Thank you! You can close this page.,आपके जवाब भेज दिए गए हैं। धन्यवाद! आप यह पेज बंद कर सकते हैं।,तुमची उत्तरं पाठवली आहेत. धन्यवाद! तुम्ही हे पान बंद करू शकता.,Parent's phone: start / sending,
+S219,Not sent yet. Your answers are saved on this phone. Please keep this page open and ask the enumerator to share their hotspot. Then press the button.,अभी नहीं भेजा गया। आपके जवाब इस फ़ोन में सेव हैं। कृपया यह पेज खुला रखें और सर्वे करने वाले से हॉटस्पॉट चालू करने को कहें। फिर बटन दबाएँ।,अजून पाठवलं नाही. तुमची उत्तरं या फोनमध्ये सेव्ह आहेत. कृपया हे पान उघडं ठेवा आणि सर्वे करणाऱ्या व्यक्तीला हॉटस्पॉट सुरू करायला सांगा. मग बटण दाबा.,Parent's phone: start / sending,
+S220,A new version is available.,नया वर्शन उपलब्ध है।,नवीन आवृत्ती उपलब्ध आहे.,Parent's phone: start / sending,
+S221,You can finish this participant first. Nothing is lost if you update now.,आप पहले इस प्रतिभागी का काम पूरा कर सकते हैं। अभी अपडेट करने पर भी कुछ नहीं मिटेगा।,तुम्ही आधी या सहभागीचं काम पूर्ण करू शकता. आत्ता अपडेट केलं तरी काहीही नष्ट होणार नाही.,Parent's phone: start / sending,
+S222,Update now,अभी अपडेट करें,आत्ता अपडेट करा,Parent's phone: start / sending,
+S223,This part is finished.,यह भाग पूरा हो गया है।,हा भाग पूर्ण झाला आहे.,Final thank-you screen,
+S224,This part is finished. Please give the tablet to the enumerator.,यह भाग पूरा हो गया है। कृपया टैबलेट सर्वे करने वाले को दे दें।,हा भाग पूर्ण झाला आहे. कृपया टॅबलेट सर्वे करणाऱ्या व्यक्तीला द्या.,Final thank-you screen,
+S225,The tablet picked its own price: {p}.,टैबलेट ने अपना दाम चुना: {p}।,टॅबलेटने स्वतःची किंमत निवडली: {p}.,Final thank-you screen,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S226,"You might get the item. If you do, you pay {p} and you keep {k} ({g} g) of dal.","आपको चीज़ मिल सकती है। अगर मिलती है, तो आप {p} देंगे और आपके पास {k} ({g} g) दाल रहेगी।","तुम्हाला वस्तू मिळू शकते. मिळाली, तर तुम्ही {p} द्याल आणि तुमच्याकडे {k} ({g} g) डाळ राहील.",Final thank-you screen,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S227,"If you do not, you keep all {k} ({g} g) of dal.","अगर नहीं मिलती, तो आपके पास पूरी {k} ({g} g) दाल रहेगी।","नाही मिळाली, तर तुमच्याकडे सगळी {k} ({g} g) डाळ राहील.",Final thank-you screen,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S228,The tablet has picked one of the items. We do not say which one.,टैबलेट ने इनमें से एक चीज़ चुन ली है। हम यह नहीं बताते कि कौन सी।,"टॅबलेटने वस्तूंपैकी एक निवडली आहे. कोणती, ते आम्ही सांगत नाही.",Final thank-you screen,
+S229,This price is the same as or less than what you pushed for that item. So you get one item.,यह दाम उस चीज़ के लिए आपके सरकाए हुए दाम के बराबर या उससे कम है। इसलिए आपको एक चीज़ मिलेगी।,ही किंमत त्या वस्तूसाठी तुम्ही सरकवलेल्या किंमतीइतकी किंवा तिच्यापेक्षा कमी आहे. म्हणून तुम्हाला एक वस्तू मिळेल.,Final thank-you screen,
+S230,"You pay {p}, and you keep {k} ({g} g) of dal.","आप {p} देंगे, और आपके पास {k} ({g} g) दाल रहेगी।","तुम्ही {p} द्याल, आणि तुमच्याकडे {k} ({g} g) डाळ राहील.",Final thank-you screen,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S231,"We will contact you in March to tell you which item, and to give your winnings.",कौन सी चीज़ है यह बताने और आपकी जीती हुई रकम देने के लिए हम मार्च में आपसे संपर्क करेंगे।,कोणती वस्तू आहे हे सांगण्यासाठी आणि तुम्ही जिंकलेली रक्कम देण्यासाठी आम्ही मार्चमध्ये तुमच्याशी संपर्क करू.,Final thank-you screen,
+S232,This price is more than what you pushed for that item. So you get no item this time.,यह दाम उस चीज़ के लिए आपके सरकाए हुए दाम से ज़्यादा है। इसलिए इस बार आपको कोई चीज़ नहीं मिलेगी।,ही किंमत त्या वस्तूसाठी तुम्ही सरकवलेल्या किंमतीपेक्षा जास्त आहे. म्हणून या वेळी तुम्हाला वस्तू मिळणार नाही.,Final thank-you screen,
+S233,You keep all {k} ({g} g) of dal.,आपके पास पूरी {k} ({g} g) दाल रहेगी।,तुमच्याकडे सगळी {k} ({g} g) डाळ राहील.,Final thank-you screen,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S234,We will contact you in March to give your winnings.,आपकी जीती हुई रकम देने के लिए हम मार्च में आपसे संपर्क करेंगे।,तुम्ही जिंकलेली रक्कम देण्यासाठी आम्ही मार्चमध्ये तुमच्याशी संपर्क करू.,Final thank-you screen,
+S235,Not right,सही नहीं,बरोबर नाही,Toy Box: other screens,
+S236,Please ask the enumerator if anything is unclear.,कुछ साफ़ न हो तो कृपया सर्वे करने वाले से पूछें।,काही स्पष्ट नसेल तर कृपया सर्वे करणाऱ्या व्यक्तीला विचारा.,Toy Box: other screens,
+S237,Note: the group of boxes changes!,ध्यान दें: बॉक्स का ग्रुप बदलता है!,लक्षात घ्या: बॉक्सचा ग्रुप बदलतो!,Toy Box: other screens,
+S238,Three groups of 10 boxes. Each square is one box.,10-10 बॉक्स के तीन ग्रुप। हर चौकोर खाना एक बॉक्स है।,प्रत्येकी 10 बॉक्सचे तीन ग्रुप. प्रत्येक चौकोन म्हणजे एक बॉक्स.,Toy Box: other screens,
+S239,The tablet picks one box.,टैबलेट एक बॉक्स चुनता है।,टॅबलेट एक बॉक्स निवडतो.,Toy Box: other screens,
+S240,{n} packet,{n} पैकेट,{n} पाकीट,Dal shop: other screens,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence.  Singular / plural. {n} is the number."
+S241,Play,फिर से सुनें,पुन्हा ऐका,Dal shop: other screens,Draft Hindi and Marathi written by Claude. Please check.
+S242,"The tablet's price is the same as your price, so you pay the tablet's price and you get the item.","टैबलेट का दाम आपके दाम के बराबर है, इसलिए आप टैबलेट का दाम देते हैं और आपको चीज़ मिलती है।","टॅबलेटची किंमत तुमच्या किंमतीइतकीच आहे, म्हणून तुम्ही टॅबलेटची किंमत देता आणि तुम्हाला वस्तू मिळते.",Dal shop: other screens,
+S243,"The tablet's price is less than your price, so you pay the tablet's price and you get the item.","टैबलेट का दाम आपके दाम से कम है, इसलिए आप टैबलेट का दाम देते हैं और आपको चीज़ मिलती है।","टॅबलेटची किंमत तुमच्या किंमतीपेक्षा कमी आहे, म्हणून तुम्ही टॅबलेटची किंमत देता आणि तुम्हाला वस्तू मिळते.",Dal shop: other screens,
+S244,"The tablet's price is more than your price, so you keep all your dal.","टैबलेट का दाम आपके दाम से ज़्यादा है, इसलिए आपकी पूरी दाल आपके पास रहती है।","टॅबलेटची किंमत तुमच्या किंमतीपेक्षा जास्त आहे, म्हणून तुमची सगळी डाळ तुमच्याकडेच राहते.",Dal shop: other screens,
+S245,You get no item.,आपको कोई चीज़ नहीं मिलती।,तुम्हाला वस्तू मिळत नाही.,Dal shop: other screens,
+S246,({g} g of dal),({g} g दाल),({g} g डाळ),Dal shop: other screens,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S247,Touch the bottom rows to push a packet across,पैकेट आगे सरकाने के लिए नीचे की कतारों को छुएँ,पाकीट पुढे सरकवण्यासाठी खालच्या ओळींना स्पर्श करा,Dal shop: other screens,
+S248,Touch the top rows to pull a packet back,पैकेट वापस खींचने के लिए ऊपर की कतारों को छुएँ,पाकीट मागे घेण्यासाठी वरच्या ओळींना स्पर्श करा,Dal shop: other screens,
+S249,Next you push across the dal you would give for it.,अब आप उतनी दाल आगे सरकाएँगे जितनी आप उसके बदले देंगे।,आता तुम्ही तिच्या बदल्यात जितकी डाळ द्याल तितकी पुढे सरकवाल.,Dal shop: other screens,
+S250,Did you understand?,क्या आप समझ गए?,तुम्हाला समजलं का?,Dal shop: other screens,
+S251,Tablet's price same or less than yours,टैबलेट का दाम आपके दाम के बराबर या कम,टॅबलेटची किंमत तुमच्याइतकीच किंवा कमी,Dal shop: other screens,
+S252,You get the item,आपको चीज़ मिलती है,तुम्हाला वस्तू मिळते,Dal shop: other screens,
+S253,Tablet's price more than yours,टैबलेट का दाम आपके दाम से ज़्यादा,टॅबलेटची किंमत तुमच्यापेक्षा जास्त,Dal shop: other screens,
+S254,No item. You keep all your dal,कोई चीज़ नहीं। आपकी पूरी दाल आपके पास रहती है,वस्तू नाही. तुमची सगळी डाळ तुमच्याकडेच राहते,Dal shop: other screens,
+S255,"In the real part, the tablet does this once, with your real prices.","असली भाग में टैबलेट यह एक बार करता है, आपके असली दामों के साथ।","खऱ्या भागात टॅबलेट हे एकदाच करतो, तुमच्या खऱ्या किंमती वापरून.",Dal shop: other screens,
+S256,"Your dal, and the item if you get one, will be given to you in March, together with your other earnings.","आपकी दाल, और चीज़ मिली तो वह भी, आपकी बाकी कमाई के साथ मार्च में दी जाएगी।","तुमची डाळ, आणि वस्तू मिळाल्यास तीही, तुमच्या इतर कमाईसोबत मार्चमध्ये दिली जाईल.",Dal shop: other screens,
+S257,"If yes, next we will check your understanding with a few questions.","अगर हाँ, तो अब हम कुछ सवालों से आपकी समझ जाँचेंगे।","हो असल्यास, आता आम्ही काही प्रश्नांनी तुमची समज तपासू.",Dal shop: other screens,
+S258,"If not, we will show the explanation again.","अगर नहीं, तो हम फिर से समझाएँगे।","नसल्यास, आम्ही पुन्हा समजावून सांगू.",Dal shop: other screens,
+S259,"Not yet, show me again","अभी नहीं, फिर से दिखाएँ","अजून नाही, पुन्हा दाखवा",Dal shop: other screens,
+S260,"Yes, check my understanding","हाँ, मेरी समझ जाँचें","हो, माझी समज तपासा",Dal shop: other screens,
+S261,You pushed {n} packets for it.,आपने इसके लिए {n} पैकेट सरकाए।,तुम्ही तिच्यासाठी {n} पाकिटं सरकवली.,Dal shop: other screens,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S262,"It picked the price of {p} packets, and at this price you chose to TAKE it.","इसने {p} पैकेट का दाम चुना, और इस दाम पर आपने लेना चुना था।","त्याने {p} पाकिटांची किंमत निवडली, आणि या किंमतीला तुम्ही वस्तू घ्यायचं निवडलं होतं.",Dal shop: other screens,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S263,"It picked the price of {p} packets, and at this price you chose to KEEP your dal.","इसने {p} पैकेट का दाम चुना, और इस दाम पर आपने अपनी दाल रखना चुना था।","त्याने {p} पाकिटांची किंमत निवडली, आणि या किंमतीला तुम्ही तुमची डाळ ठेवायचं निवडलं होतं.",Dal shop: other screens,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S264,"So you get the {item}, and you keep {k} packets of dal.","तो आपको यह चीज़ मिलेगी: {item}, और आपके पास दाल के {k} पैकेट रहेंगे।","म्हणून तुम्हाला ही वस्तू मिळेल: {item}, आणि तुमच्याकडे डाळीची {k} पाकिटं राहतील.",Dal shop: other screens,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S265,"So you get no {item}, and you keep all {k} packets.","तो आपको यह चीज़ नहीं मिलेगी: {item}, और आपके पास पूरे {k} पैकेट रहेंगे।","म्हणून तुम्हाला ही वस्तू मिळणार नाही: {item}, आणि तुमच्याकडे सर्व {k} पाकिटं राहतील.",Dal shop: other screens,"Contains {blanks} that the app fills in (a number or a word). Keep each {blank} exactly as written, and put it where it belongs in your sentence."
+S266,Only this one choice counts. Your other choices do not count.,सिर्फ़ यही एक चुनाव गिना जाता है। आपके बाकी चुनाव नहीं गिने जाते।,फक्त हीच एक निवड धरली जाते. तुमच्या इतर निवडी धरल्या जात नाहीत.,Dal shop: other screens,
+S267,You pushed 6 packets. The tablet picks the price 9. What happens?,आपने 6 पैकेट सरकाए। टैबलेट 9 का दाम चुनता है। क्या होगा?,तुम्ही 6 पाकिटं सरकवली. टॅबलेट 9 ही किंमत निवडतो. काय होईल?,Dal shop: other screens,
+S268,I get the item and I pay 9 packets,मुझे चीज़ मिलेगी और मुझे 9 पैकेट देने होंगे,मला वस्तू मिळेल आणि मला 9 पाकिटं द्यावी लागतील,Dal shop: other screens,
+S269,"I get no item, and I keep all my dal","मुझे कोई चीज़ नहीं मिलेगी, और मेरी पूरी दाल मेरे पास रहेगी","मला वस्तू मिळणार नाही, आणि माझी सगळी डाळ माझ्याकडेच राहील",Dal shop: other screens,
+S270,I get the item for free,मुझे चीज़ मुफ़्त में मिलेगी,मला वस्तू फुकट मिळेल,Dal shop: other screens,
+S271,How many of the items are really paid?,कितनी चीज़ों का लेन-देन सच में होता है?,किती वस्तूंची खरोखर देवाणघेवाण होते?,Dal shop: other screens,
+S272,What is the best way to answer?,जवाब देने का सबसे अच्छा तरीका क्या है?,उत्तर देण्याची सर्वात चांगली पद्धत कोणती?,Dal shop: other screens,
+S273,Push exactly what I would truly give,उतने ही पैकेट सरकाना जितने मैं सच में देना चाहूँ,मला खरंच जितकी द्यायची आहेत तितकीच सरकवणे,Dal shop: other screens,
+S274,Push as little as possible,जितने कम हो सके उतने सरकाना,शक्य तितकी कमी सरकवणे,Dal shop: other screens,
+S275,Push all the packets,सारे पैकेट सरका देना,सर्व पाकिटं सरकवणे,Dal shop: other screens,
+S276,When will you get the dal and the item?,दाल और चीज़ आपको कब मिलेगी?,डाळ आणि वस्तू तुम्हाला कधी मिळेल?,Dal shop: other screens,
+S277,Today,आज,आज,Dal shop: other screens,
+S278,In March,मार्च में,मार्चमध्ये,Dal shop: other screens,
+S279,Never,कभी नहीं,कधीच नाही,Dal shop: other screens,
+S280,The tablet picks a choice where you chose KEEP. What happens?,टैबलेट वह चुनाव चुनता है जहाँ आपने दाल रखना चुना था। क्या होगा?,"तुम्ही डाळ ठेवायचं निवडलं होतं, अशी निवड टॅबलेट घेतो. काय होईल?",Dal shop: other screens,
+S281,I get no item and I keep all my dal,मुझे कोई चीज़ नहीं मिलेगी और मेरी पूरी दाल मेरे पास रहेगी,मला वस्तू मिळणार नाही आणि माझी सगळी डाळ माझ्याकडेच राहील,Dal shop: other screens,
+S282,I get the item and I give some dal packets,मुझे चीज़ मिलेगी और मुझे दाल के कुछ पैकेट देने होंगे,मला वस्तू मिळेल आणि मला डाळीची काही पाकिटं द्यावी लागतील,Dal shop: other screens,
+S283,I get nothing at all,मुझे कुछ भी नहीं मिलेगा,मला काहीच मिळणार नाही,Dal shop: other screens,
+S284,When does the tablet pick the one choice?,टैबलेट वह एक चुनाव कब चुनता है?,टॅबलेट ती एक निवड कधी घेतो?,Dal shop: other screens,
+S285,Before I choose,मेरे चुनने से पहले,मी निवडण्याआधी,Dal shop: other screens,
+S286,"At the end, after all my choices","अंत में, मेरे सारे चुनावों के बाद","शेवटी, माझ्या सर्व निवडींनंतर",Dal shop: other screens,
+S287,After each choice,हर चुनाव के बाद,प्रत्येक निवडीनंतर,Dal shop: other screens,
+S288,Everything correct.,सब कुछ सही।,सर्व काही बरोबर.,Dal shop: other screens,
+S289,Please ask the enumerator if anything is not clear.,कुछ साफ़ न हो तो कृपया सर्वे करने वाले से पूछें।,काही स्पष्ट नसेल तर कृपया सर्वे करणाऱ्या व्यक्तीला विचारा.,Dal shop: other screens,
