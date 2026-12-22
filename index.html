@@ -2377,7 +2377,7 @@ var qrcode = function() {
 "use strict";
 /* ===================== CONFIG (edit here) ===================== */
 const CONFIG = {
-  appVersion: "proto-3.8",
+  appVersion: "proto-3.9",
   languages: [["en","English"],["hi","हिन्दी"],["mr","मराठी"]],   // UI strings currently English only; see STR
   load: "memory",              // UNDECIDED (design v6): working memory or inhibitory control, to be chosen from the lab-in-field results. Only "memory" is built; it is the default.
   digitsInLoad: 7,
@@ -2638,8 +2638,11 @@ function makePicture(prior, layout){
   const truth = boxes[Math.floor(rng()*10)];
   const nRed = truth==="red"?maj:min;
   const W=300,H=300,R=CONFIG.ballR, pts=[];
-  let guard=0;
-  while(pts.length<N && guard++<20000){const x=R+4+rng()*(W-2*R-8),y=R+4+rng()*(H-2*R-8);if(pts.every(p=>(p.x-x)**2+(p.y-y)**2>(2*R+2)**2))pts.push({x,y});}
+  // place exactly N balls: random placement can jam before N fit (about 1 picture in 10), so start again until all N are placed
+  for(let attempt=0;attempt<200&&pts.length<N;attempt++){
+    pts.length=0;let guard=0;
+    while(pts.length<N && guard++<4000){const x=R+4+rng()*(W-2*R-8),y=R+4+rng()*(H-2*R-8);if(pts.every(p=>(p.x-x)**2+(p.y-y)**2>(2*R+2)**2))pts.push({x,y});}
+  }
   let colors;
   if(layout==="scattered"){colors=shuffle(Array.from({length:N},(_,i)=>i<nRed?"red":"blue"));}
   else{ // clustered: reds on one side, along a random axis
