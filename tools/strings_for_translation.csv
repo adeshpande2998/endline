@@ -162,7 +162,6 @@ S160,"I get the item and I pay 4 packets, instead of 6",,,Dal shop: understandin
 S161,I get the item and I pay 6 packets,,,Dal shop: understanding questions,
 S162,I get nothing,,,Dal shop: understanding questions,
 S163,Right,,,Dal shop: understanding questions,
-S164,"Now we begin with the real items. One of them will be picked at random, and only that item can really be traded.",,,Dal shop: instructions and examples,
 S167,Snack bundle for your child,,,Dal shop: item pages,
 S168,3 packets of chips and 3 chocolates.,,,Dal shop: item pages,
 S171,Snakes and ladders game,,,Dal shop: item pages,
@@ -297,4 +296,8 @@ D10,**Count** backwards from five.,,,,"card decks, 30 Dec; Hindi and Marathi to 
 D11,**Why** do people count things?,,,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
 D12,month,,,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
 D13,"24 new cards, for ONE month",,,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
-D14,The first set was for 3 months.,,,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+H01,Now the real choices!,,,Dal shop: real choices,"30 Dec, heads-up before the real choices; Hindi and Marathi to be checked by a native speaker"
+H02,"You will see **two new sets of cards**, like the set we gave you at the start, and some everyday items. For each one, push the dal you would give for it.",,,Dal shop: real choices,"30 Dec, heads-up before the real choices; Hindi and Marathi to be checked by a native speaker"
+H03,"The tablet will pick only **ONE** of them at random, and only that one can really be traded. So choose carefully every time!",,,Dal shop: real choices,"30 Dec, heads-up before the real choices; Hindi and Marathi to be checked by a native speaker"
+H04,New set of cards,,,Dal shop: real choices,"30 Dec, heads-up before the real choices; Hindi and Marathi to be checked by a native speaker"
+H05,Your set from the start was for 3 months.,,,Dal shop: real choices,"30 Dec, heads-up before the real choices; Hindi and Marathi to be checked by a native speaker"

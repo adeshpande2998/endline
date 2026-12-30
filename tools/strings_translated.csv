@@ -162,7 +162,6 @@ S160,"I get the item and I pay 4 packets, instead of 6",मुझे चीज�
 S161,I get the item and I pay 6 packets,मुझे चीज़ मिलेगी और मुझे 6 पैकेट देने होंगे,मला वस्तू मिळेल आणि मला 6 पाकिटं द्यावी लागतील,Dal shop: understanding questions,
 S162,I get nothing,मुझे कुछ नहीं मिलेगा,मला काहीही मिळणार नाही,Dal shop: understanding questions,
 S163,Right,सही,बरोबर,Dal shop: understanding questions,
-S164,"Now we begin with the real items. One of them will be picked at random, and only that item can really be traded.","अब हम असली चीज़ों के साथ शुरू करते हैं। इनमें से कोई एक अपने आप चुनी जाएगी, और सिर्फ़ उसी चीज़ का लेन-देन सच में हो सकता है।","आता आपण खऱ्या वस्तूंसह सुरू करूया. यांपैकी एक वस्तू आपोआप निवडली जाईल, आणि फक्त त्याच वस्तूची खरोखर देवाणघेवाण होऊ शकते.",Dal shop: instructions and examples,
 S167,Snack bundle for your child,आपके बच्चे के लिए नाश्ते का पैक,तुमच्या मुलासाठी खाऊचा संच,Dal shop: item pages,
 S168,3 packets of chips and 3 chocolates.,चिप्स के 3 पैकेट और 3 चॉकलेट।,चिप्सची 3 पाकिटं आणि 3 चॉकलेट.,Dal shop: item pages,
 S171,Snakes and ladders game,साँप-सीढ़ी का खेल,सापशिडीचा खेळ,Dal shop: item pages,
@@ -297,4 +296,8 @@ D10,**Count** backwards from five.,पाँच से उलटी गिनत
 D11,**Why** do people count things?,लोग चीज़ें **क्यों** गिनते हैं?,लोक गोष्टी **का** मोजतात?,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
 D12,month,महीना,महिना,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
 D13,"24 new cards, for ONE month","24 नए कार्ड, एक महीने के लिए","24 नवीन कार्डं, एका महिन्यासाठी",,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
-D14,The first set was for 3 months.,पहले वाला सेट 3 महीने का था।,पहिला संच 3 महिन्यांचा होता.,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+H01,Now the real choices!,अब असली चुनाव!,आता खऱ्या निवडी!,Dal shop: real choices,"30 Dec, heads-up before the real choices; Hindi and Marathi to be checked by a native speaker"
+H02,"You will see **two new sets of cards**, like the set we gave you at the start, and some everyday items. For each one, push the dal you would give for it.","आप **कार्ड के दो नए सेट** देखेंगे, जैसा सेट हमने आपको शुरू में दिया था, और कुछ रोज़मर्रा की चीज़ें। हर चीज़ के लिए उतनी दाल आगे बढ़ाएँ जितनी आप उसके बदले देंगे।","तुम्हाला **कार्डांचे दोन नवीन संच** दिसतील, जसा संच आम्ही तुम्हाला सुरुवातीला दिला होता, आणि काही रोजच्या वस्तू. प्रत्येक वस्तूसाठी तुम्ही जितकी डाळ द्याल तितकी पुढे सरकवा.",Dal shop: real choices,"30 Dec, heads-up before the real choices; Hindi and Marathi to be checked by a native speaker"
+H03,"The tablet will pick only **ONE** of them at random, and only that one can really be traded. So choose carefully every time!","टैबलेट इनमें से सिर्फ़ **एक** अपने आप चुनेगा, और सिर्फ़ उसी का लेन-देन सच में हो सकता है। इसलिए हर बार सोच-समझकर चुनें!","टॅबलेट यांपैकी फक्त **एक** आपोआप निवडेल, आणि फक्त त्याचीच खरोखर देवाणघेवाण होऊ शकते. म्हणून प्रत्येक वेळी विचार करून निवडा!",Dal shop: real choices,"30 Dec, heads-up before the real choices; Hindi and Marathi to be checked by a native speaker"
+H04,New set of cards,कार्ड का नया सेट,कार्डांचा नवीन संच,Dal shop: real choices,"30 Dec, heads-up before the real choices; Hindi and Marathi to be checked by a native speaker"
+H05,Your set from the start was for 3 months.,शुरू में दिया गया सेट 3 महीने का था।,सुरुवातीला दिलेला संच 3 महिन्यांचा होता.,Dal shop: real choices,"30 Dec, heads-up before the real choices; Hindi and Marathi to be checked by a native speaker"
