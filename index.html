@@ -57,6 +57,7 @@ svg{max-width:100%;height:auto}:root{--pic:min(calc(100vw - 44px),calc(100dvh - 
 @media (orientation:landscape) and (max-height:520px){:root{--pic:min(calc(100dvh - 120px),360px)}.trial2{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}}
 
 .err{color:var(--red);font-weight:700}
+.tapping .admin{display:none}.tapping .tapcard,.tapping .tapcard *{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.tapping{overscroll-behavior:none}
 .parent .admin #adm-export,.parent .admin #adm-reset{display:none}
 .admin{position:fixed;right:8px;bottom:8px;font-size:12px;color:var(--mut)}
 .admin a{color:var(--mut);margin-left:10px}
@@ -2385,7 +2386,7 @@ var qrcode = function() {
 "use strict";
 /* ===================== CONFIG (edit here) ===================== */
 const CONFIG = {
-  appVersion: "proto-3.13.2",
+  appVersion: "proto-3.15",
   languages: [["en","English"],["hi","हिन्दी"],["mr","मराठी"]],   // UI strings currently English only; see STR
   load: "memory",              // UNDECIDED (design v6): working memory or inhibitory control, to be chosen from the lab-in-field results. Only "memory" is built; it is the default.
   digitsInLoad: 7,
@@ -3272,8 +3273,21 @@ SCREENS.effort_intro=(step)=>{
     h("p",{class:"mut"},"The task lasts "+E.seconds+" seconds. [Wording to be confirmed against the ethics amendment.]")),
     btn(T("begin"),()=>next()));
 };
+/* While the parent is tapping, the phone's Back gesture (a small swipe in from the left or right edge) must not close the app. */
+let tapNow=null;   // the tapping run on the screen now, or null
+const guardBack=()=>{try{history.pushState({tapping:1},"")}catch(e){}};
+window.addEventListener("popstate",()=>{if(!tapNow)return;tapNow.run.backBlocked++;tapNow.keep();guardBack()});
+document.addEventListener("visibilitychange",()=>{if(tapNow&&document.hidden){tapNow.run.left++;tapNow.keep()}});
 SCREENS.effort_task=(step)=>{
   const E=CONFIG.effort,prac=!!step.meta.practice,secs=prac?E.practiceSeconds:E.seconds;let expect="A",points=0,wrong=0,taps=0,done=false;const t0=performance.now();
+  clearInterval(window.__effortTm);   // a redraw must not leave the old timer running
+  // every start of this task is logged; a small live copy of the counts survives the app closing half way
+  const LIVE="endline_effort_live";S.effortRuns=S.effortRuns||[];
+  const last=S.effortRuns[S.effortRuns.length-1];
+  if(last&&!last.completed){try{const l=JSON.parse(localStorage.getItem(LIVE)||"null");if(l&&l.startedAt===last.startedAt)Object.assign(last,l)}catch(e){}last.interrupted=true}
+  const run={practice:prac,startedAt:new Date().toISOString(),points:0,taps:0,wrong:0,ms:0,backBlocked:0,left:0,completed:false};S.effortRuns.push(run);save();
+  const keep=()=>{Object.assign(run,{points,taps,wrong,ms:Math.round(performance.now()-t0)});try{localStorage.setItem(LIVE,JSON.stringify(run))}catch(e){}};
+  tapNow={run,keep};guardBack();
   const bar=h("div",{style:"height:14px;background:#e3e0d8;border-radius:8px;overflow:hidden"},h("div",{style:"height:100%;width:0;background:var(--blue)"}));
   const cnt=h("p",{class:"big",style:"text-align:center"},"");
   const mk=L=>h("button",{class:"btn "+(L==="B"?"sec":""),"data-id":"effort_"+L,style:"flex:1;min-height:min(46dvh,300px);font-size:72px"},L);
@@ -3281,11 +3295,12 @@ SCREENS.effort_task=(step)=>{
   const hit=(L,b)=>{ if(done)return;taps++;
     if(L===expect){points++;expect=expect==="A"?"B":"A"}else wrong++;
     if(E.showCount)cnt.textContent=points;
+    keep();
   };
   [bA,bB].forEach(b=>b.addEventListener("pointerdown",e=>{e.preventDefault();hit(b.textContent,b)}));
-  const tm=setInterval(()=>{const f=Math.min(1,(performance.now()-t0)/(secs*1000));bar.firstChild.style.width=(f*100)+"%";
-    if(f>=1&&!done){done=true;clearInterval(tm);next({points,taps,wrong,seconds:secs,practice:prac})}},100);
-  frame(step,h("div",{class:"card",style:"display:flex;flex-direction:column;gap:12px"},h("span",{class:"pill",style:"align-self:flex-start"},prac?"Practice":"Real"),bar,h("p",{class:"mut",style:"text-align:center"},"Tap A, then B, then A, then B ..."),h("div",{class:"row",style:"flex-wrap:nowrap"},bA,bB),cnt));
+  const tm=window.__effortTm=setInterval(()=>{const f=Math.min(1,(performance.now()-t0)/(secs*1000));bar.firstChild.style.width=(f*100)+"%";
+    if(f>=1&&!done){done=true;clearInterval(tm);keep();run.completed=true;tapNow=null;next({points,taps,wrong,seconds:secs,practice:prac})}},100);
+  frame(step,h("div",{class:"card tapcard",style:"display:flex;flex-direction:column;gap:12px"},h("span",{class:"pill",style:"align-self:flex-start"},prac?"Practice":"Real"),bar,h("p",{class:"mut",style:"text-align:center"},"Tap A, then B, then A, then B ..."),h("div",{class:"row",style:"flex-wrap:nowrap;padding:0 14px"},bA,bB),cnt));
 };
 SCREENS.effort_end=(step)=>{
   const prac=!!step.meta.practice;
@@ -3602,6 +3617,8 @@ function render(){
   navBack=false;
   const step=S.steps[S.cursor];
   // after resume, per-step content is stored in S.steps, so pictures/digits do not change
+  document.body.classList.toggle("tapping",step.id==="effort_task");   // hides the language, export and reset links while tapping
+  if(step.id!=="effort_task")tapNow=null;
   enterScreen(step);
   SCREENS[step.id](step);
 }

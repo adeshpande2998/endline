@@ -11,7 +11,8 @@
 const SHEET_TITLE = "endline_sessions";
 const FOLDER_TITLE = "endline_data";
 const HEAD = ["received_at","pid","enumerator","mode","app_version","started_at","finished_at","language",
-  "n_screens","session_key","flags","json_file","csv_file","device","qr_generated_at","toybox","effort","dal_grams","item"];
+  "n_screens","session_key","flags","json_file","csv_file","device","qr_generated_at","toybox","effort","dal_grams","item",
+  "drawn_item","pushed","price","bought","effort_restarts","effort_back_blocked","effort_left_app"];
 const FLAG_COL = HEAD.indexOf("flags") + 1, KEY_COL = HEAD.indexOf("session_key") + 1, PID_COL = HEAD.indexOf("pid") + 1;
 
 // Optional: put the ID of an existing Google Sheet here (the long code in its address, between /d/ and /edit).
@@ -26,6 +27,13 @@ function ensureTab_(ss, name, header) {
     else sh = ss.insertSheet(name);
   }
   if (sh.getLastRow() === 0) { sh.appendRow(header); sh.setFrozenRows(1); }
+  else {                                                          // add headings for columns added since the tab was made
+    const have = sh.getLastColumn();
+    if (have < header.length) {
+      if (sh.getMaxColumns() < header.length) sh.insertColumnsAfter(sh.getMaxColumns(), header.length - sh.getMaxColumns());
+      sh.getRange(1, have + 1, 1, header.length - have).setValues([header.slice(have)]);
+    }
+  }
   return sh;
 }
 function store_() {
@@ -42,7 +50,7 @@ function store_() {
   return { ss: ss, folder: folder };
 }
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
-function doGet() { return out_({ ok: true, service: "endline", version: 1 }); }
+function doGet() { return out_({ ok: true, service: "endline", version: 2 }); }
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -96,10 +104,16 @@ function session_(st, d) {
   const qrs = column_(st.ss.getSheetByName("QR"), 2);
   if (s.mode === "parent_device" && qrs.indexOf(d.pid) < 0) flags.push("NO_QR_RECORD");
   const pay = s.payments || {};
+  const dr = s.draw || {};
+  const blank = function (v) { return v === undefined || v === null ? "" : v; };
+  const real = (s.effortRuns || []).filter(function (r) { return !r.practice; });   // empty for app versions that did not log runs
+  const total = function (k) { return real.length ? real.reduce(function (a, r) { return a + (r[k] || 0); }, 0) : ""; };
   sh.appendRow([new Date(), d.pid, s.enumerator || "", s.mode || "", s.appVersion || "", s.startedAt || "", s.finished || "",
     s.lang || "", (s.screens || []).length, String(d.key), flags.join(" "), jf.getUrl(), cf.getUrl(),
     String(s.tablet || "").slice(0, 120), (s.launch && s.launch.qrGeneratedAt) || "",
     JSON.stringify(pay.toybox === undefined ? "" : pay.toybox), pay.effort === undefined ? "" : JSON.stringify(pay.effort),
-    pay.dalGrams === undefined ? "" : pay.dalGrams, pay.item || ""]);
+    pay.dalGrams === undefined ? "" : pay.dalGrams, pay.item || "",
+    blank(dr.listKey), blank(dr.push), blank(dr.price), blank(dr.bought),
+    real.length ? real.length - 1 : "", total("backBlocked"), total("left")]);
   return { ok: true, duplicate: earlier.length > 0, flags: flags };
 }

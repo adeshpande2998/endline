@@ -10,7 +10,7 @@ Use your university Google account.
    - Who has access: **Anyone**
 4. Click **Deploy**. Google asks you to authorise (Drive and Sheets access for your own account). Choose your account, **Advanced > Go to endline receiver (unsafe) > Allow**. This is normal for your own script.
 5. Copy the **Web app URL** (it ends in `/exec`) and send it to Claude. It goes into the app's `CONFIG.endpoint`.
-6. Test: open the URL in a browser. You should see `{"ok":true,"service":"endline","version":1}`.
+6. Test: open the URL in a browser. You should see `{"ok":true,"service":"endline","version":2}`.
 
 What happens next:
 - The first finished session creates a Drive folder `endline_data` and a Sheet `endline_sessions` in your Drive.
