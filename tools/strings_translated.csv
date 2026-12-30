@@ -163,12 +163,8 @@ S161,I get the item and I pay 6 packets,मुझे चीज़ मिले�
 S162,I get nothing,मुझे कुछ नहीं मिलेगा,मला काहीही मिळणार नाही,Dal shop: understanding questions,
 S163,Right,सही,बरोबर,Dal shop: understanding questions,
 S164,"Now we begin with the real items. One of them will be picked at random, and only that item can really be traded.","अब हम असली चीज़ों के साथ शुरू करते हैं। इनमें से कोई एक अपने आप चुनी जाएगी, और सिर्फ़ उसी चीज़ का लेन-देन सच में हो सकता है।","आता आपण खऱ्या वस्तूंसह सुरू करूया. यांपैकी एक वस्तू आपोआप निवडली जाईल, आणि फक्त त्याच वस्तूची खरोखर देवाणघेवाण होऊ शकते.",Dal shop: instructions and examples,
-S165,Deck of easy cards,आसान कार्डों का सेट,सोप्या कार्डांचा संच,Dal shop: item pages,
-S166,"24 cards with simple things to do, such as 'Find something purple.'","24 कार्ड, जिन पर आसान काम लिखे हैं, जैसे 'कोई बैंगनी चीज़ ढूँढो।'","सोप्या गोष्टी करायला सांगणारी 24 कार्डं, जसं की 'एखादी जांभळी वस्तू शोधा.'",Dal shop: item pages,
 S167,Snack bundle for your child,आपके बच्चे के लिए नाश्ते का पैक,तुमच्या मुलासाठी खाऊचा संच,Dal shop: item pages,
 S168,3 packets of chips and 3 chocolates.,चिप्स के 3 पैकेट और 3 चॉकलेट।,चिप्सची 3 पाकिटं आणि 3 चॉकलेट.,Dal shop: item pages,
-S169,Deck of open-ended cards,खुले सवालों वाले कार्डों का सेट,खुल्या प्रश्नांच्या कार्डांचा संच,Dal shop: item pages,
-S170,"24 cards with questions to talk about, such as 'Why do different people have different jobs?'","24 कार्ड, जिन पर बातचीत के लिए सवाल हैं, जैसे 'अलग-अलग लोग अलग-अलग काम क्यों करते हैं?'","गप्पा मारण्यासाठी प्रश्न असलेली 24 कार्डं, जसं की 'वेगवेगळी माणसं वेगवेगळी कामं का करतात?'",Dal shop: item pages,
 S171,Snakes and ladders game,साँप-सीढ़ी का खेल,सापशिडीचा खेळ,Dal shop: item pages,
 S172,A game to play with your child for 5 to 10 minutes a day,अपने बच्चे के साथ रोज़ 5 से 10 मिनट खेलने वाला खेल,तुमच्या मुलासोबत दिवसातून 5 ते 10 मिनिटं खेळण्याचा खेळ,Dal shop: item pages,
 S173,School supplies bundle,स्कूल के सामान का पैक,शालेय साहित्याचा संच,Dal shop: item pages,
@@ -288,3 +284,17 @@ S286,"At the end, after all my choices","अंत में, मेरे स�
 S287,After each choice,हर चुनाव के बाद,प्रत्येक निवडीनंतर,Dal shop: other screens,
 S288,Everything correct.,सब कुछ सही।,सर्व काही बरोबर.,Dal shop: other screens,
 S289,Please ask the enumerator if anything is not clear.,कुछ साफ़ न हो तो कृपया सर्वे करने वाले से पूछें।,काही स्पष्ट नसेल तर कृपया सर्वे करणाऱ्या व्यक्तीला विचारा.,Dal shop: other screens,
+D01,“Say” cards,“बताओ” कार्ड,“सांगा” कार्डं,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D02,Find and count,ढूँढो और गिनो,शोधा आणि मोजा,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D03,Think and explain,सोचो और समझाओ,"विचार करा, समजवा",,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D04,“Why?” cards,“क्यों?” कार्ड,“का?” कार्डं,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D05,To use with your child for 5 to 10 minutes a day,अपने बच्चे के साथ रोज़ 5 से 10 मिनट के लिए,तुमच्या मुलासोबत दिवसातून 5 ते 10 मिनिटांसाठी,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D06,**Say** one long word and one short word.,एक बड़ा शब्द और एक छोटा शब्द **बताइए**।,एक मोठा शब्द आणि एक छोटा शब्द **सांगा**.,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D07,**Why** are some words long and others short?,कुछ शब्द बड़े और कुछ छोटे **क्यों** होते हैं?,काही शब्द मोठे आणि काही छोटे **का** असतात?,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D08,**Find** three things that come in pairs.,ऐसी तीन चीज़ें **ढूँढिए** जो जोड़ी में होती हैं।,जोडीने असलेल्या तीन गोष्टी **शोधा**.,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D09,**Why** do some things come in pairs?,कुछ चीज़ें जोड़ी में **क्यों** होती हैं?,काही गोष्टी जोडीने **का** असतात?,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D10,**Count** backwards from five.,पाँच से उलटी गिनती **गिनिए**।,पाचपासून उलटी **मोजणी करा**.,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D11,**Why** do people count things?,लोग चीज़ें **क्यों** गिनते हैं?,लोक गोष्टी **का** मोजतात?,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D12,month,महीना,महिना,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D13,"24 new cards, for ONE month","24 नए कार्ड, एक महीने के लिए","24 नवीन कार्डं, एका महिन्यासाठी",,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D14,The first set was for 3 months.,पहले वाला सेट 3 महीने का था।,पहिला संच 3 महिन्यांचा होता.,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"

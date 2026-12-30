@@ -163,12 +163,8 @@ S161,I get the item and I pay 6 packets,,,Dal shop: understanding questions,
 S162,I get nothing,,,Dal shop: understanding questions,
 S163,Right,,,Dal shop: understanding questions,
 S164,"Now we begin with the real items. One of them will be picked at random, and only that item can really be traded.",,,Dal shop: instructions and examples,
-S165,Deck of easy cards,,,Dal shop: item pages,
-S166,"24 cards with simple things to do, such as 'Find something purple.'",,,Dal shop: item pages,
 S167,Snack bundle for your child,,,Dal shop: item pages,
 S168,3 packets of chips and 3 chocolates.,,,Dal shop: item pages,
-S169,Deck of open-ended cards,,,Dal shop: item pages,
-S170,"24 cards with questions to talk about, such as 'Why do different people have different jobs?'",,,Dal shop: item pages,
 S171,Snakes and ladders game,,,Dal shop: item pages,
 S172,A game to play with your child for 5 to 10 minutes a day,,,Dal shop: item pages,
 S173,School supplies bundle,,,Dal shop: item pages,
@@ -288,3 +284,17 @@ S286,"At the end, after all my choices",,,Dal shop: other screens,
 S287,After each choice,,,Dal shop: other screens,
 S288,Everything correct.,,,Dal shop: other screens,
 S289,Please ask the enumerator if anything is not clear.,,,Dal shop: other screens,
+D01,“Say” cards,,,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D02,Find and count,,,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D03,Think and explain,,,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D04,“Why?” cards,,,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D05,To use with your child for 5 to 10 minutes a day,,,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D06,**Say** one long word and one short word.,,,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D07,**Why** are some words long and others short?,,,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D08,**Find** three things that come in pairs.,,,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D09,**Why** do some things come in pairs?,,,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D10,**Count** backwards from five.,,,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D11,**Why** do people count things?,,,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D12,month,,,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D13,"24 new cards, for ONE month",,,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
+D14,The first set was for 3 months.,,,,"card decks, 30 Dec; Hindi and Marathi to be checked by a native speaker"
