@@ -63,6 +63,7 @@ svg{max-width:100%;height:auto}:root{--pic:min(calc(100vw - 44px),calc(100dvh - 
 .parent .admin #adm-export,.parent .admin #adm-reset{display:none}
 .admin{position:fixed;right:8px;bottom:8px;font-size:12px;color:var(--mut)}
 .admin a{color:var(--mut);margin-left:10px}
+.setup .admin{position:static;text-align:right;padding:0 14px 16px}.setup #app{min-height:0}   /* start screen: the small links sit under the page, never on top of a button */
 .pl-fade{animation:plfade 1s both}@keyframes plfade{from{opacity:0}to{opacity:1}}
 .pl-pop,.pl-fade,.pl-pulse,.pl-pulse2{transform-box:fill-box;transform-origin:center}
 .pl-pop{animation:plpop .5s both}@keyframes plpop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
@@ -2394,7 +2395,7 @@ var qrcode = function() {
 "use strict";
 /* ===================== CONFIG (edit here) ===================== */
 const CONFIG = {
-  appVersion: "proto-3.17",
+  appVersion: "proto-3.18",
   languages: [["en","English"],["hi","हिन्दी"],["mr","मराठी"]],   // UI strings currently English only; see STR
   load: "memory",              // UNDECIDED (design v6): working memory or inhibitory control, to be chosen from the lab-in-field results. Only "memory" is built; it is the default.
   digitsInLoad: 7,
@@ -3161,7 +3162,7 @@ function goBack(){
   const step=S.steps[S.cursor];
   S.backs=S.backs||[];S.backs.push({at:new Date().toISOString(),from_index:S.cursor,from_screen:step.id,from_key:(step.meta&&step.meta.key)||null,to_index:S.cursor-1});
   if(S.cursor<=0){   // back from the first page: return to setup (wrong language, wrong ID), keep what was typed
-    const pre={pid:S.pid,enumerator:S.enumerator,lang:S.lang,autoplay:S.autoplay,showMissing:S.showMissing,backsToSetup:(S.backsToSetup||0)+1,backs:S.backs};
+    const pre={pid:S.pid,enumerator:S.enumerator,lang:S.lang,backsToSetup:(S.backsToSetup||0)+1,backs:S.backs};
     leaveScreen({back:true});S=null;try{localStorage.removeItem(KEY)}catch(e){}window.__prefill=pre;setup();return;
   }
   leaveScreen({back:true});S.cursor--;
@@ -3649,7 +3650,8 @@ async function parentFlow(L){
   if(L.bad){el.append(h("div",{class:"card",style:"text-align:center"},h("h2",{},"This link does not work"),h("p",{},"Please ask the enumerator for a new code.")));return}
   const old=load();
   if(old&&!old.finished&&old.pid===L.pid){S=old;rng=mulberry32(S.seed^0xabcdef);render();return}   // reload in the middle: carry on
-  const sess=await dbAll("s");const done=Object.values(sess).some(x=>x.data&&x.data.pid===L.pid);
+  await parkCurrent();
+  const sess=await dbAll("s");const done=Object.values(sess).some(x=>!x.parked&&x.data&&x.data.pid===L.pid);
   let lang=L.lang;setUILang(lang);
   const drawW=()=>{el.innerHTML="";const lw=h("div",{class:"row"});
     CONFIG.languages.forEach(([c,n])=>lw.append(h("div",{class:"opt"+(lang===c?" sel":""),"data-id":"lang_"+c,onclick:()=>{lang=c;setUILang(c);drawW()}},n)));
@@ -3661,7 +3663,7 @@ async function parentFlow(L){
 }
 async function parentHome(){   // a parent's phone opened without a fresh link
   document.body.classList.add("parent");el.innerHTML="";
-  const old=load();const left=Object.values(await dbAll("s")).filter(x=>!x.sent).length;
+  const old=load();const left=Object.values(await dbAll("s")).filter(x=>!x.sent&&!x.parked).length;
   const card=h("div",{class:"card",style:"display:flex;flex-direction:column;gap:12px;text-align:center"});
   if(old&&!old.finished)card.append(h("h2",{},"Carry on?"),h("p",{},_("An activity for ID {pid} is not finished.",{pid:old.pid})),btn("Carry on",()=>{S=old;rng=mulberry32(S.seed^0xabcdef);render()}));
   else if(left){const msg=h("p",{style:"font-size:20px"},"Your answers are saved on this phone but have not been sent yet. Please connect to the internet (ask the enumerator for their hotspot) and press the button.");
@@ -3671,75 +3673,76 @@ async function parentHome(){   // a parent's phone opened without a fresh link
   el.append(card);
 }
 
+/* ---------- unfinished sessions ----------
+   The session in progress lives in localStorage (KEY). If a new one is started before it is finished, it is set aside here ("parked") instead of
+   being overwritten, and the start screen offers to continue it. Parked sessions are never sent; "Back up a copy" includes them. */
+const parkKey=x=>"unfinished_"+x.pid+"_"+x.startedAt;
+async function parkCurrent(){const o=load();if(!o||o.finished||!o.steps)return;await dbPut("s",parkKey(o),{sent:false,parked:true,savedAt:new Date().toISOString(),data:o});try{localStorage.removeItem(KEY)}catch(e){}}
+async function continueSession(x){   // x: a session object, the one in progress or a parked one
+  const o=load();if(o&&!o.finished&&parkKey(o)!==parkKey(x))await parkCurrent();
+  S=x;save();await dbDel("s",parkKey(x));rng=mulberry32(S.seed^0xabcdef);prefetchMedia(S.lang);render();
+}
+const whereIn=x=>{const st=x.steps[Math.min(x.cursor,x.steps.length-1)];return ({toybox:"box task",effort:"tapping task",ladder:"dal trading"}[st.module]||"last page")+", "+Math.round(100*x.cursor/x.steps.length)+"% done"};
+const whenOf=x=>{const d=new Date(x.startedAt);return d.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})};
+
 /* ---------- setup ---------- */
 async function setup(){
-  const PF=window.__prefill||null;window.__prefill=null;
-  const iattr={type:"text",autocomplete:"off",autocapitalize:"characters",style:"text-transform:uppercase"};
-  const pid=h("input",{...iattr,placeholder:"Participant ID, e.g. PAD001","data-id":"pid",maxlength:"6"});
-  const pid2=h("input",{...iattr,placeholder:"Participant ID again","data-id":"pid2",maxlength:"6"});
-  const enu=h("input",{...iattr,placeholder:"Enumerator ID, e.g. ADM","data-id":"enu",maxlength:"3"});
-  let lang="en",autoplay=false,showMissing=false;
-  if(PF){pid.value=PF.pid||"";pid2.value=PF.pid||"";enu.value=PF.enumerator||"";lang=PF.lang||"en";autoplay=!!PF.autoplay;showMissing=!!PF.showMissing}
-  const tg=h("div",{class:"row"});
-  const drawT=()=>{tg.innerHTML="";tg.append(h("div",{class:"opt"+(autoplay?" sel":""),"data-id":"autoplay",onclick:()=>{autoplay=!autoplay;drawT()}},"Play audio automatically: "+(autoplay?"ON":"OFF")),
-    h("div",{class:"opt"+(showMissing?" sel":""),"data-id":"showmissing",onclick:()=>{showMissing=!showMissing;drawT()}},"Show missing-audio labels: "+(showMissing?"ON":"OFF")))};drawT();
-  const lw=h("div",{class:"row"});
-  const drawL=()=>{lw.innerHTML="";CONFIG.languages.forEach(([c,n])=>lw.append(h("div",{class:"opt"+(lang===c?" sel":""),"data-id":"lang_"+c,onclick:()=>{lang=c;drawL()}},n)))};drawL();
-  const msg=h("p",{class:"err"},"");
+  document.body.classList.add("setup");
+  S=null;cur=null;   // the last parent's session is over (or waits in KEY): the start screen is always in English
+  const PF=window.__prefill||null;window.__prefill=null;   // filled only when the enumerator comes Back from the first page of the same session
+  const field=(label,hint,id,max)=>{const i=h("input",{type:"text",autocomplete:"off",autocapitalize:"characters",spellcheck:"false",style:"text-transform:uppercase","data-id":id,id:"f-"+id,maxlength:max});
+    return {i,row:h("div",{style:"display:flex;flex-direction:column;gap:4px"},h("label",{for:"f-"+id,style:"font-size:18px;font-weight:700"},label,hint?h("span",{class:"mut",style:"font-weight:400;font-size:16px"},"  "+hint):""),i)}};
+  const F1=field("Parent ID","for example PAD001","pid","6"),F2=field("Parent ID again","","pid2","6"),F3=field("Your enumerator ID","for example ADM","enu","3");
+  const pid=F1.i,pid2=F2.i,enu=F3.i;let lang=null;
+  if(PF){pid.value=PF.pid||"";pid2.value=PF.pid||"";enu.value=PF.enumerator||"";lang=PF.lang||null}
+  const lw=h("div",{class:"row",style:"gap:10px"});
+  const drawL=()=>{lw.innerHTML="";CONFIG.languages.forEach(([c,n])=>lw.append(h("button",{class:"opt"+(lang===c?" sel":""),"data-id":"lang_"+c,"aria-pressed":String(lang===c),style:"flex:1;min-height:56px;padding:8px;font:inherit;font-weight:"+(lang===c?700:400),onclick:()=>{lang=c;msg.textContent="";drawL()}},n)))};
+  const msg=h("p",{class:"err"},"");drawL();
   el.innerHTML="";
-  const old=load();
-  const sess=await dbAll("s");const unsent=Object.values(sess).filter(x=>!x.sent).length;
-  const startReal=(idc)=>{
+  const old=load(),sess=await dbAll("s"),all=Object.values(sess);
+  const unsent=all.filter(x=>!x.sent&&!x.parked).length;
+  // unfinished sessions, newest first: one per parent, and none for a parent who finished later. Hidden ones stay on the device and are still offered when that parent's ID is typed.
+  const hidden=new Set(all.filter(x=>x.parked&&x.hidden).map(x=>parkKey(x.data)));
+  const open=(old&&!old.finished&&old.steps?[old]:[]).concat(all.filter(x=>x.parked&&x.data&&!(old&&parkKey(old)===parkKey(x.data))).map(x=>x.data)).sort((a,b)=>a.startedAt<b.startedAt?1:-1)
+    .filter((x,i,A)=>A.findIndex(y=>y.pid===x.pid)===i&&!all.some(f=>!f.parked&&f.data&&f.data.pid===x.pid&&f.data.startedAt>x.startedAt));
+  const list=open.filter(x=>!hidden.has(parkKey(x)));
+  const hide=async x=>{const o=load();if(o&&!o.finished&&parkKey(o)===parkKey(x))await parkCurrent();const e=(await dbAll("s"))[parkKey(x)];if(e){e.hidden=true;await dbPut("s",parkKey(x),e)}setup()};
+  const startReal=async(idc)=>{
+    await parkCurrent();   // an unfinished session is set aside, never overwritten
     const seed=(Math.floor(Math.random()*2**31))|0;
-    S={pid:pid.value.trim().toUpperCase(),enumerator:enu.value.trim().toUpperCase(),lang,autoplay,showMissing,seed,appVersion:CONFIG.appVersion,config:CONFIG,startedAt:new Date().toISOString(),tablet:navigator.userAgent,idChecks:idc,cursor:0,screens:[],draw:null,steps:null,backs:(PF&&PF.backs)||[],backsToSetup:(PF&&PF.backsToSetup)||0};
+    S={pid:pid.value.trim().toUpperCase(),enumerator:enu.value.trim().toUpperCase(),lang,autoplay:false,showMissing:false,seed,appVersion:CONFIG.appVersion,config:CONFIG,startedAt:new Date().toISOString(),tablet:navigator.userAgent,idChecks:idc,cursor:0,screens:[],draw:null,steps:null,backs:(PF&&PF.backs)||[],backsToSetup:(PF&&PF.backsToSetup)||0};
     S.mode="enumerator_device";S.launch=null;
     rng=mulberry32(seed);S.steps=buildSteps();save();prefetchMedia(lang);render();
   };
   const verify=()=>{
     const a=pid.value.trim().toUpperCase(),b=pid2.value.trim().toUpperCase(),e=enu.value.trim().toUpperCase();
-    if(!a||!b||!e){msg.textContent="Please fill in the participant ID twice and the enumerator ID.";return}
-    if(!/^[A-Z]{3}[0-9]{3}$/.test(a)){msg.textContent="The participant ID is 3 letters for the school, then 3 numbers, for example PAD001.";return}
+    if(!a||!b||!e){msg.textContent="Please type the parent ID twice and your enumerator ID.";return}
+    if(!/^[A-Z]{3}[0-9]{3}$/.test(a)){msg.textContent="The parent ID is 3 letters for the school, then 3 numbers, for example PAD001.";return}
     if(!/^[A-Z]{3}$/.test(e)){msg.textContent="The enumerator ID is 3 letters, for example ADM.";return}
-    if(a!==b){msg.textContent="The two participant IDs do not match. Please check and type them again.";pid2.value="";pid2.focus();return}
+    if(a!==b){msg.textContent="The two parent IDs do not match. Please check and type them again.";pid2.value="";pid2.focus();return}
+    if(!lang){msg.textContent="Please choose the parent's language.";return}
     msg.textContent="";
-    const dup=Object.values(sess).some(x=>x.data&&x.data.pid===a);
+    const dup=all.some(x=>!x.parked&&x.data&&x.data.pid===a),same=open.find(x=>x.pid===a);
     el.innerHTML="";
     el.append(h("div",{class:"card",style:"display:flex;flex-direction:column;gap:12px;text-align:center"},
       h("h2",{},"Please check"),
       h("p",{style:"font-size:22px"},"Participant (parent) ID"),h("div",{class:"big","data-id":"verify_pid"},a),
       h("p",{style:"font-size:22px"},"Enumerator ID: ",h("b",{},e)),
+      h("p",{style:"font-size:22px"},"Language: ",h("b",{"data-id":"verify_lang"},CONFIG.languages.find(l=>l[0]===lang)[1])),
       dup?h("p",{class:"err"},"Warning: this tablet already holds a finished session for this ID."):"",
       h("p",{},"Is this the right parent?")),
-      h("div",{style:"display:flex;flex-direction:column;gap:10px"},h("div",{class:"row",style:"justify-content:space-between"},btn("No, go back",()=>setup(),"sec"),btn("Yes, start here",()=>startReal({entriesMatch:true,duplicateOnTablet:dup}))),btn("Yes, parent scans a QR code",()=>showQR(a,e,lang,autoplay),"sec")));
+      same?h("div",{class:"card",style:"border:3px solid #d08a1c;display:flex;flex-direction:column;gap:10px"},h("p",{style:"font-weight:700"},"This parent already started: "+whereIn(same)+"."),btn("Continue from there",()=>continueSession(same))):"",
+      h("div",{style:"display:flex;flex-direction:column;gap:10px"},h("div",{class:"row",style:"justify-content:space-between"},btn("No, go back",()=>{window.__prefill={pid:a,enumerator:e,lang,backs:PF&&PF.backs,backsToSetup:PF&&PF.backsToSetup};setup()},"sec"),btn(same?"Start over":"Yes, start here",()=>startReal({entriesMatch:true,duplicateOnTablet:dup,startedAgain:!!same}),same?"sec":"")),btn("Yes, parent scans a QR code",()=>showQR(a,e,lang,false),"sec")));
+    window.scrollTo(0,0);
   };
-  el.append(h("h1",{},"Endline tablet task"),h("p",{class:"mut"},"Prototype "+CONFIG.appVersion),
-    h("div",{class:"card",style:"display:flex;flex-direction:column;gap:12px"},pid,pid2,enu,lw,tg,msg,btn("Start",verify)),
-    old&&!old.finished?h("div",{class:"card"},h("p",{},"Unfinished session found: ID "+old.pid+", step "+old.cursor+" of "+old.steps.length),h("div",{class:"row"},btn("Resume",()=>{S=old;rng=mulberry32(S.seed^0xabcdef);render()},"sec"))):"",
-    h("div",{class:"card",style:"display:flex;flex-direction:column;gap:10px"},h("p",{},"Finished sessions not yet sent: "+unsent),h("div",{class:"row"},btn("Send / back up data",()=>showSendPanel(),"sec"),btn("Load audio files",()=>audioAdmin(),"sec"))));
-}
-
-/* ---------- audio loading screen (voice notes from WhatsApp) ---------- */
-async function audioAdmin(){
-  await refreshAudio();
-  let lang="mr";
-  const root=h("div",{style:"display:flex;flex-direction:column;gap:12px"});
-  const draw=()=>{
-    root.innerHTML="";
-    const lw=h("div",{class:"row"});CONFIG.languages.filter(l=>l[0]!=="en").concat([["en","English"]]).forEach(([c,n])=>lw.append(h("div",{class:"opt"+(lang===c?" sel":""),onclick:()=>{lang=c;draw()}},n)));
-    const inp=h("input",{type:"file",multiple:"multiple",accept:"audio/*,image/*,.opus,.ogg,.m4a,.mp3,.aac,.wav"});
-    const msg=h("p",{class:"mut"});
-    inp.addEventListener("change",async()=>{let ok=0,bad=[];
-      for(const f of inp.files){const base=f.name.replace(/\.[^.]+$/,"");const m=base.match(/^(.*)_(en|hi|mr|ur)$/);
-        if(/^img_/.test(base)&&CONFIG.items[base.slice(4)]){await dbPut("a",base,f);ok++;continue}
-        const key=m?m[1]:null;if(m&&AUDIO_KEYS.includes(key)){await dbPut("a",key+"_"+m[2],f);ok++}else bad.push(f.name)}
-      await refreshAudio();draw();root.append(h("p",{class:bad.length?"err":""},"Loaded "+ok+" file(s)."+(bad.length?" Not recognised (rename as key_lang, e.g. intro_mr.opus): "+bad.join(", "):"")))});
-    root.append(h("h2",{},"Audio files"),h("p",{class:"mut"},"Name each voice note  key_lang.ext  (for example  intro_mr.opus ). Pick several at once."),lw,inp,msg);
-    const grid=h("div",{style:"display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:16px"});
-    Object.keys(CONFIG.items).map(k=>"img_"+k).forEach(k=>grid.append(h("span",{},k+" (picture)"),h("b",{style:"color:"+(AUDIO[k]?"var(--ok)":"var(--mut)")},AUDIO[k]?"loaded":"placeholder")));
-    AUDIO_KEYS.forEach(k=>grid.append(h("span",{},k+"_"+lang),h("b",{style:"color:"+(AUDIO[k+"_"+lang]?"var(--ok)":"var(--red)")},AUDIO[k+"_"+lang]?"loaded":"missing")));
-    root.append(h("div",{class:"card"},grid),btn("Back",()=>setup(),"sec"));
-  };
-  draw();el.innerHTML="";el.append(root);
+  if(list.length)el.append(h("div",{class:"card","data-id":"unfinished",style:"border:3px solid #d08a1c;background:#fff8e8;display:flex;flex-direction:column;gap:12px"},
+    h("h2",{},list.length===1?"Not finished":list.length+" sessions not finished"),
+    ...list.map(x=>h("div",{class:"row",style:"justify-content:space-between;flex-wrap:nowrap;gap:10px"},h("div",{},h("b",{style:"font-size:22px"},x.pid),h("div",{class:"mut",style:"font-size:16px"},whenOf(x)),h("div",{class:"mut",style:"font-size:16px"},whereIn(x)),h("a",{href:"#","data-id":"hide",style:"font-size:15px;color:var(--mut)",onclick:e=>{e.preventDefault();hide(x)}},"Hide from this list")),btn("Continue",()=>continueSession(x))))));
+  el.append(h("h1",{},"New parent"),
+    h("div",{class:"card",style:"display:flex;flex-direction:column;gap:14px"},F1.row,F2.row,F3.row,
+      h("div",{style:"display:flex;flex-direction:column;gap:6px"},h("div",{style:"font-size:18px;font-weight:700"},"Parent's language"),lw),msg,btn("Start",verify)),
+    h("div",{class:"card",style:"display:flex;flex-direction:column;gap:10px"+(unsent?";border:3px solid #d08a1c;background:#fff8e8":"")},h("p",{"data-id":"unsent",style:unsent?"font-weight:700":""},unsent?unsent+(unsent===1?" finished session is":" finished sessions are")+" not sent yet.":"All finished sessions are sent."),btn("Send / back up data",()=>showSendPanel(),unsent?"":"sec")),
+    h("p",{class:"mut",style:"font-size:14px"},"Endline tablet task, "+CONFIG.appVersion));
 }
 
 /* ---------- finished sessions, sending ---------- */
@@ -3758,8 +3761,8 @@ function csvOf(list){
 }
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>a.remove(),500)}
 async function buildPackage(includeSent){
-  const all=await dbAll("s"),keys=Object.keys(all).filter(k=>includeSent||!all[k].sent);
-  const list=keys.map(k=>all[k].data);
+  const all=await dbAll("s"),keys=Object.keys(all).filter(k=>includeSent||(!all[k].sent&&!all[k].parked));
+  const list=keys.map(k=>slim(all[k].data));
   const stamp=new Date().toISOString().slice(0,16).replace(/[:T]/g,"-");
   return {keys,list,stamp,json:JSON.stringify({exportedAt:new Date().toISOString(),appVersion:CONFIG.appVersion,sessions:list}),csv:csvOf(list)};
 }
@@ -3784,11 +3787,11 @@ async function checkNet(){   // true only if the receiver can really be reached 
 const NO_NET="No internet connection. Please connect to wifi or a hotspot and press the button again.";
 function uploadPending(){return uploading||(uploading=(async()=>{
   try{
-    const unsent=async()=>Object.values(await dbAll("s")).filter(x=>!x.sent).length;
+    const unsent=async()=>Object.values(await dbAll("s")).filter(x=>!x.sent&&!x.parked).length;
     if(!CONFIG.endpoint)return {skipped:true,ok:0,fail:0,left:await unsent()};
     await flushQR();
     const all=await dbAll("s");let ok=0,fail=0,dups=0,unver=0;
-    for(const k of Object.keys(all)){ if(all[k].sent)continue;
+    for(const k of Object.keys(all)){ if(all[k].sent||all[k].parked)continue;
       const d=all[k].data,r=await post({type:"session",key:k,pid:d.pid,session:d,csv:csvOf([d])});
       if(r.ok&&r.unverified){ok++;unver++;all[k].sent=true;all[k].unverified=true;all[k].sentAt=new Date().toISOString();await dbPut("s",k,all[k])}   // reached the receiver but its answer could not be read: keep the copy, even on a parent's phone
       else if(r.ok){ok++;if(r.duplicate)dups++;
@@ -3836,6 +3839,7 @@ function render(){
   // after resume, per-step content is stored in S.steps, so pictures/digits do not change
   document.body.classList.toggle("tapping",step.id==="effort_task");   // hides the language, export and reset links while tapping
   if(step.id!=="effort_task")tapNow=null;
+  document.body.classList.remove("setup");
   enterScreen(step);
   SCREENS[step.id](step);
 }
